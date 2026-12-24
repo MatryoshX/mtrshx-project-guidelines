@@ -1,0 +1,86 @@
+# Project Guidelines
+
+Kumpulan pedoman umum untuk membantu merencanakan, mengembangkan, memverifikasi,
+mendokumentasikan, dan memelihara proyek perangkat lunak.
+
+Repository ini bersifat publik dan dikembangkan sebagai referensi yang dapat
+digunakan lintas proyek. Pedoman di dalamnya bukan aturan mutlak: setiap proyek
+dapat memilih tingkat penerapan dan mencatat penyimpangan yang beralasan.
+
+## Isi repository
+
+| Lokasi | Isi |
+|---|---|
+| `guidelines/repository-management/` | Aturan pengelolaan dan tata kelola repository ini |
+| `guidelines/software-development/` | Pedoman pengembangan perangkat lunak dan Git |
+
+## Mulai menggunakan
+
+1. Baca [Repository Governance Guidelines](guidelines/repository-management/REPOSITORY-GOVERNANCE-GUIDELINES.md)
+   untuk memahami struktur, penamaan, versi, dan kebijakan kontribusi.
+2. Baca [Coding and Git Guidelines](guidelines/software-development/CODING-AND-GIT-GUIDELINES.md).
+3. Pilih tingkat penerapan yang sesuai dengan risiko dan ukuran proyek.
+4. Catat keputusan atau penyimpangan khusus proyek di dokumen acuan proyek itu sendiri.
+
+## Versi dan rilis
+
+Setiap dokumen memiliki nomor versi sendiri di dalam dokumen. Nomor tersebut tidak
+harus sama dengan versi rilis repository.
+
+Tag rilis repository menggunakan CalVer:
+
+`vYYYY.MM.PATCH`
+
+Contoh tag rilis awal yang direncanakan: `v2026.12.0`. Tag tersebut baru dibuat
+setelah isi awal ditinjau dan disetujui pemilik repository.
+
+## Bahasa
+
+Bahasa utama dokumentasi repository ini adalah Bahasa Indonesia. Nama file,
+identifier, dan istilah teknis dapat menggunakan bahasa Inggris bila lebih jelas
+atau merupakan istilah baku.
+
+## Lisensi
+
+Kecuali dinyatakan lain pada file atau direktori tertentu, dokumentasi asli di
+repository ini dilisensikan di bawah **Creative Commons Attribution 4.0
+International (CC BY 4.0)**.
+
+- [Ringkasan lisensi CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.id)
+- [Teks lisensi lengkap](https://creativecommons.org/licenses/by/4.0/legalcode.id)
+
+### Atribusi
+
+Nama **Project Guidelines** adalah nama publikasi/repository. Identitas atribusi
+publik yang digunakan untuk dokumentasi asli repository ini adalah **MatryoshX**.
+Gunakan identitas tersebut secara konsisten pada pemberitahuan hak cipta dan
+panduan atribusi.
+
+Format atribusi yang disarankan ketika menggunakan kembali suatu dokumen:
+
+> **Judul:** [judul dokumen], versi [versi].\
+> **Pencipta/atribusi:** MatryoshX.\
+> **Sumber:** [tautan ke dokumen asli].\
+> **Lisensi:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).\
+> **Perubahan:** [tidak ada perubahan / jelaskan perubahan yang dilakukan].
+
+Jika dokumen diterjemahkan, diringkas, diadaptasi, atau digabungkan dengan materi
+lain, pengguna ulang harus menyatakan bahwa perubahan dilakukan dan tidak boleh
+menyiratkan bahwa pencipta asli mendukung atau mengesahkan hasil adaptasi tersebut.
+Atribusi dapat disesuaikan dengan media dan konteks penggunaan, tetapi informasi
+asal, lisensi, serta perubahan harus tetap dapat diketahui.
+
+Materi pihak ketiga tidak otomatis tercakup oleh lisensi repository ini dan tetap
+mengikuti lisensi atau ketentuan pemilik aslinya. Jangan menghapus atribusi atau
+pemberitahuan lisensi dari materi tersebut.
+
+## Kontribusi dan koreksi
+
+Sebelum mengusulkan atau menambahkan dokumen, baca kebijakan tata kelola repository.
+Perubahan substantif pada pedoman harus memperbarui versi dokumen dan dicatat di
+`CHANGELOG.md`.
+
+## Status
+
+Repository ini sedang disiapkan. Status ini akan diperbarui setelah inisialisasi
+dan rilis awal dilakukan.
