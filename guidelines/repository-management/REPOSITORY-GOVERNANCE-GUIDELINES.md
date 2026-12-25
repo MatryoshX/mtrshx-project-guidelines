@@ -1,7 +1,7 @@
 # Repository Governance Guidelines
 
-Versi 1.0 | 24 Desember 2026\
-Status: Draf awal untuk ditinjau\
+Versi 1.0 | 25 Desember 2026\
+Status: Berlaku\
 Lisensi: CC BY 4.0, kecuali dinyatakan lain
 
 ## 1. Tujuan
@@ -296,4 +296,4 @@ Pemilik repository bertanggung jawab untuk:
 
 ## Riwayat dokumen
 
-- 1.0 — 24 Desember 2026: draf awal tata kelola repository.
+- 1.0 — 25 Desember 2026: pedoman tata kelola repository ditetapkan berlaku.

@@ -31,8 +31,7 @@ Tag rilis repository menggunakan CalVer:
 
 `vYYYY.MM.PATCH`
 
-Contoh tag rilis awal yang direncanakan: `v2026.12.0`. Tag tersebut baru dibuat
-setelah isi awal ditinjau dan disetujui pemilik repository.
+Rilis publik pertama repository telah diterbitkan menggunakan tag `v2026.12.0`.
 
 ## Bahasa
 
@@ -82,5 +81,9 @@ Perubahan substantif pada pedoman harus memperbarui versi dokumen dan dicatat di
 
 ## Status
 
-Repository ini sedang disiapkan. Status ini akan diperbarui setelah inisialisasi
-dan rilis awal dilakukan.
+Repository ini telah diinisialisasi dan rilis publik pertamanya telah
+diterbitkan.
+
+Repository memuat pedoman tata kelola yang berlaku serta pedoman pengembangan
+perangkat lunak. Pengembangan selanjutnya dilakukan melalui penambahan dan
+pemeliharaan dokumen pedoman.

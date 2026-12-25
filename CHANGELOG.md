@@ -7,13 +7,11 @@ independen di masing-masing dokumen.
 
 ## [Unreleased]
 
-- Menyiapkan struktur awal repository.
+- Menetapkan Repository Governance Guidelines versi 1.0 sebagai pedoman yang berlaku.
+
+## [v2026.12.0] — 2026-12-24
+
+- Menginisialisasi struktur awal repository.
 - Menambahkan Repository Governance Guidelines versi 1.0.
 - Menambahkan Coding and Git Guidelines versi 1.2.
-
-## Rilis awal yang direncanakan
-
-Tag: `v2026.12.0` (belum diterbitkan).
-
-Rilis awal akan dibuat setelah pemilik meninjau isi dokumen, atribusi, lisensi,
-dan struktur repository.
+- Menerbitkan rilis publik pertama repository dengan tag `v2026.12.0`.
