@@ -1,6 +1,6 @@
 # Repository Governance Guidelines
 
-Versi 1.0 | 25 Desember 2026\
+Versi 1.1 | 27 Desember 2026\
 Status: Berlaku\
 Lisensi: CC BY 4.0, kecuali dinyatakan lain
 
@@ -254,6 +254,10 @@ tingkat normatifnya.
 6. Tag rilis harus menunjuk commit yang telah ditinjau.
 7. Pull request dan issue bersifat opsional selama repository dikelola sendiri;
    kebijakan dapat diperbarui jika kontributor bertambah.
+8. Bila ada pihak selain pemilik yang memiliki izin tulis (orang, asisten AI,
+   atau aplikasi), `main` wajib dilindungi: perubahan masuk lewat pull request,
+   serta force push dan penghapusan branch diblokir. Ketentuan ini mengalahkan
+   butir 7 untuk pull request.
 
 ## 13. Pemeriksaan sebelum rilis
 
@@ -296,4 +300,5 @@ Pemilik repository bertanggung jawab untuk:
 
 ## Riwayat dokumen
 
+- 1.1 — 27 Desember 2026: proteksi branch `main` (bagian 12).
 - 1.0 — 25 Desember 2026: pedoman tata kelola repository ditetapkan berlaku.
