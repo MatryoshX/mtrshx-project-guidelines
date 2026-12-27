@@ -1,7 +1,7 @@
 # Guideline Proyek Coding dan Git
 
 Lisensi dokumen: CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
-Versi 1.2 | 23 Desember 2026 | Disusun dari repo Credential Manager (`MatryoshX/cm-on-go-temp`, sampai commit `679ec04` = CP13.1)
+Versi 1.3 | 27 Desember 2026 | Disusun dari repo Credential Manager (`MatryoshX/cm-on-go-temp`, sampai commit `679ec04` = CP13.1)
 
 ## Cara memakai dokumen ini
 
@@ -66,7 +66,7 @@ Credential Manager memakai tingkat **Ketat**. Catatan: pembagian tiga tingkat in
 | `docs/SETUP-<OS>.md` | Memasang alat dari nol, langkah demi langkah, tabel masalah umum, konsep teknis yang muncul | Ditulis untuk pemilik non-programmer |
 | `docs/PANDUAN-*.md`, `BACKUP-*.md`, `...-HILANG.md` | Panduan pemakaian, pemulihan, prosedur darurat | Menyatakan juga apa yang TIDAK dilindungi |
 | `docs/FONTS.md`, `docs/ICONS.md` | Asal, versi, lisensi, dan cara membuat ulang aset pihak ketiga yang ikut dikemas | Pola yang layak ditiru untuk aset apa pun (mis. `docs/DATA.md` untuk data) |
-| `CHANGELOG.md` [Saran] | Satu sampai tiga baris per versi, terbaru di atas | Ringkas; rincian keputusan tetap di catatan perubahan roadmap. Versi program dan entri teratas harus sama |
+| `CHANGELOG.md` [Saran] | Satu sampai tiga baris per versi, terbaru di atas | Ringkas; rincian keputusan tetap di catatan perubahan roadmap. Versi program dan entri teratas harus sama. Tanggal dan cakupan: bagian 3.6 |
 | `scripts/` | Skrip verifikasi per CP, skrip build, fungsi bersama | Lihat bagian 6 |
 
 ### Isi minimum `ROADMAP.md`
@@ -127,6 +127,12 @@ Credential Manager memakai tingkat **Ketat**. Catatan: pembagian tiga tingkat in
 - [CM] Commit dokumen yang bukan CP (mis. `Dokumen: ROADMAP-V2 ...`) tidak diberi tag.
 
 ---
+
+### 3.6 Entri CHANGELOG per CP
+
+- [CM] Setiap CP punya entri, **termasuk CP yang hanya mengubah dokumen** (memakai versi yang sedang berlaku). Commit `Dokumen:` yang bukan CP tidak perlu entri.
+- [CM] Tanggal = tanggal commit masuk ke GitHub, jadi belum diketahui saat paket dibuat. Entri teratas ditulis `menunggu verifikasi`; paket CP berikutnya mengisinya dari riwayat git, sama seperti pelacak di ROADMAP.
+- [Saran] Perintah `check` menolak entri tanpa tanggal selain yang teratas, supaya tidak ada yang terlewat.
 
 ## 4. Paket pengiriman dan `APPLY.md`
 
@@ -206,6 +212,23 @@ Aturan praktis:
 - Kalau kelak ada kontributor kedua, PR dan issue menjadi jauh lebih berguna; ubah aturan ini saat itu.
 
 ---
+
+### 5.5 Asisten yang terhubung ke GitHub [Saran]
+
+Bila asisten punya connector GitHub, alurnya bisa dipersingkat. Kemampuan bergantung pada izin dan alat yang tersedia, jadi asisten memeriksanya dulu dan menyebut apa yang tidak bisa dilakukan.
+
+| Langkah | Siapa | Catatan |
+|---|---|---|
+| Membaca repo, riwayat, status PR dan CI | Asisten | Acuan memakai isi repo terkini, bukan ingatan dari chat lama |
+| Membuat branch dan PR draf | Asisten, atas permintaan pemilik | CI berjalan sebelum verifikasi manual |
+| Verifikasi di mesin target | Pemilik | Tidak digantikan CI maupun connector |
+| Menggabungkan ke `main` | Pemilik, atau asisten setelah persetujuan eksplisit | Jangan menggabungkan hanya karena CI hijau |
+
+Aturan:
+
+- Asisten tidak menulis langsung ke `main` dan tidak menghapus berkas atau branch tanpa diminta.
+- Bila connector menerima isi berkas (bukan `git push`), setiap berkas ditulis ulang utuh. Sesudahnya ambil branch itu dan bandingkan dengan versi yang sudah diuji.
+- Izin seperlunya saja. Token dan kredensial tidak pernah ditempel di chat.
 
 ## 6. Verifikasi dan pengujian
 
@@ -745,6 +768,10 @@ Di runner Windows, ganti `sha256sum` dengan `Get-FileHash` atau jalankan langkah
 ---
 
 ## Riwayat Perubahan
+
+### Versi 1.3
+
+- **Baru:** bagian 3.6 (entri CHANGELOG per CP dan tanggal setelah verifikasi) dan bagian 5.5 (asisten yang terhubung ke GitHub).
 
 ### Versi 1.2
 
