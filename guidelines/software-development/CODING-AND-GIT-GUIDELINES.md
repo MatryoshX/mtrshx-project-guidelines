@@ -1,7 +1,7 @@
 # Guideline Proyek Coding dan Git
 
 Lisensi dokumen: CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
-Versi 1.4 | 27 Desember 2026 | Disusun dari repo Credential Manager (`MatryoshX/cm-on-go-temp`, sampai commit `679ec04` = CP13.1)
+Versi 1.5 | 27 Desember 2026 | Disusun dari repo Credential Manager (`MatryoshX/cm-on-go-temp`, sampai commit `679ec04` = CP13.1)
 
 ## Cara memakai dokumen ini
 
@@ -22,11 +22,11 @@ Versi 1.4 | 27 Desember 2026 | Disusun dari repo Credential Manager (`MatryoshX/
 ## 0. Ringkasan (siap ditempel ke instruksi project)
 
 1. **Satu dokumen acuan** (`docs/ROADMAP.md`) memuat keputusan terkunci, aturan, daftar checkpoint, pelacak status, dan catatan perubahan. Asisten membacanya di awal setiap sesi.
-2. **Kerja per checkpoint (CP):** satu CP = satu chat = satu paket = satu commit = satu tag.
+2. **Kerja per checkpoint (CP):** satu CP = satu chat = satu perubahan terukur. Untuk proyek Standar/Ketat yang memakai alur formal, satu CP = satu branch/PR = satu squash commit = satu tag. Untuk proyek Ringan atau perubahan sederhana yang tidak diwajibkan PR, commit langsung tetap diperbolehkan sesuai bagian 5.
 3. **Nomor CP tidak berubah.** Koreksi dan tambahan memakai akhiran (`CP9.1`). Tidak ada penyisipan atau penomoran ulang. CP yang belum dikerjakan boleh berubah atas keputusan pemilik, dan perubahannya dicatat.
 4. **Ukuran dinyatakan di awal** setiap CP. Bila perkiraan melebihi sekitar 600 baris efektif, usulkan dipecah (tiap bagian tidak di bawah sekitar 250). Ukuran sebenarnya dilaporkan apa adanya, tidak ditambah-tambah.
 5. **Setiap CP punya "Selesai bila"** yang bisa diuji, bukan perasaan.
-6. **Paket dikirim dengan `APPLY.md`:** apa yang berubah, cara menerapkan, cara memverifikasi, cara kembali.
+6. **Cara pengiriman menyesuaikan proyek:** PR menjadi paket implementasi utama untuk CP formal pada repo GitHub; `APPLY.md` menjadi catatan verifikasi/penerapan. ZIP/patch menjadi fallback bila connector atau kondisi repo tidak mendukung branch/PR.
 7. **Verifikasi dua lapis:** skrip otomatis, lalu langkah manual berlabel yang dijalankan pemilik di mesin targetnya. Status "Selesai" baru ditulis setelah pemilik melapor.
 8. **Lapor jujur:** katakan apa yang sudah diuji (dan di mana) dan apa yang BELUM diuji.
 9. **Kode bersih:** formatter dan linter bersih tiap paket, tes di file terpisah, tanpa kode mati, komentar menjelaskan alasan, visibilitas secukupnya, logika bisnis terpisah dari HTTP/UI.
@@ -89,17 +89,17 @@ Credential Manager memakai tingkat **Ketat**. Catatan: pembagian tiga tingkat in
 
 ### 3.1 Siklus satu CP
 
-[CM] Satu CP dikerjakan dalam satu chat dan menghasilkan satu paket.
+[CM] Satu CP dikerjakan dalam satu chat. Untuk proyek Standar/Ketat dengan workflow formal, hasilnya disalurkan melalui satu branch dan satu PR; workflow sederhana dapat berupa perubahan lokal atau ZIP.
 
-1. **Awal chat:** asisten membaca dokumen acuan, mengukur ruang lingkup CP, dan menyatakan **perkiraan ukuran** (baris efektif di luar tes, dokumen, skrip, dan data). Bila di atas sekitar 600 baris, asisten mengusulkan pemecahan.
-2. **Keputusan pemilik** dikumpulkan di awal bila ada pilihan desain (mis. "cadangan dipilih lewat jendela Save bawaan browser"). Keputusan dicatat dengan alasan.
-3. **Implementasi** oleh asisten, dalam batas aturan kode (bagian 7).
-4. **Pemeriksaan di sandbox asisten:** format, lint, tes unit dan integrasi, dan bila memungkinkan uji sungguhan terhadap program yang berjalan (server diuji dari luar, browser sungguhan lewat otomasi).
-5. **Pengiriman paket** (bagian 4) beserta laporan: ukuran sebenarnya dibanding perkiraan (dan kenapa selisih), jumlah tes, apa yang sudah diuji, dan apa yang BELUM diuji.
-6. **Penerapan dan verifikasi oleh pemilik** di mesin targetnya, memakai skrip dan langkah manual.
-7. **Temuan** dari verifikasi diperbaiki sebelum commit bila kecil, atau menjadi CP tambahan (`CPN.1`) bila sudah di-commit atau cukup besar.
-8. **Commit, tag, push.** Pelacak status dan catatan perubahan diperbarui. Tanggal "selesai" di pelacak = tanggal commit masuk ke GitHub.
-9. **Dokumen pengguna** yang terdampak (README, panduan) diperbarui di CP yang sama.
+1. **Awal chat:** baca dokumen acuan, ukur ruang lingkup, nyatakan estimasi. Usulkan pemecahan bila efektif di atas sekitar 600 baris.
+2. **Keputusan pemilik:** kumpulkan pilihan desain berdampak dan catat alasan.
+3. **Implementasi:** kerjakan sesuai cakupan CP.
+4. **Pemeriksaan asisten:** jalankan format, lint, tes, dan uji sungguhan bila memungkinkan; laporkan lingkungan dan batasannya.
+5. **Pengiriman:** untuk workflow PR, buat branch dari `main` terbaru dan Draft PR dengan ringkasan, file, keputusan, ukuran, tes, dan hal yang belum diuji.
+6. **Verifikasi pemilik:** ambil branch PR yang akan digabung dan lakukan verifikasi otomatis serta manual di mesin target. CI tidak menggantikan verifikasi ini.
+7. **Temuan:** perbaiki pada branch/PR yang sama selama dalam cakupan CP; ulangi pemeriksaan terdampak. Perubahan besar menjadi CP tambahan.
+8. **Penyelesaian:** pemilik menyetujui dan squash-merge PR. Tag CP dibuat pada commit hasil merge di `main`. Workflow sederhana mengikuti bagian 5.
+9. **Dokumentasi:** perbarui dokumen pengguna yang terdampak bila termasuk cakupan CP.
 
 ### 3.2 Penomoran dan perubahan rencana
 
@@ -134,29 +134,22 @@ Credential Manager memakai tingkat **Ketat**. Catatan: pembagian tiga tingkat in
 - [CM] Tanggal = tanggal commit masuk ke GitHub, jadi belum diketahui saat paket dibuat. Entri teratas ditulis `menunggu verifikasi`; paket CP berikutnya mengisinya dari riwayat git, sama seperti pelacak di ROADMAP.
 - [Saran] Perintah `check` menolak entri tanpa tanggal selain yang teratas, supaya tidak ada yang terlewat.
 
-## 4. Paket pengiriman dan `APPLY.md`
+## 4. Paket implementasi dan `APPLY.md`
 
-[CM] Asisten tidak menyuruh pemilik mengedit kode satu per satu. Setiap CP dikirim sebagai paket:
+Cara pengiriman mengikuti tingkat proyek dan kemampuan integrasi GitHub:
 
-```
-cm-cpN.zip
-  cm-cpN/
-    APPLY.md     baca dulu: cara menerapkan, daftar file, cara verifikasi, cara kembali
-    project/     file yang ditambah atau diubah, struktur folder sama dengan proyek
-cm-cpN.patch     patch git, file terpisah (opsional)
-```
+- **Proyek Standar/Ketat dengan workflow formal:** branch dan PR menjadi paket implementasi utama. Asisten bekerja pada branch terpisah dari `main`, lalu membuka Draft PR. Diff, commit, laporan, dan diskusi PR menjadi rekam jejak perubahan.
+- **Proyek Ringan atau perubahan sederhana:** perubahan lokal, patch, atau ZIP masih dapat digunakan bila aturan branch protection tidak mewajibkan PR.
+- **Fallback:** gunakan ZIP/patch bila connector tidak dapat membuat branch/PR, file terlalu besar/biner, atau operasi GitHub gagal. Sertakan `APPLY.md` dan instruksi pemulihan.
 
-Cara menerapkan (ringkas): ekstrak zip, salin isi `project\` ke folder proyek (timpa), jalankan langkah verifikasi di `APPLY.md`, lalu `git add -A`, `git commit`, `git tag cpN`.
+Untuk PR, `APPLY.md` menjadi ringkasan operasional: branch/PR, daftar file, cara mengambil branch, pemeriksaan lokal, hasil yang diharapkan, risiko, dan cara membatalkan perubahan. Bukan lagi instruksi menyalin ZIP.
 
-Cara kembali: `git reset --hard cp(N-1)` membuang perubahan yang **belum di-commit**.
+Cara kembali:
+- Sebelum perubahan lokal di-commit: pulihkan working tree hanya setelah memastikan tidak ada pekerjaan pengguna yang perlu dipertahankan.
+- Perubahan di branch remote: tutup PR dan hapus branch hanya atas keputusan pemilik.
+- Setelah merge: gunakan `git revert` atau CP koreksi. Jangan menulis ulang riwayat yang sudah dipublikasikan atau memakai `push --force`.
 
-[Saran] Setelah paket di-push, jangan memakai `reset --hard` lalu `push --force`. Pakai `git revert`, atau terbitkan CP tambahan. Tag ringan (lightweight) tidak ikut `git push --follow-tags`, jadi dorong tag dengan `git push origin cpN` (atau `git push --tags`).
-
-[Saran] File yang **dihapus** oleh sebuah CP tidak ikut tersalin lewat "timpa". `APPLY.md` harus mendaftarkannya sebagai langkah `git rm` tersendiri.
-
-Template `APPLY.md` ada di Lampiran A.
-
----
+Bila PR digunakan untuk satu CP, gunakan squash merge agar hasil akhirnya tetap satu commit CP di `main`. Tag CP dibuat setelah merge dan menunjuk commit hasil squash merge.
 
 ## 5. Git dan GitHub
 
@@ -164,7 +157,7 @@ Template `APPLY.md` ada di Lampiran A.
 
 - [CM] Satu baris, pola `CPn: deskripsi singkat` (Indonesia), mis. `CP12: generator hiragana, katakana, kanji`. Tanpa badan commit; rincian ada di catatan perubahan.
 - [CM] Commit non-CP memakai awalan `Dokumen:`.
-- [CM] Satu CP = satu commit, langsung di `main` (proyek dikerjakan satu orang).
+- [CM] Pada workflow sederhana tanpa kewajiban PR, satu CP dapat menjadi satu commit langsung di `main`. Pada workflow PR, satu CP digabung dengan squash sehingga hasilnya satu commit di `main`.
 - [CM] Tag memakai jenis **ringan** (`git tag cp7`) dan didorong satu per satu (`git push origin cp7`).
 - **Tag ringan vs beranotasi** (diuji langsung pada repo percobaan, 2026-12-11):
 
@@ -196,43 +189,43 @@ Template `APPLY.md` ada di Lampiran A.
 
 ### 5.4 Branch, issue, dan pull request untuk proyek satu orang [Saran]
 
-CM mengerjakan semuanya langsung di `main` tanpa branch, issue, atau PR, dan itu **sah** untuk proyek satu orang. Melihat diff di IDE (mis. VSCode) sudah memenuhi fungsi "meninjau perubahan". Yang tidak diberikan IDE:
+Branch, issue, dan PR menambah jejak peninjauan, tetapi tidak semua perubahan memerlukan proses yang sama.
 
-| Fitur | Yang diberikan | Perlu untuk proyek satu orang? |
-|---|---|---|
-| Branch | `main` tetap utuh selagi eksperimen berlangsung; mudah dibuang | Hanya untuk eksperimen berisiko atau berhari-hari. Perubahan biasa langsung ke `main` |
-| Pull request | CI berjalan **sebelum** kode masuk `main`; deskripsi dan diff tersimpan permanen; bisa di-revert satu klik | Opsional. Bernilai bila ada CI dan CP yang berisiko. Tanpa CI, manfaatnya kecil |
-| Issue | Daftar tugas dan bug yang bisa dirujuk dari commit (`Fixes #3`) | Tidak perlu bila backlog sudah ada di ROADMAP. Pilih **satu** sumber kebenaran: ROADMAP atau Issues, jangan dua-duanya |
+| Kondisi | Workflow yang disarankan |
+|---|---|
+| Proyek Ringan atau perubahan kecil, tanpa aturan yang mewajibkan PR | Commit langsung ke `main` dapat digunakan; branch untuk eksperimen atau perubahan berisiko |
+| Proyek Standar/Ketat dengan checkpoint dan verifikasi formal | Satu branch dan satu PR untuk setiap CP; pemilik memverifikasi branch sebelum merge |
+| Aturan branch protection mewajibkan PR | Semua perubahan ke branch terlindungi harus melalui PR, termasuk perubahan kecil |
 
-Aturan praktis:
-
-- **Ringan dan Standar:** commit langsung ke `main`; branch hanya untuk eksperimen.
-- **Ketat:** PR untuk CP yang menyentuh keamanan atau format data, dengan CI hijau sebagai syarat gabung.
-- Bila memakai PR, gabungkan dengan *squash* supaya aturan "satu CP = satu commit" tetap terjaga, lalu buat tag di `main` setelah merge.
-- Kalau kelak ada kontributor kedua, PR dan issue menjadi jauh lebih berguna; ubah aturan ini saat itu.
-
----
+PR tidak mensyaratkan Issue. Bila ROADMAP sudah menjadi backlog, jangan menggandakan daftar pekerjaan di Issues. Bila PR dipakai untuk satu CP, gunakan squash merge agar hasil di `main` tetap satu commit CP, kemudian buat tag pada commit hasil merge.
 
 ### 5.5 Asisten yang terhubung ke GitHub [Saran]
 
-Bila asisten punya connector GitHub, alurnya bisa dipersingkat. Kemampuan bergantung pada izin dan alat yang tersedia, jadi asisten memeriksanya dulu dan menyebut apa yang tidak bisa dilakukan.
+Bila asisten memiliki connector GitHub dengan izin yang sesuai, workflow proyek formal dapat dilakukan langsung pada repository tanpa ZIP sebagai perantara. Asisten harus memeriksa kemampuan connector dan tidak mengasumsikan operasi yang belum tersedia.
 
-| Langkah | Siapa | Catatan |
+| Langkah | Penanggung jawab | Ketentuan |
 |---|---|---|
-| Membaca repo, riwayat, status PR dan CI | Asisten | Acuan memakai isi repo terkini, bukan ingatan dari chat lama |
-| Membuat branch dan PR draf | Asisten, atas permintaan pemilik | CI berjalan sebelum verifikasi manual |
-| Verifikasi di mesin target | Pemilik | Tidak digantikan CI maupun connector |
-| Menggabungkan ke `main` | Pemilik, atau asisten setelah persetujuan eksplisit | Jangan menggabungkan hanya karena CI hijau |
+| Membaca dokumen acuan, status branch, riwayat, PR, dan CI | Asisten | Gunakan kondisi repository terkini |
+| Membuat branch dari `main` terbaru | Asisten | Satu branch per CP; nama branch deskriptif |
+| Implementasi dan commit pada branch | Asisten | Tidak menulis ke `main`; perubahan dalam cakupan CP |
+| Membuka Draft PR | Asisten | Sertakan ringkasan, alasan, file berubah, keputusan, ukuran, tes, hal yang belum diuji, risiko, dan langkah verifikasi lokal |
+| Mengambil branch dan verifikasi di mesin target | Pemilik | Verifikasi pada commit/HEAD PR yang akan digabung |
+| Memperbaiki temuan | Asisten | Pada branch/PR yang sama; pemeriksaan terdampak diulang |
+| Menyetujui dan merge dengan squash | Pemilik | Hanya setelah verifikasi lokal dan CI relevan |
+| Membuat tag CP dan sinkronisasi lokal | Pemilik | Tag menunjuk commit hasil squash merge di `main` |
 
-Aturan:
+Aturan keselamatan:
 
-- Asisten tidak menulis langsung ke `main` dan tidak menghapus berkas atau branch tanpa diminta.
-- Bila connector menerima isi berkas (bukan `git push`), setiap berkas ditulis ulang utuh. Sesudahnya ambil branch itu dan bandingkan dengan versi yang sudah diuji.
-- Izin seperlunya saja. Token dan kredensial tidak pernah ditempel di chat.
+- Asisten tidak boleh menulis langsung ke `main`, menyetujui PR atas nama pemilik, menggabungkan PR, atau menghapus branch tanpa persetujuan eksplisit.
+- Draft PR bukan persetujuan atau bukti bahwa perubahan aman digabung.
+- Pemilik memastikan HEAD lokal cocok dengan commit PR yang diverifikasi. Jika branch berubah setelah pengujian, pemeriksaan terdampak diulang.
+- Jika connector menulis file melalui Contents API, bukan operasi Git biasa, setiap file dapat menjadi commit terpisah. Asisten harus memeriksa hasil akhir branch dan menjelaskan jumlah commit. Squash merge merangkum CP menjadi satu commit di `main`.
+- Jika connector tidak mendukung operasi yang diperlukan, gunakan ZIP/patch sebagai fallback; jangan mengklaim branch/PR telah dibuat.
+- Berikan izin minimum. Token, password, dan kredensial tidak boleh ditempel di chat.
 
 ### 5.6 Proteksi branch `main` [Saran]
 
-Wajib bila ada pihak selain pemilik yang memiliki izin tulis (orang, asisten AI, atau aplikasi). Ini mengalahkan aturan commit langsung di bagian 5.4. Asisten yang bekerja lewat akun pemilik tercatat sebagai pemilik, jadi GitHub tidak bisa membedakan keduanya.
+Proteksi branch wajib bila pihak selain pemilik memiliki izin tulis (orang, asisten AI, atau aplikasi). Aturan ini mengalahkan pilihan commit langsung ke `main` pada bagian 5.4. Jangan mengandalkan asumsi bahwa tindakan asisten melalui connector dapat dibedakan dari tindakan pemilik.
 
 Di GitHub: **Settings > Rules > Rulesets > New branch ruleset**.
 
@@ -247,8 +240,8 @@ Di GitHub: **Settings > Rules > Rulesets > New branch ruleset**.
 | Bypass list | kosong |
 
 - Ruleset tersedia untuk repo publik di GitHub Free; repo privat memerlukan paket berbayar.
-- Proteksi ini tidak menghalangi penggabungan PR oleh pihak yang punya izin tulis bila *approvals* `0`. Aturan "gabung hanya setelah persetujuan pemilik" (bagian 5.5) tetap harus dipatuhi.
-- Setelah aktif, coba sekali push langsung ke `main` dari commit uji; push itu harus ditolak.
+- Dengan *required approvals* `0`, ruleset tidak menjamin pemilik menjadi satu-satunya pihak yang dapat merge. Aturan operasional tetap: asisten tidak merge tanpa persetujuan eksplisit pemilik.
+- Setelah aktif, uji bahwa push langsung ke `main` ditolak menggunakan perubahan aman yang dapat dibatalkan.
 
 ## 6. Verifikasi dan pengujian
 
@@ -475,7 +468,7 @@ Gabungan `ROADMAP.md` bagian 11 dan `ROADMAP-V2.md` bagian 4, dengan penjelasan.
 
 **Saat bekerja**
 
-4. Satu CP menghasilkan satu paket dengan `APPLY.md` (bagian 4).
+4. Untuk CP formal pada repository GitHub, buat branch dan Draft PR sebagai paket implementasi (bagian 4 dan 5.5). `APPLY.md` menjadi catatan verifikasi/penerapan; ZIP/patch hanya fallback. Untuk workflow sederhana, ikuti metode pengiriman yang dipilih proyek.
 5. Jaga kode sederhana, bersih, dan tanpa fitur yang tidak diminta. `fmt` dan `lint -D warnings` bersih di setiap paket. Tes unit di file terpisah.
 6. Jangan menambah dependensi tanpa alasan tertulis dan persetujuan. Jangan mengubah profil build yang berdampak keamanan tanpa mengukur.
 7. Perubahan format data wajib disertai versi, migrasi, dan tes fixture format lama.
@@ -545,46 +538,58 @@ Hal yang **tidak** ditemukan di repo CM. Semuanya opsional dan menjadi keputusan
 
 ## Lampiran A. Template `APPLY.md`
 
+Untuk workflow branch/PR, file ini menjadi catatan verifikasi dan tidak menginstruksikan penyalinan ZIP.
+
 ```markdown
 # APPLY - CPn: <judul> (versi X.Y.Z)
 
 ## Ringkasan
-<dua sampai lima kalimat: apa yang berubah dan kenapa>
+<apa yang berubah dan alasan>
+
+## Branch dan PR
+Branch: <nama branch>
+PR: <URL>
+Base: main
+Commit/HEAD yang diverifikasi: <SHA>
 
 ## Ukuran
-Perkiraan awal: <N> baris. Sebenarnya: <M> baris efektif di luar tes, dokumen, skrip, data.
+Perkiraan awal: <N> baris. Sebenarnya: <M> baris efektif.
 <bila berbeda: bagian mana dan kenapa>
 
 ## File
 Ditambah : <daftar>
 Diubah   : <daftar>
-Dihapus  : <daftar; jalankan git rm untuk ini>
+Dihapus  : <daftar>
 
-## Cara menerapkan
-1. Ekstrak zip.
-2. Salin isi `project\` ke folder proyek (timpa bila ditanya).
-3. Hapus file lama: `git rm --ignore-unmatch <file>`.
-4. Jalankan verifikasi (di bawah).
-5. `git add -A`, lalu `git status` untuk memeriksa isinya.
-6. `git commit -m "CPn: <deskripsi>"`, `git tag cpN`, `git push`, `git push origin cpN`.
-
-## Verifikasi
-Otomatis: `<perintah skrip verify>` (semua baris harus [OK]).
-Manual (laporkan hasil per label):
-- A1: <langkah> -> <hasil yang diharapkan>
-- A2: ...
+## Verifikasi lokal
+1. Ambil branch:
+   `git fetch origin`
+   `git switch --track origin/<nama-branch>`
+2. Jalankan:
+   - Otomatis: <perintah> -> <hasil yang diharapkan>
+   - Manual A1: <langkah> -> <hasil yang diharapkan>
+   - Manual A2: ...
+3. Pastikan commit lokal sama dengan HEAD PR yang diuji:
+   `git rev-parse HEAD`
 
 ## Sudah dan belum diuji
 Sudah diuji di <lingkungan>: <daftar, termasuk jumlah tes>.
-BELUM diuji: <daftar; ini yang diverifikasi pemilik>.
+BELUM diuji: <daftar yang perlu diverifikasi pemilik>.
 
 ## Risiko dan catatan keamanan
-<area berisiko, batasan fitur, hal yang perlu diperhatikan>
+<risiko, batasan, migrasi, atau perhatian>
+
+## Setelah verifikasi
+- Jika lulus: pemilik menyetujui dan squash-merge PR.
+- Jika gagal: tulis temuan pada PR; perbaikan dilakukan pada branch yang sama dan pemeriksaan terdampak diulang.
+- Setelah merge: sinkronkan main lokal dan buat tag CP pada commit hasil merge.
 
 ## Cara kembali
-Sebelum commit: `git reset --hard cp(N-1)` (membuang perubahan yang belum di-commit).
-Sesudah push: `git revert <commit>` atau CP tambahan. Jangan `push --force`.
+Sebelum merge: tutup PR; hapus branch hanya bila pemilik menyetujui dan tidak ada pekerjaan yang perlu dipertahankan.
+Sesudah merge: `git revert <commit>` atau CP koreksi. Jangan `push --force`.
 ```
+
+Untuk fallback ZIP/patch, tambahkan langkah ekstraksi/penyalinan dan daftar eksplisit file yang harus dihapus. Jangan menganggap penyalinan menimpa file akan menghapus file lama.
 
 ## Lampiran B. Template entri CP di `ROADMAP`
 
@@ -788,6 +793,34 @@ Di runner Windows, ganti `sha256sum` dengan `Get-FileHash` atau jalankan langkah
 ---
 
 ## Riwayat Perubahan
+
+### Versi 1.5
+
+- **Diubah:** workflow proyek formal menggunakan branch dan PR sebagai paket implementasi utama; verifikasi lokal pemilik tetap wajib.
+- **Diubah:** `APPLY.md` menjadi catatan verifikasi/penerapan, dengan ZIP/patch sebagai fallback.
+- **Diperjelas:** aturan branch protection tetap mewajibkan PR bila pihak selain pemilik memiliki izin tulis.
+
+### Versi 1.4
+
+- **Baru:** bagian 5.6 (proteksi branch `main`).
+
+### Versi 1.3
+
+- **Baru:** bagian 3.6 (entri CHANGELOG per CP dan tanggal setelah verifikasi) dan bagian 5.5 (asisten yang terhubung ke GitHub).
+
+### Versi 1.2
+
+- **Baru:** bagian 6.6 (alur rilis: langkah netral bahasa dan peta artefak per bahasa).
+- Templat CD di Lampiran E diganti templat rilis berupa draf yang diterbitkan pemilik.
+- **Dihapus:** bagian 14 dan catatan status proyek lain; hal khusus proyek ditulis di dokumen acuan proyeknya.
+
+### Versi 1.1
+
+- **Netral bahasa.** Bagian 7 tidak lagi mengandaikan Rust; bagian 7.2 memuat peta alat untuk 12 bahasa dan 7.3 menjelaskan mana aturan yang bergantung bahasa dan mana yang tidak.
+- **Baru:** bagian 5.4 (branch, issue, dan pull request untuk proyek satu orang), bagian 6.5 (CI/CD), Lampiran E (templat CI).
+- **Tag ringan vs beranotasi** dijelaskan dan diuji langsung (bagian 5.1).
+- **Dua nama author di CM** bukan lagi "celah": penyebabnya identitas dummy di awal, sudah diganti (bagian 5.3).
+
 
 ### Versi 1.4
 

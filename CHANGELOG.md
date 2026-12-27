@@ -12,6 +12,7 @@ independen di masing-masing dokumen.
   terhubung ke GitHub.
 - Repository Governance Guidelines versi 1.1: `main` dilindungi bila ada izin tulis selain pemilik.
 - Coding and Git Guidelines versi 1.4: pengaturan proteksi branch `main`.
+- Coding and Git Guidelines versi 1.5: workflow branch/PR untuk checkpoint formal, verifikasi lokal pemilik, dan ZIP/patch sebagai fallback.
 
 ## [v2026.12.0] — 2026-12-24
 
