@@ -10,6 +10,7 @@ independen di masing-masing dokumen.
 - Menetapkan Repository Governance Guidelines versi 1.0 sebagai pedoman yang berlaku.
 - Coding and Git Guidelines versi 1.3: tanggal CHANGELOG diisi setelah verifikasi, dan alur asisten yang
   terhubung ke GitHub.
+- Repository Governance Guidelines versi 1.1: `main` dilindungi bila ada izin tulis selain pemilik.
 
 ## [v2026.12.0] — 2026-12-24
 
