@@ -1,7 +1,7 @@
 # Guideline Proyek Coding dan Git
 
 Lisensi dokumen: CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
-Versi 1.3 | 27 Desember 2026 | Disusun dari repo Credential Manager (`MatryoshX/cm-on-go-temp`, sampai commit `679ec04` = CP13.1)
+Versi 1.4 | 27 Desember 2026 | Disusun dari repo Credential Manager (`MatryoshX/cm-on-go-temp`, sampai commit `679ec04` = CP13.1)
 
 ## Cara memakai dokumen ini
 
@@ -229,6 +229,26 @@ Aturan:
 - Asisten tidak menulis langsung ke `main` dan tidak menghapus berkas atau branch tanpa diminta.
 - Bila connector menerima isi berkas (bukan `git push`), setiap berkas ditulis ulang utuh. Sesudahnya ambil branch itu dan bandingkan dengan versi yang sudah diuji.
 - Izin seperlunya saja. Token dan kredensial tidak pernah ditempel di chat.
+
+### 5.6 Proteksi branch `main` [Saran]
+
+Wajib bila ada pihak selain pemilik yang memiliki izin tulis (orang, asisten AI, atau aplikasi). Ini mengalahkan aturan commit langsung di bagian 5.4. Asisten yang bekerja lewat akun pemilik tercatat sebagai pemilik, jadi GitHub tidak bisa membedakan keduanya.
+
+Di GitHub: **Settings > Rules > Rulesets > New branch ruleset**.
+
+| Pengaturan | Nilai |
+|---|---|
+| Enforcement status | Active |
+| Target branches | default branch |
+| Restrict deletions | aktif |
+| Block force pushes | aktif |
+| Require a pull request before merging | aktif; *required approvals* `0` bila bekerja sendiri |
+| Require status checks to pass | aktif bila proyek punya CI |
+| Bypass list | kosong |
+
+- Ruleset tersedia untuk repo publik di GitHub Free; repo privat memerlukan paket berbayar.
+- Proteksi ini tidak menghalangi penggabungan PR oleh pihak yang punya izin tulis bila *approvals* `0`. Aturan "gabung hanya setelah persetujuan pemilik" (bagian 5.5) tetap harus dipatuhi.
+- Setelah aktif, coba sekali push langsung ke `main` dari commit uji; push itu harus ditolak.
 
 ## 6. Verifikasi dan pengujian
 
@@ -768,6 +788,10 @@ Di runner Windows, ganti `sha256sum` dengan `Get-FileHash` atau jalankan langkah
 ---
 
 ## Riwayat Perubahan
+
+### Versi 1.4
+
+- **Baru:** bagian 5.6 (proteksi branch `main`).
 
 ### Versi 1.3
 
