@@ -22,6 +22,7 @@ Lisensi: CC BY 4.0, kecuali dinyatakan lain
 14. [Responsive & Adaptive Design](#14-responsive--adaptive-design)
 15. [Anti-Patterns & Quality Standards](#15-anti-patterns--quality-standards)
 16. [Design Review & Validation](#16-design-review--validation)
+- [Referensi](#referensi)
 
 ---
 
@@ -130,9 +131,9 @@ Untuk membedakan tingkat kewajiban setiap ketentuan, dokumen ini mengadaptasi ti
 | MUST NOT | **Tidak boleh/dilarang:** tindakan atau kondisi yang merupakan larangan mutlak dalam cakupan penerapannya. |
 | SHOULD | **Sebaiknya:** rekomendasi kuat yang umumnya diikuti. Penyimpangan dapat diterima jika terdapat alasan kontekstual yang sah dan dampaknya telah dipertimbangkan. |
 | SHOULD NOT | **Sebaiknya dihindari:** praktik yang umumnya tidak dianjurkan. Penerapan dapat diterima jika alasan dan konsekuensinya telah dipertimbangkan. |
-| MAY | **Dapat/opsional:** pilihan yang boleh diterapkan atau tidak sesuai kebutuhan dan konteks. |
+| MAY | **Boleh/opsional:** pilihan yang dapat diterapkan atau tidak sesuai kebutuhan dan konteks. |
 
-Padanan tersebut digunakan secara konsisten: kata "harus/wajib" menyatakan MUST, "tidak boleh/dilarang" menyatakan MUST NOT, "sebaiknya" menyatakan SHOULD, dan "sebaiknya dihindari" menyatakan SHOULD NOT. Kata kerja yang sama sekali tidak digunakan untuk menyatakan tingkat kewajiban tertentu tetap mengikuti makna bahasa umumnya.
+Dalam uraian utama, padanan tersebut digunakan secara konsisten: "harus/wajib" menyatakan MUST; "tidak boleh/dilarang" dan "jangan" menyatakan MUST NOT; "sebaiknya" dan "hindari" menyatakan SHOULD atau SHOULD NOT sesuai konteks kalimat; sedangkan "boleh/opsional" menyatakan MAY. Kata-kata tersebut hanya membawa tingkat kewajiban ini ketika digunakan untuk menyatakan ketentuan, bukan ketika muncul sebagai bagian dari uraian deskriptif.
 
 ### 1.7 Cara Menggunakan Dokumen
 
