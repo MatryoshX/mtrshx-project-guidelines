@@ -580,7 +580,138 @@ Keputusan penting mengenai kategori, terminologi, dan perubahan hierarki sebaikn
 
 ## 5. Layout & Composition
 
-*Bagian ini akan disusun pada tahap berikutnya.*
+Layout dan composition mengatur bagaimana area antarmuka, konten, dan elemen fungsional ditempatkan serta dihubungkan dalam suatu halaman atau tampilan. Tujuannya adalah membentuk susunan yang mendukung tugas pengguna, mencerminkan struktur informasi, dan bekerja sesuai konteks produk.
+
+Bagian ini membahas organisasi ruang dan susunan elemen secara keseluruhan. Penekanan visual untuk menentukan tingkat kepentingan dibahas pada Visual Hierarchy; aturan tipografi, warna, dan jarak terperinci dibahas pada bagian masing-masing. Adaptasi terhadap ukuran layar dan perangkat dibahas pada Responsive & Adaptive Design.
+
+### 5.1 Menentukan Layout Berdasarkan Tujuan dan Konten
+
+Layout harus ditentukan berdasarkan tujuan halaman, jenis konten, dan tindakan yang perlu dilakukan pengguna, bukan semata-mata mengikuti pola atau template yang sedang populer.
+
+- Identifikasi tujuan utama setiap halaman atau tampilan sebelum menentukan susunannya.
+- Tempatkan konten dan fungsi berdasarkan hubungan serta kebutuhan penggunaannya.
+- Pilih komposisi yang sesuai dengan karakter konten, seperti membaca, membandingkan, mengelola data, membuat konten, atau menyelesaikan tugas bertahap.
+- Hindari menambahkan panel, kolom, atau wadah yang tidak memiliki fungsi yang jelas.
+- Jangan memaksakan satu layout ke seluruh halaman apabila kebutuhan konten dan tugasnya berbeda.
+
+Layout yang baik membantu pengguna memahami bagaimana bagian-bagian halaman saling berhubungan dan bagaimana mereka dapat melanjutkan tugas.
+
+### 5.2 Menyusun Area dan Wilayah Konten
+
+Halaman dapat dibagi menjadi beberapa wilayah berdasarkan fungsi, misalnya area navigasi, area kerja utama, panel pendukung, atau area tindakan.
+
+- Pisahkan wilayah berdasarkan perbedaan fungsi atau konteks yang bermakna.
+- Pastikan area utama memperoleh ruang yang memadai untuk menjalankan tugas inti.
+- Tempatkan fungsi pendukung dekat dengan konten atau aktivitas yang terkait apabila kedekatan tersebut membantu pemahaman.
+- Hindari fragmentasi halaman menjadi terlalu banyak panel yang membuat konteks terpecah.
+- Gunakan pembatas, latar, atau wadah hanya apabila membantu menjelaskan hubungan antarwilayah.
+- Pertahankan hubungan yang jelas antara konten utama dan kontrol yang memengaruhinya.
+
+Pembagian area harus mencerminkan model kerja produk, bukan sekadar meniru struktur teknis atau organisasi internal.
+
+### 5.3 Menggunakan Grid dan Kolom secara Terarah
+
+Grid dan kolom dapat membantu menyusun konten secara teratur serta menjaga hubungan antarbagian.
+
+- Gunakan sistem grid apabila membantu mengatur alignment, lebar konten, atau hubungan antarwilayah.
+- Tentukan jumlah dan ukuran kolom berdasarkan kebutuhan konten serta pola penggunaan.
+- Pastikan elemen yang saling berkaitan mengikuti acuan susunan yang konsisten.
+- Hindari penggunaan grid yang membatasi konten atau menghasilkan ruang kosong yang tidak memiliki tujuan.
+- Jangan menganggap jumlah kolom tertentu sebagai standar universal untuk semua jenis halaman.
+- Gunakan susunan bebas apabila karakter konten memang membutuhkan komposisi yang tidak cocok dengan grid kaku.
+
+Grid adalah alat bantu komposisi, bukan tujuan desain. Penggunaannya harus mendukung keteraturan tanpa membuat seluruh halaman terasa seragam.
+
+### 5.4 Menjaga Alignment dan Hubungan Antar Elemen
+
+Alignment membantu membentuk keteraturan dan memperjelas hubungan antar elemen dalam sebuah komposisi.
+
+- Sejajarkan elemen yang memiliki hubungan fungsi atau struktur apabila hal tersebut memudahkan pemindaian dan pemahaman.
+- Gunakan acuan alignment yang konsisten dalam area yang sama.
+- Hindari pergeseran posisi yang tidak memiliki alasan fungsional atau komposisional.
+- Pastikan label, kontrol, konten, dan tindakan yang saling terkait tersusun dengan hubungan yang mudah dikenali.
+- Jangan memaksakan alignment identik pada elemen yang memiliki kebutuhan atau perilaku berbeda.
+
+Alignment harus mendukung hubungan yang bermakna. Keseragaman posisi tanpa mempertimbangkan fungsi dapat justru mengaburkan struktur.
+
+### 5.5 Mengelompokkan Konten dan Fungsi yang Berkaitan
+
+Elemen yang memiliki hubungan konseptual atau digunakan dalam tugas yang sama sebaiknya disusun sebagai satu kelompok yang dapat dikenali.
+
+- Tempatkan informasi dan kontrol yang saling berkaitan dalam kedekatan yang masuk akal.
+- Pisahkan kelompok dengan fungsi berbeda agar konteksnya tidak tercampur.
+- Gunakan section, panel, daftar, tabel, atau pola pengelompokan lain berdasarkan sifat kontennya.
+- Hindari membungkus setiap elemen ke dalam card atau container terpisah tanpa kebutuhan yang jelas.
+- Pastikan pengelompokan tidak menyembunyikan hubungan lintas bagian yang penting.
+- Pertahankan pola pengelompokan yang konsisten untuk konten dengan struktur dan fungsi sebanding.
+
+Pengelompokan harus menjelaskan hubungan konten, bukan menambah lapisan dekoratif yang membuat halaman semakin padat.
+
+### 5.6 Mengelola Kepadatan dan Ruang Kosong
+
+Komposisi harus memiliki kepadatan yang sesuai dengan jenis tugas, jumlah informasi, dan konteks penggunaan.
+
+- Sesuaikan kepadatan konten dengan kebutuhan aktivitas, seperti membaca, memantau, membandingkan, atau mengelola banyak item.
+- Sediakan ruang kosong yang membantu memisahkan kelompok dan menjaga komposisi tidak terasa sesak.
+- Hindari ruang kosong berlebihan yang membuat hubungan konten terputus atau mengharuskan perpindahan yang tidak perlu.
+- Jangan mengurangi ruang antar elemen secara ekstrem hanya untuk menampilkan lebih banyak konten.
+- Pertimbangkan kebutuhan pengguna yang memerlukan tampilan ringkas maupun tampilan yang lebih lapang apabila produk mendukung konfigurasi tersebut.
+
+Bagian Spacing & Sizing menetapkan prinsip dan aturan jarak serta ukuran yang lebih terperinci. Di sini, ruang kosong diperlakukan sebagai bagian dari organisasi komposisi.
+
+### 5.7 Memprioritaskan Konten Utama dan Tindakan Kontekstual
+
+Susunan halaman harus memudahkan pengguna mengakses konten dan tindakan yang relevan dengan tujuan tampilan tersebut.
+
+- Pastikan konten inti tidak tersisih oleh elemen pendukung atau dekoratif.
+- Tempatkan tindakan yang berkaitan dengan suatu objek atau bagian di lokasi yang mudah diasosiasikan dengannya.
+- Hindari memisahkan kontrol penting terlalu jauh dari konten yang dikendalikannya tanpa alasan yang jelas.
+- Kelompokkan tindakan sekunder agar tidak mengganggu alur utama.
+- Pertimbangkan keadaan halaman yang berbeda, seperti kosong, memuat, memiliki banyak data, atau menampilkan pesan kesalahan.
+
+Penempatan elemen harus memperhatikan konteks tugas. Aturan mengenai penekanan tingkat kepentingan dan kontras antar elemen dijelaskan pada bagian Visual Hierarchy.
+
+### 5.8 Memilih Komposisi yang Sesuai dengan Pola Tugas
+
+Tidak semua tugas membutuhkan susunan halaman yang sama. Komposisi harus mengikuti cara pengguna bekerja dengan konten dan fungsi produk.
+
+Contoh pendekatan yang dapat dipertimbangkan:
+
+- **Single-column layout:** membaca atau mengisi konten dalam urutan yang relatif linear.
+- **Multi-column layout:** membandingkan atau menampilkan beberapa kelompok informasi yang perlu dilihat bersamaan.
+- **Master-detail layout:** memilih item dari satu area dan melihat rincian pada area lain.
+- **Split-view layout:** bekerja dengan dua konteks yang saling berkaitan secara bersamaan.
+- **Dashboard layout:** memantau beberapa ringkasan atau indikator yang mendukung pengambilan keputusan.
+- **Form layout:** memasukkan atau mengubah data melalui urutan dan kelompok field yang logis.
+
+Contoh tersebut bukan daftar pola wajib atau eksklusif. Pilihan komposisi harus didasarkan pada tugas, kompleksitas, dan konteks penggunaan, serta tidak boleh menambah perpindahan atau beban kognitif tanpa manfaat yang sepadan.
+
+### 5.9 Menjaga Konsistensi Komposisi tanpa Penyeragaman
+
+Konsistensi layout membantu pengguna memahami pola antarmuka, tetapi tidak mengharuskan seluruh halaman memiliki komposisi identik.
+
+- Gunakan pola susunan yang konsisten untuk halaman dengan tujuan dan struktur konten yang sebanding.
+- Pertahankan posisi atau hubungan area yang sudah menjadi ekspektasi pengguna apabila masih sesuai.
+- Berikan variasi ketika jenis tugas atau karakter konten memang membutuhkan komposisi berbeda.
+- Hindari perubahan layout yang tidak memiliki manfaat jelas dan dapat mengganggu orientasi pengguna.
+- Pastikan variasi tetap mempertahankan hubungan yang dapat dikenali antara navigasi, konten, dan fungsi pendukung.
+
+Konsistensi harus membantu pengguna mempelajari pola produk. Penyeragaman yang mengabaikan kebutuhan halaman bukanlah tujuan.
+
+### 5.10 Mengevaluasi Layout dan Composition
+
+Layout harus dievaluasi berdasarkan kemampuan komposisi mendukung pemahaman dan penyelesaian tugas, bukan hanya berdasarkan tampilan statis.
+
+Evaluasi dapat mempertimbangkan:
+
+- Apakah susunan halaman sesuai dengan tujuan dan jenis kontennya?
+- Apakah hubungan antarwilayah dan kelompok konten dapat dipahami?
+- Apakah pengguna dapat menemukan konten dan kontrol yang relevan tanpa perpindahan yang tidak perlu?
+- Apakah kepadatan komposisi sesuai dengan tugas yang dilakukan?
+- Apakah layout tetap dapat digunakan ketika konten berubah, bertambah, atau berada dalam kondisi tidak biasa?
+- Apakah variasi komposisi antarhalaman tetap terasa sebagai bagian dari produk yang sama?
+
+Evaluasi dapat dilakukan melalui inspeksi desain, walkthrough tugas, prototipe, dan pengujian bersama pengguna. Temuan harus digunakan untuk memperbaiki susunan yang menghambat pemahaman atau alur kerja.
 
 ## 6. Visual Hierarchy
 
