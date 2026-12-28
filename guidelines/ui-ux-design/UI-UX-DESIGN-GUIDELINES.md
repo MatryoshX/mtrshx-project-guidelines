@@ -1605,7 +1605,154 @@ Evaluasi dapat dilakukan melalui walkthrough tugas, pengujian usability, inspeks
 
 ## 12. Motion & Animation
 
-*Bagian ini akan disusun pada tahap berikutnya.*
+Motion & Animation mengatur penggunaan perubahan visual dari waktu ke waktu untuk membantu pengguna memahami hubungan, perubahan keadaan, dan respons antarmuka. Gerak harus memiliki tujuan yang jelas serta mendukung pengalaman penggunaan, bukan sekadar menjadi dekorasi. Prinsip pada bagian ini berlaku lintas platform; kemampuan dan batas teknis setiap platform dapat dijelaskan lebih lanjut dalam panduan implementasi.
+
+### 12.1 Menentukan Tujuan Penggunaan Motion
+
+Setiap gerak atau animasi harus memiliki tujuan yang dapat dijelaskan dalam konteks pengalaman pengguna.
+
+- Gunakan motion untuk memperjelas perubahan keadaan, hubungan antar elemen, atau hasil tindakan.
+- Gunakan animasi untuk membantu pengguna memahami perpindahan konteks atau kesinambungan suatu proses.
+- Hindari gerak yang tidak menambah informasi, orientasi, atau kualitas pengalaman.
+- Jangan menggunakan motion hanya untuk menarik perhatian apabila tidak berkaitan dengan kebutuhan pengguna.
+- Pertimbangkan apakah informasi yang sama dapat disampaikan dengan cara statis yang lebih sederhana.
+- Pastikan gerak tidak menghambat penyelesaian tugas atau akses terhadap fungsi utama.
+- Sesuaikan kompleksitas motion dengan tingkat kepentingan dan konteks perubahan yang ditampilkan.
+
+Motion harus memperkuat pemahaman terhadap antarmuka. Efek visual yang menarik tidak cukup menjadi alasan apabila gerak justru menambah beban atau gangguan.
+
+### 12.2 Menjaga Kejelasan dan Makna Gerak
+
+Gerak harus membantu pengguna memahami apa yang berubah dan bagaimana perubahan tersebut berhubungan dengan keadaan sebelumnya.
+
+- Gunakan arah, urutan, dan hubungan gerak yang konsisten ketika perubahan memiliki makna yang sebanding.
+- Pastikan gerak tidak memberikan kesan hubungan atau tindakan yang sebenarnya tidak terjadi.
+- Tampilkan perubahan secara jelas tanpa membuat pengguna harus menafsirkan efek yang rumit.
+- Hindari gerak yang mengaburkan konten, kontrol, atau status penting.
+- Jangan mengandalkan animasi sebagai satu-satunya cara menyampaikan informasi.
+- Pastikan hasil akhir tetap dapat dipahami apabila animasi tidak dijalankan.
+- Pertimbangkan apakah gerak membantu pengguna mempertahankan orientasi ketika elemen muncul, berpindah, atau menghilang.
+
+Makna gerak harus selaras dengan perilaku sistem. Animasi tidak boleh menjanjikan hasil yang berbeda dari keadaan aktual produk.
+
+### 12.3 Mengatur Durasi, Kecepatan, dan Easing
+
+Karakteristik waktu gerak harus mendukung persepsi dan respons yang wajar.
+
+- Tentukan durasi berdasarkan jarak perubahan, kompleksitas, dan kepentingan informasi.
+- Hindari animasi yang terlalu lambat sehingga menunda interaksi atau terlalu cepat sehingga sulit diamati.
+- Gunakan easing untuk menggambarkan awal, percepatan, perlambatan, atau akhir gerak secara alami apabila sesuai.
+- Terapkan karakter waktu yang konsisten pada gerak dengan tujuan dan konteks yang sebanding.
+- Hindari nilai durasi dan easing arbitrer yang tersebar tanpa sistem atau alasan.
+- Pastikan animasi tidak menunda tersedianya kontrol yang perlu segera digunakan.
+- Evaluasi durasi pada perangkat dan kondisi performa yang realistis.
+
+Tidak ada satu durasi atau kurva easing yang tepat untuk seluruh produk. Nilainya harus ditentukan melalui konteks penggunaan dan diuji terhadap pengalaman nyata.
+
+### 12.4 Menggunakan Transisi dan Perubahan Keadaan
+
+Transisi harus memperjelas hubungan antara keadaan sebelum dan sesudah perubahan.
+
+- Gunakan transisi ketika membantu pengguna memahami perubahan tampilan atau keadaan.
+- Pastikan keadaan akhir tetap jelas dan tidak bergantung pada animasi yang sedang berlangsung.
+- Hindari transisi berlapis yang membuat pengguna sulit mengenali hasil tindakan.
+- Jangan menambahkan transisi pada setiap perubahan apabila tidak memberikan manfaat.
+- Pastikan transisi tidak menghalangi tindakan lanjutan yang sah.
+- Tangani perubahan yang terjadi berulang atau cepat tanpa menghasilkan gerak yang saling bertumpuk dan membingungkan.
+- Pertahankan perilaku yang dapat diprediksi ketika transisi dibatalkan atau terganggu.
+
+Transisi visual harus mencerminkan perubahan keadaan yang sebenarnya. Definisi keadaan dan hasil interaksi tetap mengikuti Interaction Design.
+
+### 12.5 Menjaga Performa dan Stabilitas
+
+Motion harus dijalankan tanpa mengurangi responsivitas dan stabilitas produk secara berarti.
+
+- Hindari animasi yang menyebabkan antarmuka terasa lambat atau tidak responsif.
+- Pertimbangkan dampak gerak terhadap penggunaan CPU, GPU, baterai, dan sumber daya perangkat.
+- Hindari menjalankan banyak animasi bersamaan apabila tidak diperlukan.
+- Prioritaskan kelancaran pada gerak yang berkaitan langsung dengan tindakan pengguna.
+- Pastikan konten dan kontrol tetap dapat diakses ketika animasi tertunda atau gagal.
+- Uji motion pada perangkat dengan kemampuan dan kondisi performa yang berbeda.
+- Hindari perubahan layout berulang yang menimbulkan pergeseran konten atau mengganggu pembacaan.
+- Hentikan atau sederhanakan animasi yang tidak lagi relevan dengan konteks tampilan.
+
+Kualitas motion tidak hanya ditentukan oleh tampilan ideal pada perangkat berperforma tinggi, tetapi juga oleh perilakunya pada kondisi penggunaan yang wajar.
+
+### 12.6 Menghindari Gerak yang Mengganggu atau Berlebihan
+
+Motion tidak boleh mengalihkan perhatian secara tidak proporsional atau menimbulkan ketidaknyamanan.
+
+- Hindari gerak berulang yang tidak memiliki fungsi penting.
+- Jangan menggunakan kedipan, kilatan, atau perubahan visual intens yang berisiko mengganggu pengguna.
+- Hindari parallax, zoom, rotasi, atau gerak besar apabila tidak diperlukan untuk memahami antarmuka.
+- Jangan menjalankan animasi otomatis secara terus-menerus tanpa alasan yang kuat.
+- Batasi gerak dekoratif pada area dan durasi yang tidak mengganggu tugas utama.
+- Pastikan animasi tidak menutupi informasi penting atau menghalangi kontrol.
+- Evaluasi dampak gerak terhadap pengguna yang memiliki sensitivitas terhadap gerakan.
+
+Jika gerak tidak memberikan nilai yang sebanding dengan potensi gangguannya, gunakan penyajian statis atau transisi yang lebih sederhana.
+
+### 12.7 Mendukung Preferensi Reduced Motion
+
+Produk harus mempertimbangkan pengguna yang memilih untuk mengurangi gerakan.
+
+- Hormati preferensi sistem atau platform untuk mengurangi motion apabila tersedia.
+- Sediakan alternatif yang mengurangi atau menghilangkan gerak non-esensial.
+- Pertahankan informasi, status, dan hasil tindakan ketika animasi dinonaktifkan atau disederhanakan.
+- Jangan menjadikan animasi sebagai prasyarat untuk memahami atau menggunakan fungsi.
+- Bedakan gerak dekoratif dari gerak yang menyampaikan informasi penting.
+- Pastikan perubahan keadaan tetap dapat dikenali melalui petunjuk non-gerak.
+- Uji pengalaman dengan motion normal dan reduced motion.
+
+Reduced motion tidak boleh menghilangkan fungsi atau informasi. Jika gerak memiliki peran informatif, sediakan cara lain untuk menyampaikan makna yang sama.
+
+### 12.8 Mengelola Animasi Otomatis dan Berulang
+
+Animasi yang berjalan tanpa tindakan langsung pengguna harus diterapkan secara hati-hati.
+
+- Jalankan animasi otomatis hanya apabila memiliki tujuan yang jelas dan relevan.
+- Hindari animasi berulang yang terus menarik perhatian ketika pengguna sedang mengerjakan tugas lain.
+- Berikan kontrol untuk menghentikan, menjeda, atau menyembunyikan gerak yang berlangsung lama apabila diperlukan.
+- Jangan memulai gerak yang mengubah konteks atau mengganggu input tanpa alasan yang dapat dipahami.
+- Pastikan animasi otomatis tidak menghambat akses ke konten atau kontrol.
+- Pertimbangkan kapan animasi harus berhenti, misalnya ketika konten tidak lagi terlihat atau pengguna berpindah konteks.
+- Hindari memutar ulang animasi tanpa kebutuhan setelah pengguna telah memahami perubahan yang disampaikan.
+
+Kontrol terhadap animasi harus sebanding dengan durasi, intensitas, dan dampaknya terhadap aktivitas pengguna.
+
+### 12.9 Menjaga Konsistensi dan Mengelola Motion System
+
+Motion system harus menyediakan pola yang dapat dipahami dan dipelihara tanpa menyeragamkan seluruh gerak.
+
+- Kelola nilai waktu, easing, dan pola transisi melalui definisi terpusat apabila produk memiliki kebutuhan penggunaan berulang.
+- Berikan nama yang menggambarkan peran atau tujuan motion.
+- Gunakan pola yang konsisten untuk perubahan dengan makna dan konteks yang sebanding.
+- Izinkan variasi apabila karakter perubahan atau kebutuhan tugas memang berbeda.
+- Dokumentasikan tujuan, batas penggunaan, serta alternatif reduced motion untuk pola penting.
+- Hindari membuat terlalu banyak variasi yang sulit dibedakan atau dipelihara.
+- Tinjau dampak perubahan motion system terhadap komponen dan alur yang menggunakannya.
+- Pastikan motion yang diterapkan library tetap sesuai dengan karakter dan kebutuhan produk.
+
+Sistem motion harus membantu menjaga kualitas dan konsistensi, bukan menjadi kumpulan efek yang diterapkan secara otomatis pada setiap komponen.
+
+### 12.10 Mengevaluasi Motion & Animation
+
+Motion & Animation harus dievaluasi berdasarkan tujuan, kejelasan, kenyamanan, performa, dan dampaknya terhadap penyelesaian tugas.
+
+Evaluasi dapat mempertimbangkan pertanyaan berikut:
+
+1. Apakah setiap motion memiliki tujuan yang jelas dan relevan?
+2. Apakah gerak membantu memahami perubahan atau hubungan antarelemen?
+3. Apakah durasi, kecepatan, dan easing terasa sesuai dengan konteks?
+4. Apakah transisi memperjelas keadaan tanpa menghambat tindakan?
+5. Apakah animasi berjalan dengan stabil pada kondisi perangkat yang relevan?
+6. Apakah gerak menghindari gangguan, kedipan, atau pengulangan yang tidak diperlukan?
+7. Apakah preferensi reduced motion dihormati tanpa menghilangkan informasi?
+8. Apakah animasi otomatis dapat dikendalikan ketika dampaknya terhadap pengguna cukup besar?
+9. Apakah motion system konsisten dan dapat dipelihara?
+10. Apakah pengalaman tetap dapat dipahami ketika animasi tidak dijalankan?
+
+Evaluasi dapat dilakukan melalui inspeksi desain, pengujian pada perangkat nyata, pengamatan tugas pengguna, serta pemeriksaan performa dan preferensi motion. Temuan harus digunakan untuk mempertahankan gerak yang bermanfaat dan menghapus atau menyederhanakan gerak yang tidak diperlukan.
 
 ## 13. Accessibility & Inclusivity
 
