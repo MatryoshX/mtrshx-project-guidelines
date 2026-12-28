@@ -2215,7 +2215,156 @@ Prioritas perbaikan harus didasarkan pada dampak terhadap pengguna dan produk. D
 
 ## 16. Design Review & Validation
 
-*Bagian ini akan disusun pada tahap berikutnya.*
+Bagian ini menetapkan proses untuk meninjau dan memvalidasi kualitas desain sepanjang siklus pengembangan produk. Review dan validation harus menghasilkan keputusan yang dapat ditelusuri berdasarkan kriteria, konteks penggunaan, serta bukti yang relevan. Prosesnya perlu proporsional terhadap risiko dan dampak perubahan; tidak setiap perubahan memerlukan metode pengujian yang sama.
+
+Bagian ini mengatur siklus pemeriksaan, pencatatan temuan, pengambilan keputusan, dan tindak lanjut. Prinsip desain dan persyaratan teknis yang menjadi dasar penilaian tetap mengacu pada bagian terkait dalam dokumen ini serta panduan implementasi platform.
+
+### 16.1 Menetapkan Tujuan dan Cakupan Review
+
+Setiap review harus memiliki tujuan yang jelas agar pemeriksaan berfokus pada kualitas dan risiko yang relevan.
+
+- Tentukan keputusan yang perlu didukung oleh review, misalnya kelayakan konsep, kesiapan prototipe, kesesuaian implementasi, atau kesiapan rilis.
+- Tetapkan bagian produk, alur tugas, komponen, platform, dan kelompok pengguna yang termasuk dalam cakupan.
+- Identifikasi risiko yang perlu diperiksa, termasuk dampak terhadap penyelesaian tugas, aksesibilitas, privasi, keandalan, dan konsistensi pengalaman.
+- Sesuaikan kedalaman review dengan kompleksitas, tingkat perubahan, konsekuensi kegagalan, serta jumlah pengguna yang mungkin terdampak.
+- Tentukan hal yang berada di luar cakupan dan alasan pengecualiannya agar hasil review tidak ditafsirkan terlalu luas.
+- Lakukan review pada tahap yang memungkinkan masalah ditemukan sebelum biaya perubahan menjadi terlalu besar, serta ulangi ketika terjadi perubahan signifikan.
+
+Review dapat dilakukan pada konsep, wireframe, prototype, implementasi, maupun produk yang telah dirilis. Pemeriksaan kualitas implementasi teknis tetap diperlukan, tetapi tidak menggantikan penilaian terhadap pengalaman pengguna.
+
+### 16.2 Menentukan Kriteria dan Kesiapan Review
+
+Kriteria harus ditetapkan sebelum pemeriksaan agar penilaian tidak berubah mengikuti preferensi reviewer atau hasil yang diharapkan.
+
+- Turunkan kriteria dari tujuan produk, kebutuhan pengguna, persyaratan yang berlaku, dan risiko yang telah diidentifikasi.
+- Tentukan tugas atau skenario yang akan diperiksa, termasuk hasil yang diharapkan dan kondisi awal yang diperlukan.
+- Nyatakan asumsi, batasan, dependensi, serta keputusan desain yang belum tervalidasi.
+- Tetapkan bukti yang dibutuhkan, seperti artefak desain, prototipe, build yang dapat diuji, data penggunaan, atau hasil pengujian sebelumnya.
+- Pastikan materi review cukup lengkap untuk dinilai, memiliki versi atau identitas yang jelas, dan tidak mencampur perubahan yang belum siap tanpa penjelasan.
+- Bedakan kriteria wajib, rekomendasi, dan pertanyaan eksploratif. Kriteria wajib yang belum terpenuhi harus dicatat secara eksplisit.
+- Tentukan kondisi yang membuat review perlu ditunda, misalnya build tidak dapat dijalankan, alur utama tidak tersedia, atau konteks pengujian tidak dapat direproduksi.
+
+Kesiapan review bukan berarti desain harus sudah sempurna. Tujuannya adalah memastikan reviewer memiliki konteks dan bukti yang cukup untuk memberikan penilaian yang bermakna.
+
+### 16.3 Melibatkan Peran dan Perspektif yang Relevan
+
+Komposisi reviewer harus mencerminkan jenis keputusan dan risiko yang sedang diperiksa.
+
+- Libatkan perwakilan desain, produk, dan engineering sesuai tanggung jawab masing-masing.
+- Sertakan keahlian aksesibilitas, keamanan, privasi, konten, atau operasional ketika perubahan menyentuh area tersebut.
+- Libatkan pengguna sasaran atau perwakilan yang memahami konteks penggunaan ketika validasi membutuhkan perspektif langsung dari pengguna.
+- Pastikan reviewer memahami tujuan, cakupan, kriteria, dan batasan pemeriksaan sebelum memberikan penilaian.
+- Hindari menjadikan satu peran sebagai satu-satunya sumber keputusan untuk aspek di luar keahliannya.
+- Tetapkan pihak yang bertanggung jawab mengoordinasikan review, mencatat keputusan, dan memastikan tindak lanjut.
+- Berikan ruang bagi perspektif yang berbeda dan dokumentasikan perbedaan pendapat yang berpengaruh terhadap keputusan.
+
+Keterlibatan harus proporsional. Review sederhana dapat dilakukan oleh tim kecil, sedangkan perubahan berisiko tinggi membutuhkan keahlian dan perspektif yang lebih luas.
+
+### 16.4 Meninjau Artefak Desain dan Implementasi
+
+Review harus memeriksa apakah maksud desain diterjemahkan dengan tepat ke pengalaman yang benar-benar diterima pengguna.
+
+- Bandingkan implementasi dengan spesifikasi, prototype, atau keputusan desain yang telah disepakati.
+- Periksa struktur informasi, hierarki, konten, komponen, status, dan alur tugas pada konteks penggunaan yang termasuk dalam cakupan.
+- Pastikan perbedaan antara desain dan implementasi disengaja, memiliki alasan, serta tidak mengurangi fungsi atau kualitas pengalaman.
+- Evaluasi hasil pada kondisi nyata, bukan hanya screenshot atau keadaan ideal yang dipilih untuk demonstrasi.
+- Periksa variasi konten, keadaan kosong, loading, error, sukses, data panjang, dan kondisi lain yang relevan dengan produk.
+- Tinjau perilaku kontrol dan hasil tindakan, bukan hanya kesamaan tampilan.
+- Gunakan perbandingan visual atau pixel-level inspection sebagai alat bantu ketika relevan, bukan sebagai satu-satunya ukuran fidelity atau kualitas.
+- Pastikan perubahan selama implementasi tidak menghilangkan keputusan penting tanpa evaluasi dan dokumentasi.
+
+Perbedaan visual kecil tidak otomatis menjadi masalah apabila tidak berdampak pada tujuan, kejelasan, atau konsistensi. Sebaliknya, implementasi yang tampak mirip tetap dapat gagal apabila perilaku atau akses terhadap fungsi berbeda dari yang diharapkan.
+
+### 16.5 Melakukan Usability Review dan Pengujian Pengguna
+
+Metode evaluasi harus dipilih berdasarkan pertanyaan yang ingin dijawab dan tingkat bukti yang dibutuhkan.
+
+- Gunakan heuristic review atau usability inspection untuk menemukan masalah yang dapat dikenali melalui prinsip usability dan pemeriksaan terstruktur.
+- Gunakan pengujian berbasis tugas ketika perlu mengetahui apakah pengguna dapat memahami dan menyelesaikan alur yang penting.
+- Pilih peserta yang mewakili karakteristik dan konteks pengguna sasaran; jelaskan keterbatasan apabila sampel tidak mencakup seluruh kelompok yang relevan.
+- Susun skenario yang realistis dan hindari memberi petunjuk yang secara tidak wajar mengarahkan peserta menuju jawaban.
+- Amati keberhasilan tugas, kesalahan, hambatan, kebutuhan bantuan, pemahaman, dan komentar peserta tanpa hanya mengandalkan pendapat akhir.
+- Bedakan temuan observasi dari interpretasi reviewer dan hipotesis yang masih perlu diuji.
+- Gunakan metode kualitatif, kuantitatif, atau gabungan sesuai kebutuhan; jangan menganggap satu sesi atau satu metrik mewakili seluruh pengalaman.
+- Terapkan persetujuan, perlindungan data, dan praktik riset yang etis ketika melibatkan peserta.
+
+Riset pengguna dan pemahaman kebutuhan dijelaskan pada User-Centered Design. Bagian ini berfokus pada penerapan metode evaluasi untuk memeriksa solusi dan mendokumentasikan hasilnya.
+
+### 16.6 Memvalidasi Aksesibilitas dan Variasi Penggunaan
+
+Validasi harus mencakup kondisi dan kebutuhan yang dapat memengaruhi kemampuan pengguna dalam mengakses informasi serta menyelesaikan tugas.
+
+- Gabungkan pemeriksaan otomatis dengan pemeriksaan manual; hasil otomatis saja tidak cukup untuk menyimpulkan bahwa produk aksesibel.
+- Periksa struktur semantik, keyboard, fokus, teknologi bantu, keterbacaan, kontras, pembesaran, reflow, dan alternatif media sesuai cakupan produk.
+- Uji kombinasi perangkat, ukuran tampilan, orientasi, metode input, bahasa, dan konfigurasi yang relevan dengan pengguna sasaran.
+- Sertakan pengujian dengan teknologi bantu dan, bila memungkinkan serta relevan, libatkan pengguna penyandang disabilitas.
+- Periksa variasi keadaan, konten ekstrem, gangguan jaringan, dan interupsi yang dapat mengubah pengalaman.
+- Catat konfigurasi pengujian dan keterbatasannya agar hasil dapat ditafsirkan serta direproduksi.
+- Rujuk persyaratan dan teknik pemeriksaan pada Accessibility & Inclusivity serta Responsive & Adaptive Design, tanpa menganggap satu jenis pemeriksaan mencakup seluruh kebutuhan.
+
+Validasi harus mempertimbangkan kombinasi kondisi yang realistis. Lulus pada satu perangkat, satu metode input, atau satu alat pemeriksa tidak membuktikan bahwa seluruh variasi penggunaan telah tercakup.
+
+### 16.7 Mendokumentasikan Temuan dan Tingkat Dampak
+
+Setiap temuan yang memerlukan tindakan harus dicatat secara cukup jelas agar dapat dipahami, diverifikasi, dan ditindaklanjuti.
+
+Catatan temuan sebaiknya mencakup:
+
+- Identitas atau judul masalah yang unik.
+- Konteks, halaman, komponen, alur, dan versi produk yang terdampak.
+- Langkah reproduksi atau skenario ketika masalah muncul.
+- Hasil yang diamati dan hasil yang diharapkan.
+- Bukti pendukung, seperti rekaman, screenshot, log, hasil pengujian, atau kutipan observasi yang relevan.
+- Dampak terhadap pengguna, tugas, aksesibilitas, dan tujuan produk.
+- Tingkat keparahan, frekuensi atau kondisi kemunculan, serta kelompok yang terdampak jika diketahui.
+- Pemilik tindak lanjut, status, keputusan, dan tautan ke perubahan atau pengujian terkait.
+
+Tingkat dampak harus ditentukan berdasarkan konsekuensi terhadap pengguna dan produk, bukan semata-mata kemudahan perbaikan atau preferensi reviewer. Gunakan kategori keparahan yang konsisten dalam proyek, jelaskan definisinya, dan hindari presisi numerik yang tidak didukung bukti.
+
+Pisahkan masalah yang telah direproduksi dari dugaan atau rekomendasi. Apabila bukti belum cukup, tandai ketidakpastian dan tentukan cara memperoleh informasi tambahan.
+
+### 16.8 Memprioritaskan Perbaikan dan Melakukan Retest
+
+Temuan harus ditangani berdasarkan dampak, urgensi, dan risiko residual.
+
+- Prioritaskan masalah yang menghalangi tugas utama, menyebabkan kehilangan atau kerusakan data, mengurangi aksesibilitas secara signifikan, atau menimbulkan risiko keamanan maupun privasi.
+- Pertimbangkan tingkat keparahan, frekuensi, cakupan pengguna, kemungkinan pemulihan, serta keberadaan alternatif yang dapat digunakan.
+- Bedakan masalah yang wajib diselesaikan sebelum rilis dari perbaikan yang dapat dijadwalkan setelah rilis dengan alasan dan mitigasi yang jelas.
+- Tetapkan pemilik, tindakan, target penyelesaian, dan kondisi penerimaan untuk setiap temuan yang ditindaklanjuti.
+- Setelah perbaikan, ulangi skenario yang sebelumnya gagal dan periksa kemungkinan regresi pada area terkait.
+- Tutup temuan hanya setelah hasil perbaikan diverifikasi atau keputusan penerimaan risiko dicatat oleh pihak yang berwenang.
+- Buka kembali temuan apabila masalah tetap terjadi atau muncul kembali pada versi berikutnya.
+
+Retest harus memeriksa hasil yang diharapkan, bukan sekadar memastikan perubahan kode atau visual telah diterapkan. Prioritas dan trade-off harus konsisten dengan Quality Standards pada bagian Anti-Patterns & Quality Standards.
+
+### 16.9 Menetapkan Keputusan dan Persetujuan
+
+Hasil review harus berujung pada keputusan yang eksplisit dan dapat ditelusuri.
+
+- Nyatakan apakah desain atau implementasi disetujui, disetujui dengan tindak lanjut, perlu direvisi, atau belum dapat dinilai.
+- Tetapkan kriteria go/no-go yang sesuai dengan risiko dan persyaratan wajib sebelum review dimulai.
+- Jangan memberikan persetujuan apabila masalah kritis belum ditangani atau risiko penting belum dievaluasi.
+- Dokumentasikan pengecualian, alasan, dampak, mitigasi, pihak yang menerima risiko, dan batas waktu peninjauan ulang.
+- Pastikan persetujuan diberikan oleh pihak yang memiliki kewenangan dan kompetensi untuk aspek yang dinilai.
+- Catat versi artefak atau build yang disetujui agar persetujuan tidak dianggap berlaku otomatis untuk perubahan berikutnya.
+- Lakukan review ulang apabila perubahan setelah persetujuan memengaruhi kriteria, alur utama, aksesibilitas, atau risiko yang telah dinilai.
+
+Persetujuan bukan pernyataan bahwa produk bebas dari seluruh masalah. Persetujuan menunjukkan bahwa bukti dan risiko yang diketahui telah dinilai terhadap kriteria yang disepakati dan keputusan tindak lanjut telah ditetapkan.
+
+### 16.10 Memantau Kualitas setelah Rilis dan Melakukan Iterasi
+
+Validasi tidak berhenti ketika produk dirilis. Pengalaman aktual dapat mengungkap masalah yang tidak muncul dalam desain atau lingkungan pengujian.
+
+- Pantau sinyal yang relevan, seperti keberhasilan tugas, tingkat kesalahan, permintaan bantuan, laporan masalah, feedback, dan hambatan aksesibilitas.
+- Gabungkan metrik dengan laporan kualitatif dan konteks penggunaan; jangan menggunakan engagement atau jumlah interaksi sebagai satu-satunya indikator keberhasilan.
+- Bandingkan hasil dengan baseline dan tujuan yang telah ditetapkan, serta perhatikan perubahan populasi pengguna atau kondisi produk.
+- Lindungi privasi pengguna ketika mengumpulkan telemetry, feedback, atau data perilaku; kumpulkan hanya data yang diperlukan dan sesuai kebijakan.
+- Tinjau pola masalah yang berulang untuk menentukan apakah penyebabnya berada pada satu komponen, alur, sistem desain, atau asumsi produk.
+- Perbarui dokumentasi, kriteria, dan keputusan desain ketika bukti baru menunjukkan perlunya perubahan.
+- Jadwalkan evaluasi ulang setelah perubahan besar, penambahan fitur, perubahan platform, atau munculnya pola masalah baru.
+- Gunakan hasil pemantauan untuk memperbaiki produk secara bertahap dan memverifikasi dampak perubahan berikutnya.
+
+Temuan pascarilis harus kembali masuk ke siklus review dengan cakupan dan prioritas yang sesuai. Dengan demikian, kualitas desain diperlakukan sebagai tanggung jawab berkelanjutan, bukan pemeriksaan satu kali sebelum rilis.
 
 ---
 
