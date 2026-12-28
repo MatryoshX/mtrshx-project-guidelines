@@ -715,7 +715,142 @@ Evaluasi dapat dilakukan melalui inspeksi desain, walkthrough tugas, prototipe, 
 
 ## 6. Visual Hierarchy
 
-*Bagian ini akan disusun pada tahap berikutnya.*
+Visual hierarchy mengatur bagaimana tingkat kepentingan informasi dan elemen antarmuka dikenali melalui penekanan visual. Hierarki yang jelas membantu pengguna memahami apa yang perlu diperhatikan terlebih dahulu, membedakan informasi utama dari pendukung, dan mengenali tindakan yang relevan dalam konteks tertentu.
+
+Bagian ini membahas prinsip penekanan dan prioritas visual. Susunan ruang dan penempatan wilayah dibahas pada Layout & Composition; aturan rinci tipografi, warna, serta jarak dan ukuran dibahas pada bagian masing-masing. Hierarki visual harus tetap mempertimbangkan aksesibilitas dan tidak boleh bergantung pada satu isyarat visual saja.
+
+### 6.1 Menetapkan Prioritas Informasi
+
+Tingkat penekanan harus mencerminkan kepentingan informasi terhadap tujuan halaman dan tugas pengguna.
+
+- Tentukan informasi atau fungsi yang paling penting berdasarkan kebutuhan pengguna pada konteks tampilan tersebut.
+- Bedakan informasi utama, informasi pendukung, metadata, dan dekorasi berdasarkan perannya.
+- Berikan penekanan lebih kuat pada informasi yang diperlukan untuk memahami konteks atau menyelesaikan tugas inti.
+- Jangan memberikan penekanan yang sama kepada seluruh elemen karena hal tersebut menghilangkan perbedaan prioritas.
+- Hindari menjadikan promosi, dekorasi, atau elemen sekunder lebih dominan daripada kebutuhan utama pengguna tanpa alasan yang sah.
+- Tinjau prioritas berdasarkan konteks; satu elemen dapat menjadi utama pada satu tampilan dan bersifat pendukung pada tampilan lain.
+
+Hierarki bukan penilaian permanen terhadap suatu elemen, melainkan representasi prioritas dalam konteks penggunaan tertentu.
+
+### 6.2 Membangun Tingkatan Penekanan
+
+Antarmuka harus memiliki tingkatan penekanan yang dapat dikenali dan digunakan secara konsisten.
+
+- Gunakan sejumlah tingkat penekanan yang cukup untuk membedakan informasi utama, sekunder, dan tersier.
+- Pastikan perbedaan antar tingkat terlihat bermakna, bukan sekadar variasi dekoratif yang sulit dibedakan.
+- Terapkan penekanan yang lebih kuat secara selektif pada elemen yang benar-benar membutuhkan perhatian.
+- Hindari terlalu banyak elemen yang tampil sebagai fokus utama secara bersamaan.
+- Pertahankan pola penekanan yang sebanding pada elemen dengan peran dan konteks yang serupa.
+- Jangan mengandalkan satu tingkat penekanan untuk seluruh konten apabila kompleksitas informasi membutuhkan struktur yang lebih berlapis.
+
+Tingkatan harus cukup jelas untuk membantu pemindaian, tetapi tidak berlebihan hingga membuat tampilan terasa kompetitif atau bising.
+
+### 6.3 Menggunakan Isyarat Visual secara Terarah
+
+Hierarki dapat dibentuk melalui kombinasi beberapa isyarat visual, misalnya ukuran, bobot, warna, kontras, bentuk, posisi, dan ruang relatif.
+
+- Pilih isyarat yang sesuai dengan makna dan prioritas elemen.
+- Gunakan kombinasi isyarat secara konsisten agar perbedaan tingkat kepentingan mudah dikenali.
+- Hindari penggunaan variasi visual yang tidak memiliki makna atau justru memberi kesan prioritas yang keliru.
+- Jangan menggunakan warna atau bentuk sebagai satu-satunya pembeda untuk informasi yang penting.
+- Pastikan penekanan visual tidak mengurangi keterbacaan atau membuat elemen lain sulit dikenali.
+- Gunakan dekorasi secara terbatas apabila tidak membantu membedakan informasi atau fungsi.
+
+Isyarat visual harus bekerja sebagai sistem yang saling mendukung. Tidak ada satu teknik penekanan yang wajib digunakan pada semua produk atau komponen.
+
+### 6.4 Menjaga Keseimbangan Kontras dan Penekanan
+
+Kontras membantu membedakan elemen, tetapi penggunaan kontras yang berlebihan dapat mengurangi efektivitas hierarki.
+
+- Berikan kontras yang cukup antara elemen yang perlu dibedakan berdasarkan peran atau prioritasnya.
+- Gunakan penekanan kuat secara hemat agar tetap bermakna.
+- Hindari menonjolkan terlalu banyak tombol, label, panel, atau pesan sekaligus.
+- Pastikan elemen pendukung tetap dapat dibaca dan ditemukan meskipun tidak menjadi fokus utama.
+- Jangan mengurangi kejelasan informasi penting hanya untuk menciptakan tampilan yang tampak minimal.
+- Evaluasi kontras dalam konteks keseluruhan tampilan, bukan hanya pada satu elemen secara terpisah.
+
+Kontras visual tidak sama dengan kontras warna saja. Perbedaan skala, bobot, bentuk, dan perlakuan visual lain dapat berkontribusi pada pembedaan.
+
+### 6.5 Mengarahkan Pemindaian dan Alur Perhatian
+
+Hierarki sebaiknya membantu pengguna memindai tampilan dan memahami urutan informasi tanpa memaksakan satu jalur perhatian yang tidak sesuai dengan tugas.
+
+- Buat informasi penting mudah dikenali saat pengguna pertama kali melihat suatu tampilan.
+- Susun penekanan agar mendukung urutan membaca atau urutan kerja yang masuk akal.
+- Gunakan pola visual yang konsisten untuk informasi yang memiliki fungsi serupa.
+- Pastikan pengguna dapat membedakan titik awal, informasi inti, dan detail pendukung.
+- Hindari pola penekanan yang membuat pengguna terus berpindah perhatian tanpa memperoleh pemahaman yang lebih baik.
+- Jangan mengasumsikan semua pengguna memindai halaman dengan pola atau arah pandang yang sama.
+
+Urutan perhatian harus mengikuti struktur konten dan kebutuhan tugas. Visual hierarchy tidak menggantikan struktur informasi yang logis atau susunan halaman yang tepat.
+
+### 6.6 Menegaskan Status dan Tindakan Kontekstual
+
+Penekanan visual dapat membantu pengguna mengenali status, pilihan aktif, dan tindakan yang relevan pada suatu konteks.
+
+- Bedakan tindakan utama dan tindakan sekunder berdasarkan konsekuensi serta frekuensi relevansinya dalam konteks tersebut.
+- Tampilkan status penting dengan penanda yang jelas dan konsisten.
+- Pastikan pilihan aktif, item terpilih, atau konteks saat ini dapat dikenali tanpa menimbulkan ambiguitas.
+- Gunakan penekanan khusus untuk peringatan atau kondisi kritis secara proporsional terhadap tingkat urgensinya.
+- Jangan membuat status biasa terlihat seperti kesalahan atau kondisi darurat.
+- Hindari memberikan penekanan berlebihan pada tindakan destruktif atau tindakan yang jarang digunakan.
+
+Penekanan harus menggambarkan makna sebenarnya. Warna atau gaya yang diasosiasikan dengan kondisi tertentu tidak boleh digunakan secara sembarangan sehingga mengubah interpretasi pengguna.
+
+### 6.7 Menangani Informasi Kompleks dan Padat
+
+Hierarki harus tetap dapat dipahami ketika tampilan memuat banyak informasi, data, atau kontrol.
+
+- Identifikasi informasi yang perlu dilihat terlebih dahulu untuk memahami keseluruhan konteks.
+- Bedakan ringkasan, nilai utama, rincian, dan metadata secara visual.
+- Sediakan penekanan yang konsisten untuk label, nilai, status, dan informasi pembanding.
+- Hindari membuat seluruh data memiliki bobot visual yang sama apabila kepentingannya berbeda.
+- Jangan menyembunyikan informasi penting hanya demi mempertahankan tampilan yang sederhana.
+- Gunakan pengelompokan dan struktur yang sesuai sebelum menambah variasi penekanan visual.
+
+Untuk tabel, dashboard, atau visualisasi data, hierarki harus membantu pengguna mengenali konteks, pola, perbandingan, dan anomali tanpa mendistorsi makna data. Detail teknik visualisasi dapat ditetapkan dalam pedoman khusus apabila dibutuhkan.
+
+### 6.8 Menjaga Hierarki pada Berbagai Kondisi
+
+Penekanan visual harus tetap menyampaikan makna yang benar ketika konten dan keadaan antarmuka berubah.
+
+- Periksa hierarki pada kondisi normal, kosong, memuat, berhasil, gagal, dan kondisi lain yang relevan.
+- Pastikan pesan atau status yang menjadi penting dalam suatu kondisi memperoleh penekanan yang sesuai.
+- Pertahankan perbedaan prioritas ketika jumlah konten bertambah atau berkurang.
+- Pastikan konten dinamis tidak membuat elemen penting kehilangan konteks atau sulit dikenali.
+- Tinjau kembali hierarki ketika fitur, alur, atau tujuan tampilan berubah.
+- Jangan menganggap hierarki pada satu contoh data sudah mewakili seluruh variasi penggunaan.
+
+Perubahan keadaan dapat mengubah prioritas informasi. Hierarki perlu mencerminkan keadaan aktual tanpa membuat pola visual produk menjadi tidak konsisten.
+
+### 6.9 Memastikan Hierarki Tidak Bergantung pada Satu Isyarat
+
+Informasi penting harus tetap dapat dipahami oleh pengguna dengan kebutuhan persepsi dan kondisi penggunaan yang beragam.
+
+- Jangan menyampaikan tingkat kepentingan hanya melalui warna, ukuran, atau posisi.
+- Sertakan label, ikon yang bermakna, teks status, atau petunjuk lain apabila diperlukan untuk memperjelas perbedaan.
+- Pastikan penekanan tidak mengorbankan keterbacaan teks maupun identifikasi kontrol.
+- Periksa apakah makna tetap dapat dikenali dalam kondisi tampilan yang berbeda, termasuk ketika warna sulit dibedakan.
+- Hindari efek visual yang berkedip, bergerak, atau terlalu mencolok sebagai satu-satunya cara menarik perhatian.
+- Selaraskan keputusan hierarki dengan persyaratan aksesibilitas pada bagian Accessibility & Inclusivity.
+
+Penerapan aksesibilitas yang lebih terperinci tetap mengikuti bagian khususnya. Bagian ini menetapkan bahwa hierarki harus menyampaikan makna secara jelas, bukan hanya mengandalkan persepsi visual tertentu.
+
+### 6.10 Mengevaluasi Visual Hierarchy
+
+Hierarki visual harus dievaluasi berdasarkan apakah pengguna dapat mengenali prioritas dan memahami informasi yang disajikan.
+
+Evaluasi dapat mempertimbangkan pertanyaan berikut:
+
+1. Apakah elemen yang paling penting mudah dikenali dalam konteks tugas?
+2. Apakah perbedaan informasi utama, pendukung, dan tersier terlihat jelas?
+3. Apakah penekanan digunakan secara selektif dan konsisten?
+4. Apakah alur perhatian mendukung pemindaian dan pemahaman?
+5. Apakah status dan tindakan kontekstual dapat dibedakan dengan tepat?
+6. Apakah hierarki tetap berfungsi pada tampilan padat dan berbagai kondisi antarmuka?
+7. Apakah makna tetap dapat dikenali tanpa bergantung pada satu isyarat visual?
+
+Evaluasi dapat dilakukan melalui inspeksi desain, walkthrough tugas, prototipe, dan pengujian dengan pengguna. Jika pengguna berulang kali salah mengenali prioritas atau melewatkan informasi penting, hierarki perlu ditinjau kembali.
 
 ## 7. Typography
 
