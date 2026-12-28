@@ -168,63 +168,63 @@ Prinsip-prinsip tersebut menjadi dasar dalam mengevaluasi kualitas desain pada s
 
 ## 2. Core Design Philosophy
 
-<Dalam penyusunan>
+*Bagian ini akan disusun pada tahap berikutnya.*
 
 ## 3. User-Centered Design
 
-<Dalam penyusunan>
+*Bagian ini akan disusun pada tahap berikutnya.*
 
 ## 4. Information Architecture
 
-<Dalam penyusunan>
+*Bagian ini akan disusun pada tahap berikutnya.*
 
 ## 5. Layout & Composition
 
-<Dalam penyusunan>
+*Bagian ini akan disusun pada tahap berikutnya.*
 
 ## 6. Visual Hierarchy
 
-<Dalam penyusunan>
+*Bagian ini akan disusun pada tahap berikutnya.*
 
 ## 7. Typography
 
-<Dalam penyusunan>
+*Bagian ini akan disusun pada tahap berikutnya.*
 
 ## 8. Color System
 
-<Dalam penyusunan>
+*Bagian ini akan disusun pada tahap berikutnya.*
 
 ## 9. Spacing & Sizing
 
-<Dalam penyusunan>
+*Bagian ini akan disusun pada tahap berikutnya.*
 
 ## 10. Components & Patterns
 
-<Dalam penyusunan>
+*Bagian ini akan disusun pada tahap berikutnya.*
 
 ## 11. Interaction Design
 
-<Dalam penyusunan>
+*Bagian ini akan disusun pada tahap berikutnya.*
 
 ## 12. Motion & Animation
 
-<Dalam penyusunan>
+*Bagian ini akan disusun pada tahap berikutnya.*
 
 ## 13. Accessibility & Inclusivity
 
-<Dalam penyusunan>
+*Bagian ini akan disusun pada tahap berikutnya.*
 
 ## 14. Responsive & Adaptive Design
 
-<Dalam penyusunan>
+*Bagian ini akan disusun pada tahap berikutnya.*
 
 ## 15. Anti-Patterns & Quality Standards
 
-<Dalam penyusunan>
+*Bagian ini akan disusun pada tahap berikutnya.*
 
 ## 16. Design Review & Validation
 
-<Dalam penyusunan>
+*Bagian ini akan disusun pada tahap berikutnya.*
 
 ---
 
