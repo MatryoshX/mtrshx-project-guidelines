@@ -854,7 +854,147 @@ Evaluasi dapat dilakukan melalui inspeksi desain, walkthrough tugas, prototipe, 
 
 ## 7. Typography
 
-*Bagian ini akan disusun pada tahap berikutnya.*
+Typography mengatur pemilihan dan penggunaan huruf untuk menyampaikan informasi secara terbaca, terstruktur, dan sesuai karakter produk. Sistem tipografi yang baik membantu pengguna membaca konten, membedakan jenis informasi, serta memahami hubungan antara judul, isi, label, dan elemen teks lainnya.
+
+Bagian ini menetapkan prinsip pengelolaan tipografi sebagai sistem. Peran tipografi dalam membentuk penekanan dan prioritas visual dibahas pada Visual Hierarchy; warna serta jarak dan ukuran antarelemen dibahas pada bagian masing-masing. Ketentuan teknis yang bergantung pada platform dapat dijelaskan dalam panduan implementasi.
+
+### 7.1 Memilih Typeface dan Font Family
+
+Typeface harus dipilih berdasarkan kebutuhan komunikasi, keterbacaan, cakupan karakter, dan karakter produk.
+
+- Pilih typeface yang sesuai dengan konteks, audiens, bahasa, dan jenis konten produk.
+- Pastikan font memiliki karakter yang jelas dan dapat dibaca pada ukuran penggunaan yang direncanakan.
+- Periksa ketersediaan glyph untuk seluruh bahasa, simbol, angka, dan karakter khusus yang dibutuhkan.
+- Pertimbangkan konsistensi bentuk huruf, angka, tanda baca, dan karakter khusus dalam satu sistem.
+- Batasi jumlah font family agar sistem tetap terkelola, kecuali ada kebutuhan komunikasi yang dapat dijelaskan.
+- Gunakan font alternatif atau fallback yang sesuai apabila font utama tidak tersedia.
+- Pastikan lisensi dan ketentuan distribusi font mengizinkan penggunaan pada produk yang dikembangkan.
+
+Tidak ada typeface atau font family yang diwajibkan untuk seluruh produk. Pemilihan harus mempertimbangkan kualitas penggunaan, bukan hanya popularitas atau tren visual.
+
+### 7.2 Menetapkan Peran Tipografi
+
+Setiap gaya teks yang digunakan secara berulang harus memiliki peran yang jelas dalam sistem desain.
+
+- Tetapkan peran untuk elemen seperti display text, heading, body text, label, caption, metadata, dan teks kontrol apabila diperlukan.
+- Gunakan peran yang konsisten untuk konten dengan fungsi sebanding.
+- Pastikan nama atau definisi peran menjelaskan tujuan penggunaannya, bukan hanya nilai ukuran atau bobot font.
+- Hindari membuat variasi gaya baru untuk setiap elemen apabila peran yang sudah ada masih memadai.
+- Bedakan teks informatif, instruksional, dekoratif, dan interaktif berdasarkan konteksnya.
+- Dokumentasikan pengecualian apabila suatu produk membutuhkan peran tipografi khusus.
+
+Peran tipografi sebaiknya membentuk sistem yang dapat digunakan kembali dan dipelihara. Sistem tersebut tidak harus memiliki jumlah tingkat atau nama peran yang sama pada semua produk.
+
+### 7.3 Menyusun Skala Tipografi
+
+Skala tipografi membantu menjaga hubungan ukuran teks dan konsistensi antarbagian produk.
+
+- Tetapkan rentang ukuran yang mencakup kebutuhan konten utama dan pendukung.
+- Gunakan hubungan ukuran yang dapat dikenali antara heading, body text, label, dan teks tambahan.
+- Hindari variasi ukuran yang terlalu banyak tanpa kebutuhan yang jelas.
+- Pastikan ukuran yang berdekatan tetap memiliki perbedaan fungsi atau konteks yang dapat dijelaskan.
+- Pilih skala berdasarkan jenis konten, kepadatan informasi, dan kondisi penggunaan produk.
+- Tinjau skala pada konten nyata, bukan hanya contoh teks pendek.
+
+Skala tipografi dapat menggunakan rasio atau langkah ukuran tertentu, tetapi tidak ada formula numerik yang wajib berlaku untuk semua produk.
+
+### 7.4 Mengatur Ukuran, Bobot, dan Gaya Huruf
+
+Ukuran, bobot, dan gaya huruf harus dipilih agar teks dapat dibedakan dan dibaca dengan nyaman.
+
+- Gunakan ukuran yang memadai untuk fungsi dan konteks teks.
+- Pilih font weight yang mempertahankan bentuk huruf serta keterbacaan pada ukuran terkait.
+- Gunakan italic, underline, uppercase, atau gaya khusus hanya apabila memiliki fungsi komunikasi yang jelas.
+- Hindari penggunaan terlalu banyak variasi bobot dan gaya dalam satu konteks.
+- Jangan mengandalkan perbedaan bobot yang terlalu tipis apabila hasilnya sulit dikenali pada perangkat atau kualitas tampilan yang berbeda.
+- Periksa apakah font yang dipilih menyediakan bobot dan gaya yang benar-benar digunakan, termasuk fallback-nya.
+
+Perbedaan ukuran dan bobot dapat berkontribusi pada hierarki visual, tetapi penerapannya harus mengikuti peran teks dan sistem penekanan yang ditetapkan.
+
+### 7.5 Menjaga Keterbacaan Teks
+
+Teks harus dapat dibaca dengan nyaman dalam konteks penggunaan sebenarnya.
+
+- Pilih ukuran, bentuk huruf, dan kepadatan teks yang sesuai dengan jenis konten.
+- Pastikan bentuk karakter yang mudah tertukar tetap dapat dibedakan, terutama pada angka, kode, identifier, dan informasi teknis.
+- Hindari penggunaan font dekoratif untuk paragraf panjang atau informasi yang harus dibaca secara akurat.
+- Jangan menggunakan teks yang terlalu tipis, terlalu rapat, atau terlalu kecil sehingga menyulitkan pembacaan.
+- Pertimbangkan perbedaan karakteristik layar dan kualitas rendering saat menentukan gaya tipografi.
+- Uji keterbacaan pada konten nyata dengan panjang dan kompleksitas yang bervariasi.
+
+Keterbacaan tidak hanya ditentukan oleh jenis font atau ukuran. Kontras, jarak, panjang baris, dan kondisi tampilan juga berpengaruh dan dibahas pada bagian terkait.
+
+### 7.6 Mengatur Panjang Baris, Line Height, dan Alignment
+
+Pengaturan blok teks harus mendukung alur membaca dan pemahaman konten.
+
+- Atur panjang baris agar pengguna tidak kesulitan mengikuti teks dari awal hingga akhir baris.
+- Gunakan line height yang memadai untuk membedakan baris tanpa membuat hubungan antarbaris terputus.
+- Pilih alignment berdasarkan jenis konten dan bahasa yang digunakan.
+- Gunakan perataan kiri untuk teks panjang dalam bahasa yang lazim dibaca dari kiri ke kanan, kecuali terdapat alasan kontekstual untuk pilihan lain.
+- Hindari justified alignment apabila jarak antarkata yang dihasilkan mengganggu alur baca.
+- Gunakan alignment tengah atau kanan secara selektif untuk konten yang memang sesuai, seperti judul singkat, nilai, atau data numerik.
+- Pertahankan konsistensi alignment pada kelompok teks dengan fungsi yang sebanding.
+
+Tidak ada satu ukuran panjang baris atau nilai line height yang berlaku untuk seluruh font, bahasa, dan perangkat. Nilainya harus diuji berdasarkan hasil baca yang sebenarnya.
+
+### 7.7 Menggunakan Huruf Kapital, Singkatan, dan Tanda Baca
+
+Penulisan teks harus mengikuti aturan bahasa dan pola yang konsisten agar makna tidak berubah-ubah.
+
+- Gunakan kapitalisasi sesuai kaidah bahasa dan konvensi produk.
+- Hindari penggunaan seluruh huruf kapital untuk teks panjang.
+- Gunakan singkatan hanya apabila maknanya dikenal oleh sasaran pengguna atau telah dijelaskan.
+- Pertahankan penulisan istilah, nama fitur, satuan, dan singkatan teknis secara konsisten.
+- Gunakan tanda baca untuk memperjelas struktur dan makna, bukan sebagai dekorasi berlebihan.
+- Hindari pemendekan label yang menghilangkan informasi penting.
+
+Untuk produk multibahasa, aturan kapitalisasi dan tanda baca harus mempertimbangkan karakteristik setiap bahasa, bukan memaksakan satu konvensi untuk semua locale.
+
+### 7.8 Mendukung Bahasa, Angka, dan Konten Khusus
+
+Sistem tipografi harus mendukung variasi konten yang benar-benar digunakan oleh produk.
+
+- Pastikan font mencakup karakter dan glyph yang dibutuhkan oleh bahasa yang didukung.
+- Periksa tampilan diakritik, tanda baca, simbol mata uang, karakter non-Latin, dan kombinasi karakter.
+- Gunakan format angka, tanggal, waktu, dan satuan yang sesuai dengan locale serta konteks produk.
+- Pilih font monospace untuk kode atau konten yang membutuhkan alignment karakter apabila hal tersebut membantu pembacaan.
+- Pastikan angka yang memiliki fungsi penting, seperti nilai, nomor referensi, dan kode, mudah dibedakan.
+- Uji fallback font agar pergantian font tidak menghasilkan perubahan ukuran atau bentuk yang merusak susunan konten.
+- Hindari menganggap bahwa dukungan karakter pada satu font otomatis menjamin kualitas rendering untuk semua bahasa.
+
+Konten multibahasa dapat memiliki panjang kata, tinggi karakter, dan kebutuhan pemenggalan yang berbeda. Sistem tipografi harus mengakomodasi variasi tersebut tanpa mengubah makna konten.
+
+### 7.9 Menangani Teks Panjang dan Konten Dinamis
+
+Tipografi harus tetap berfungsi ketika panjang teks berbeda dari contoh desain awal.
+
+- Pastikan judul, label, dan paragraf dapat menampung variasi panjang konten yang wajar.
+- Hindari pemotongan teks yang menghilangkan informasi penting atau mengubah maknanya.
+- Gunakan wrapping, truncation, atau penyajian lanjutan hanya sesuai kebutuhan dan berikan cara untuk mengakses informasi lengkap apabila diperlukan.
+- Pastikan label kontrol tetap dapat dikenali ketika teks menjadi lebih panjang.
+- Periksa tampilan untuk nama, alamat, identifier, dan istilah yang tidak memiliki titik pemenggalan alami.
+- Jangan mengandalkan teks contoh yang pendek untuk menyimpulkan bahwa sistem tipografi sudah memadai.
+- Uji konten dengan variasi bahasa, data, dan panjang yang realistis.
+
+Jika teks dibatasi karena kebutuhan ruang atau konteks, pembatasan tersebut tidak boleh menghilangkan informasi yang dibutuhkan pengguna untuk mengambil keputusan atau menyelesaikan tugas.
+
+### 7.10 Mengevaluasi Sistem Tipografi
+
+Sistem tipografi harus dievaluasi sebagai satu kesatuan, bukan hanya berdasarkan tampilan satu komponen atau satu halaman.
+
+Evaluasi dapat mempertimbangkan pertanyaan berikut:
+
+1. Apakah setiap peran teks memiliki fungsi yang jelas dan digunakan secara konsisten?
+2. Apakah pilihan font mendukung bahasa, karakter, dan kebutuhan konten produk?
+3. Apakah skala dan variasi gaya cukup untuk membedakan jenis informasi tanpa menjadi berlebihan?
+4. Apakah teks dapat dibaca dengan nyaman pada konteks penggunaan yang relevan?
+5. Apakah panjang baris, line height, dan alignment mendukung alur membaca?
+6. Apakah angka, simbol, kode, serta konten multibahasa ditampilkan dengan benar?
+7. Apakah teks panjang dan dinamis tetap dapat ditampilkan tanpa kehilangan informasi penting?
+8. Apakah font fallback dan lisensi penggunaan telah dipertimbangkan?
+
+Evaluasi dapat dilakukan melalui inspeksi desain dan implementasi, pengujian konten nyata, serta pemeriksaan pada bahasa dan kondisi tampilan yang didukung. Temuan harus digunakan untuk memperbaiki sistem tipografi secara konsisten.
 
 ## 8. Color System
 
