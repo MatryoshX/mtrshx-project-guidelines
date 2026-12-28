@@ -122,17 +122,17 @@ Dokumen ini juga dapat digunakan bersama guidelines lain dalam repository, khusu
 
 ### 1.6 Terminologi dan Tingkat Kewajiban
 
-Untuk membedakan tingkat kewajiban setiap ketentuan, dokumen ini menggunakan istilah berikut:
+Untuk membedakan tingkat kewajiban setiap ketentuan, dokumen ini mengadaptasi tingkat normatif dari BCP 14 (RFC 2119 dan RFC 8174). Padanan Bahasa Indonesia berikut digunakan dalam uraian utama agar tingkat kewajiban tetap jelas tanpa mengharuskan seluruh kalimat menggunakan istilah bahasa Inggris.
 
-| Istilah | Makna |
+| Istilah | Padanan dan makna |
 |---|---|
-| MUST | Ketentuan wajib yang harus dipenuhi. |
-| MUST NOT | Ketentuan yang tidak diperbolehkan. |
-| SHOULD | Rekomendasi kuat yang sebaiknya diikuti, kecuali terdapat alasan yang dapat dipertanggungjawabkan. |
-| SHOULD NOT | Praktik yang sebaiknya dihindari, kecuali terdapat alasan yang dapat dipertanggungjawabkan. |
-| MAY | Ketentuan opsional yang dapat diterapkan sesuai kebutuhan dan konteks. |
+| MUST | **Harus/wajib:** persyaratan mutlak yang harus dipenuhi dalam cakupan penerapannya. |
+| MUST NOT | **Tidak boleh/dilarang:** tindakan atau kondisi yang merupakan larangan mutlak dalam cakupan penerapannya. |
+| SHOULD | **Sebaiknya:** rekomendasi kuat yang umumnya diikuti. Penyimpangan dapat diterima jika terdapat alasan kontekstual yang sah dan dampaknya telah dipertimbangkan. |
+| SHOULD NOT | **Sebaiknya dihindari:** praktik yang umumnya tidak dianjurkan. Penerapan dapat diterima jika alasan dan konsekuensinya telah dipertimbangkan. |
+| MAY | **Dapat/opsional:** pilihan yang boleh diterapkan atau tidak sesuai kebutuhan dan konteks. |
 
-Penggunaan istilah tersebut bertujuan untuk memperjelas perbedaan antara persyaratan wajib, rekomendasi, dan pilihan dalam penerapan guidelines.
+Padanan tersebut digunakan secara konsisten: kata "harus/wajib" menyatakan MUST, "tidak boleh/dilarang" menyatakan MUST NOT, "sebaiknya" menyatakan SHOULD, dan "sebaiknya dihindari" menyatakan SHOULD NOT. Kata kerja yang sama sekali tidak digunakan untuk menyatakan tingkat kewajiban tertentu tetap mengikuti makna bahasa umumnya.
 
 ### 1.7 Cara Menggunakan Dokumen
 
@@ -146,9 +146,9 @@ Penggunaannya mencakup:
 4. **Review:** mengevaluasi konsistensi, usability, accessibility, dan kualitas visual.
 5. **Maintenance:** mempertahankan kualitas dan konsistensi desain seiring perkembangan produk.
 
-Tidak semua rekomendasi harus diterapkan secara identik pada setiap produk. Penerapannya harus mempertimbangkan kebutuhan, kompleksitas, dan batasan masing-masing proyek.
+Tidak semua rekomendasi harus diterapkan secara identik pada setiap produk. Penyimpangan dari SHOULD atau SHOULD NOT dapat dilakukan apabila alasan kontekstual, dampak, dan alternatifnya telah dipertimbangkan serta didokumentasikan.
 
-Namun, setiap penyimpangan dari ketentuan MUST atau MUST NOT harus memiliki alasan yang jelas dan dapat dipertanggungjawabkan.
+Ketentuan MUST dan MUST NOT merupakan persyaratan atau larangan mutlak dalam cakupan penerapannya. Ketentuan tersebut tidak dapat dianggap terpenuhi hanya karena penyimpangannya memiliki alasan. Jika suatu persyaratan wajib tidak dapat dipenuhi atau suatu larangan terlanjur dilanggar, kondisi tersebut harus dicatat sebagai ketidaksesuaian beserta dampak, mitigasi, dan keputusan pihak yang berwenang. Penerimaan risiko tidak mengubah ketidaksesuaian menjadi kepatuhan.
 
 ### 1.8 Prinsip Kualitas Desain
 
@@ -294,7 +294,7 @@ Ketika beberapa prinsip memiliki tuntutan yang berbeda, keputusan harus memperti
 4. Konteks penggunaan dan konvensi platform.
 5. Batasan teknis, operasional, dan sumber daya yang relevan.
 
-Setiap penyimpangan dari ketentuan wajib harus memiliki alasan yang jelas dan dapat dipertanggungjawabkan. Keputusan tersebut juga sebaiknya didokumentasikan apabila berdampak terhadap konsistensi atau pengalaman pengguna dalam jangka panjang.
+Rekomendasi dapat disesuaikan berdasarkan konteks apabila alasan, dampak, dan alternatifnya dapat dipertanggungjawabkan. Ketentuan wajib atau larangan mutlak tidak boleh dikesampingkan hanya berdasarkan preferensi atau batasan proyek. Jika pemenuhannya tidak memungkinkan, catat sebagai ketidaksesuaian dan tangani melalui proses keputusan serta penerimaan risiko pada Design Review & Validation.
 
 Prinsip-prinsip pada bagian ini menjadi landasan bagi pembahasan yang lebih spesifik pada bagian berikutnya, mulai dari user-centered design hingga design review dan validation.
 
@@ -1911,7 +1911,7 @@ Evaluasi dapat mempertimbangkan pertanyaan berikut:
 
 Evaluasi sebaiknya menggabungkan pemeriksaan otomatis, inspeksi manual, pengujian keyboard, pengujian dengan teknologi bantu, serta pengujian bersama pengguna penyandang disabilitas apabila memungkinkan. Pemeriksaan otomatis dapat membantu menemukan masalah tertentu, tetapi tidak menggantikan evaluasi manual dan pengujian pengalaman nyata.
 
-Standar seperti Web Content Accessibility Guidelines (WCAG) dan pedoman aksesibilitas platform yang relevan dapat digunakan sebagai acuan. Versi, tingkat kesesuaian, serta penerapan persyaratan harus ditentukan berdasarkan konteks produk dan diverifikasi pada tahap review. Memenuhi pemeriksaan teknis tertentu tidak dengan sendirinya membuktikan bahwa seluruh pengalaman telah inklusif atau bebas hambatan.
+Untuk konten web, [Web Content Accessibility Guidelines (WCAG) 2.2](https://www.w3.org/TR/WCAG22/) dapat digunakan sebagai acuan teknis. Untuk aplikasi native, gunakan pula pedoman aksesibilitas resmi dari platform terkait; WCAG tidak boleh diasumsikan sebagai satu-satunya acuan teknis yang mencakup seluruh perilaku platform-native. Versi, tingkat kesesuaian, serta penerapan persyaratan harus ditentukan berdasarkan konteks produk dan diverifikasi pada tahap review. Memenuhi pemeriksaan teknis tertentu tidak dengan sendirinya membuktikan bahwa seluruh pengalaman telah inklusif atau bebas hambatan.
 
 ## 14. Responsive & Adaptive Design
 
@@ -2288,6 +2288,8 @@ Metode evaluasi harus dipilih berdasarkan pertanyaan yang ingin dijawab dan ting
 - Gunakan metode kualitatif, kuantitatif, atau gabungan sesuai kebutuhan; jangan menganggap satu sesi atau satu metrik mewakili seluruh pengalaman.
 - Terapkan persetujuan, perlindungan data, dan praktik riset yang etis ketika melibatkan peserta.
 
+Evaluasi heuristik merupakan inspeksi oleh evaluator untuk menemukan potensi masalah, bukan pengganti pengujian dengan pengguna. Hasilnya sebaiknya digunakan untuk melengkapi riset dan pengujian berbasis tugas, bukan untuk menyimpulkan sendiri bahwa solusi telah terbukti sesuai dengan kebutuhan pengguna.
+
 Riset pengguna dan pemahaman kebutuhan dijelaskan pada User-Centered Design. Bagian ini berfokus pada penerapan metode evaluasi untuk memeriksa solusi dan mendokumentasikan hasilnya.
 
 ### 16.6 Memvalidasi Aksesibilitas dan Variasi Penggunaan
@@ -2301,6 +2303,8 @@ Validasi harus mencakup kondisi dan kebutuhan yang dapat memengaruhi kemampuan p
 - Periksa variasi keadaan, konten ekstrem, gangguan jaringan, dan interupsi yang dapat mengubah pengalaman.
 - Catat konfigurasi pengujian dan keterbatasannya agar hasil dapat ditafsirkan serta direproduksi.
 - Rujuk persyaratan dan teknik pemeriksaan pada Accessibility & Inclusivity serta Responsive & Adaptive Design, tanpa menganggap satu jenis pemeriksaan mencakup seluruh kebutuhan.
+
+Kriteria WCAG ditulis agar dapat diuji melalui kombinasi pemeriksaan otomatis dan evaluasi manusia. Namun, kesesuaian terhadap kriteria teknis tidak selalu menjamin bahwa konten mudah digunakan oleh seluruh kelompok pengguna; pengujian usability tetap diperlukan dan sebaiknya melibatkan pengguna penyandang disabilitas apabila relevan.
 
 Validasi harus mempertimbangkan kombinasi kondisi yang realistis. Lulus pada satu perangkat, satu metode input, atau satu alat pemeriksa tidak membuktikan bahwa seluruh variasi penggunaan telah tercakup.
 
@@ -2344,7 +2348,8 @@ Hasil review harus berujung pada keputusan yang eksplisit dan dapat ditelusuri.
 - Nyatakan apakah desain atau implementasi disetujui, disetujui dengan tindak lanjut, perlu direvisi, atau belum dapat dinilai.
 - Tetapkan kriteria go/no-go yang sesuai dengan risiko dan persyaratan wajib sebelum review dimulai.
 - Jangan memberikan persetujuan apabila masalah kritis belum ditangani atau risiko penting belum dievaluasi.
-- Dokumentasikan pengecualian, alasan, dampak, mitigasi, pihak yang menerima risiko, dan batas waktu peninjauan ulang.
+- Dokumentasikan penyimpangan dari rekomendasi SHOULD atau SHOULD NOT beserta alasan, dampak, alternatif, dan pihak yang menyetujuinya.
+- Jika ketentuan MUST atau MUST NOT tidak terpenuhi, catat sebagai ketidaksesuaian, jelaskan dampak dan mitigasinya, serta dokumentasikan keputusan pihak yang berwenang. Penerimaan risiko tidak boleh dicatat sebagai pemenuhan ketentuan.
 - Pastikan persetujuan diberikan oleh pihak yang memiliki kewenangan dan kompetensi untuk aspek yang dinilai.
 - Catat versi artefak atau build yang disetujui agar persetujuan tidak dianggap berlaku otomatis untuk perubahan berikutnya.
 - Lakukan review ulang apabila perubahan setelah persetujuan memengaruhi kriteria, alur utama, aksesibilitas, atau risiko yang telah dinilai.
@@ -2368,6 +2373,17 @@ Temuan pascarilis harus kembali masuk ke siklus review dengan cakupan dan priori
 
 ---
 
+## Referensi
+
+Referensi berikut menjadi landasan untuk terminologi tingkat kewajiban, evaluasi aksesibilitas, dan metode review usability. Gunakan versi resmi terbaru ketika menetapkan persyaratan untuk proyek tertentu.
+
+- Bradner, S. (1997). [RFC 2119 — Key words for use in RFCs to Indicate Requirement Levels](https://www.rfc-editor.org/rfc/rfc2119.html).
+- Leiba, B. (2017). [RFC 8174 — Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words](https://www.rfc-editor.org/rfc/rfc8174.html).
+- World Wide Web Consortium (W3C). (2024). [Web Content Accessibility Guidelines (WCAG) 2.2](https://www.w3.org/TR/WCAG22/).
+- W3C Web Accessibility Initiative. [Understanding Conformance](https://www.w3.org/WAI/WCAG22/Understanding/conformance).
+- Nielsen Norman Group. [10 Usability Heuristics for User Interface Design](https://www.nngroup.com/articles/ten-usability-heuristics/).
+- Moran, K., & Gordon, K. (2023). [Heuristic Evaluations: How to Conduct](https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/).
+
 ## Riwayat Dokumen
 
-- 0.1.0 — 28 Desember 2026: membuat struktur awal 16 bagian dan draf Section 1.
+- 0.1.0 — 28 Desember 2026: menyelesaikan draf 16 bagian dan review substantif awal; revisi serta final validation dilakukan melalui Draft Pull Request.
