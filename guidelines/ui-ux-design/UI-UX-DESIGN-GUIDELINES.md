@@ -1,7 +1,7 @@
 # UI/UX Design Guidelines
 
 Versi 0.1.0 | 28 Desember 2026\
-Status: Draf — dalam pengembangan\
+Status: Aktif — baseline awal\
 Lisensi: CC BY 4.0, kecuali dinyatakan lain
 
 ## Daftar Isi
@@ -2388,4 +2388,4 @@ Referensi berikut menjadi landasan untuk terminologi tingkat kewajiban, evaluasi
 
 ## Riwayat Dokumen
 
-- 0.1.0 — 28 Desember 2026: menyelesaikan draf 16 bagian dan review substantif awal; revisi serta final validation dilakukan melalui Draft Pull Request.
+- 0.1.0 — 28 Desember 2026: menetapkan baseline awal UI/UX Design Guidelines setelah penyusunan 16 bagian, review substantif, revisi, dan validasi.
