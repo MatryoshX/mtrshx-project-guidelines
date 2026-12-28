@@ -1295,7 +1295,153 @@ Evaluasi dapat dilakukan melalui inspeksi desain dan implementasi, pengujian kom
 
 ## 10. Components & Patterns
 
-*Bagian ini akan disusun pada tahap berikutnya.*
+Components & Patterns mengatur cara elemen antarmuka dan pola penggunaan yang berulang dirancang, disusun, serta digunakan kembali. Tujuannya adalah membangun pengalaman yang konsisten dan dapat dipelihara tanpa memaksakan bentuk atau komposisi yang sama pada kebutuhan yang berbeda.
+
+Komponen merupakan unit antarmuka yang memiliki tanggung jawab dan perilaku tertentu, sedangkan pattern merupakan susunan komponen dan aturan penggunaan yang menyelesaikan kebutuhan atau tugas yang lebih luas. Bagian ini membahas prinsip perancangan dan penggunaan keduanya; perilaku interaksi secara lebih mendalam dibahas pada Interaction Design, sementara persyaratan aksesibilitas berlaku pada seluruh komponen dan pola.
+
+### 10.1 Menentukan Kebutuhan Komponen dan Pattern
+
+Komponen dan pattern harus dibuat berdasarkan kebutuhan produk serta masalah penggunaan yang nyata.
+
+- Identifikasi elemen dan alur yang berulang sebelum memutuskan untuk membentuk komponen atau pattern bersama.
+- Tentukan tanggung jawab, tujuan, dan konteks penggunaan setiap komponen.
+- Bedakan kebutuhan yang benar-benar berulang dari kemiripan visual yang tidak memiliki fungsi sama.
+- Pertimbangkan apakah kebutuhan lebih tepat diselesaikan melalui komponen tunggal, komposisi beberapa komponen, atau pattern yang lebih luas.
+- Hindari membuat abstraksi terlalu dini sebelum variasi dan kebutuhan pengguna cukup dipahami.
+- Hindari menggandakan komponen yang memiliki tanggung jawab dan perilaku sama tanpa alasan yang jelas.
+- Pastikan setiap komponen atau pattern memberikan manfaat terhadap konsistensi, penggunaan, atau pemeliharaan produk.
+
+Tidak semua elemen harus menjadi komponen reusable. Tingkat penggunaan ulang harus sebanding dengan kebutuhan dan kompleksitas yang ditimbulkannya.
+
+### 10.2 Menetapkan Tanggung Jawab dan Batas Komponen
+
+Setiap komponen harus memiliki tanggung jawab yang jelas dan batas yang dapat dipahami.
+
+- Tetapkan tujuan utama komponen dan jenis masalah yang diselesaikannya.
+- Pisahkan tanggung jawab yang tidak berkaitan apabila satu komponen mulai mengelola terlalu banyak fungsi.
+- Hindari komponen yang hanya menjadi pembungkus abstrak tanpa memberikan nilai yang jelas.
+- Pastikan hubungan antara komponen induk, bagian internal, dan konten yang disediakan dapat dipahami.
+- Tentukan bagian yang dapat dikonfigurasi dan bagian yang harus tetap konsisten.
+- Hindari ketergantungan tersembunyi pada konteks tertentu yang membuat komponen sulit digunakan kembali.
+- Pertimbangkan batas tanggung jawab ketika komponen digunakan dalam beberapa fitur atau alur produk.
+
+Komponen yang memiliki batas jelas lebih mudah diuji, dikembangkan, dan disesuaikan. Namun, pemecahan menjadi unit terlalu kecil juga dapat menambah kompleksitas tanpa manfaat yang sepadan.
+
+### 10.3 Menetapkan Variasi dan Konfigurasi
+
+Variasi komponen harus mewakili kebutuhan penggunaan yang berbeda, bukan sekadar menyediakan banyak pilihan visual.
+
+- Definisikan variasi berdasarkan peran, tingkat kepentingan, konteks, atau kebutuhan penggunaan yang dapat dijelaskan.
+- Gunakan nama variasi yang menggambarkan fungsi dan mudah dipahami oleh tim.
+- Batasi pilihan konfigurasi pada opsi yang benar-benar diperlukan.
+- Pastikan perubahan variasi tidak mengubah makna dasar komponen secara tidak terduga.
+- Bedakan variasi yang mengubah tampilan dari konfigurasi yang mengubah konten atau perilaku.
+- Hindari kombinasi properti yang menghasilkan keadaan tidak valid atau saling bertentangan.
+- Dokumentasikan batasan dan hubungan antarvariasi apabila kombinasi yang tersedia cukup kompleks.
+
+Variasi harus membantu penggunaan komponen secara tepat. Banyaknya opsi tidak otomatis menunjukkan fleksibilitas yang baik apabila penggunaannya sulit diprediksi.
+
+### 10.4 Menjaga Konsistensi tanpa Menghilangkan Konteks
+
+Komponen yang memiliki fungsi sebanding harus memberikan pengalaman yang selaras, tetapi tidak harus selalu memiliki bentuk identik.
+
+- Gunakan komponen bersama untuk fungsi yang sama atau benar-benar sebanding.
+- Pertahankan istilah, struktur, dan perilaku yang konsisten pada konteks yang setara.
+- Izinkan perbedaan apabila kebutuhan konten, tugas, atau konteks penggunaan memang berbeda.
+- Hindari menyamakan komponen hanya karena tampilannya serupa apabila tanggung jawab atau konsekuensinya berbeda.
+- Hindari membuat variasi khusus yang tidak diperlukan hanya untuk mengakomodasi preferensi sesaat.
+- Pastikan perubahan pada komponen bersama dievaluasi terhadap seluruh konteks penggunaannya.
+- Jaga agar konsistensi tidak menghambat kebutuhan produk yang sah dan dapat dijelaskan.
+
+Penggunaan ulang harus menghasilkan pengalaman yang koheren, bukan penyeragaman yang mengabaikan konteks.
+
+### 10.5 Menyusun Pattern untuk Kebutuhan Berulang
+
+Pattern harus mendeskripsikan cara beberapa komponen bekerja bersama untuk menyelesaikan kebutuhan yang berulang.
+
+- Identifikasi tugas atau situasi yang membutuhkan susunan komponen secara berulang.
+- Jelaskan tujuan pattern, komponen yang terlibat, dan hubungan antar bagiannya.
+- Dokumentasikan urutan atau struktur yang penting untuk keberhasilan tugas.
+- Pertimbangkan variasi konten dan kondisi penggunaan yang masih dapat ditangani pattern.
+- Hindari membuat pattern yang terlalu spesifik sehingga hanya berguna untuk satu kasus tanpa alasan yang kuat.
+- Hindari memaksakan pattern yang sama pada alur dengan kebutuhan atau konsekuensi berbeda.
+- Pastikan pattern tetap dapat dipahami ketika digunakan di dalam konteks halaman atau fitur yang berbeda.
+
+Pattern yang baik membantu tim menerapkan solusi yang telah dipahami tanpa harus merancang ulang susunan yang sama setiap kali kebutuhan muncul.
+
+### 10.6 Menangani Keadaan dan Konten Komponen
+
+Komponen harus dirancang dengan mempertimbangkan keadaan dan variasi konten yang mungkin terjadi selama penggunaan.
+
+- Identifikasi keadaan relevan seperti default, selected, disabled, loading, empty, error, dan success sesuai tanggung jawab komponen.
+- Tentukan bagaimana setiap keadaan dikenali dan informasi apa yang perlu disampaikan.
+- Pastikan komponen tetap dapat digunakan ketika konten kosong, panjang, tidak tersedia, atau berubah.
+- Pertimbangkan data yang tidak lengkap, jumlah item yang bervariasi, serta hasil yang tidak sesuai dengan contoh ideal.
+- Hindari keadaan yang tidak didefinisikan dan dapat menghasilkan tampilan atau perilaku yang membingungkan.
+- Pastikan keadaan komponen tidak bertentangan dengan keadaan sistem atau alur yang menaunginya.
+- Dokumentasikan keadaan yang didukung serta batasan penggunaannya.
+
+Tidak semua komponen memerlukan seluruh jenis keadaan. Keadaan harus ditetapkan sesuai fungsi dan kemungkinan kondisi nyata, bukan ditambahkan secara mekanis.
+
+### 10.7 Menentukan Komposisi dan Hubungan Antar Komponen
+
+Komponen harus dapat disusun menjadi antarmuka yang mudah dipahami dan tidak menimbulkan ketergantungan yang tidak perlu.
+
+- Susun komponen berdasarkan hubungan fungsi dan kebutuhan tugas pengguna.
+- Pastikan struktur induk dan bagian internal memiliki hubungan yang logis.
+- Hindari komposisi terlalu dalam apabila membuat struktur dan tanggung jawab sulit dipahami.
+- Berikan ruang bagi konten atau bagian yang memang perlu disediakan oleh konteks penggunaan.
+- Pastikan komponen dapat digunakan bersama tanpa konflik pada ukuran, keadaan, atau tanggung jawab.
+- Hindari ketergantungan pada urutan atau struktur internal yang tidak didokumentasikan.
+- Evaluasi komposisi ketika perubahan pada satu komponen dapat memengaruhi komponen lain.
+
+Komposisi yang baik mempertahankan batas tanggung jawab sekaligus memungkinkan komponen bekerja sebagai satu pengalaman yang utuh.
+
+### 10.8 Memanfaatkan Design System dan Component Library
+
+Design system atau component library dapat membantu penerapan komponen, tetapi penggunaannya harus tetap mengikuti kebutuhan produk.
+
+- Evaluasi kesesuaian library berdasarkan kualitas, kemampuan, pemeliharaan, aksesibilitas, dan batasan teknisnya.
+- Gunakan komponen bawaan apabila sesuai dengan kebutuhan dan karakter produk.
+- Sesuaikan atau perluas komponen ketika terdapat kebutuhan yang tidak dapat dipenuhi secara memadai.
+- Hindari mengadopsi seluruh pola library tanpa mengevaluasi relevansi dan dampaknya.
+- Jangan menjadikan keterbatasan library sebagai satu-satunya dasar keputusan desain apabila alternatif yang layak tersedia.
+- Dokumentasikan modifikasi atau wrapper yang memengaruhi API, tampilan, maupun perilaku komponen.
+- Pertimbangkan risiko ketergantungan dan dampak perubahan versi terhadap komponen yang digunakan.
+
+Library merupakan sarana implementasi, bukan standar visual yang harus diikuti secara mutlak. Produk tetap bertanggung jawab atas kualitas dan kesesuaian pengalaman yang dihasilkan.
+
+### 10.9 Mendokumentasikan dan Memelihara Komponen serta Pattern
+
+Komponen dan pattern harus memiliki dokumentasi yang cukup untuk mendukung penggunaan serta pengembangan yang konsisten.
+
+- Dokumentasikan tujuan, konteks, variasi, keadaan, dan batas penggunaan.
+- Sertakan contoh penggunaan yang mewakili kondisi umum dan kasus penting.
+- Jelaskan penggunaan yang tidak dianjurkan apabila terdapat risiko salah penerapan.
+- Jaga keselarasan antara dokumentasi, spesifikasi desain, dan implementasi.
+- Tinjau komponen yang tidak lagi digunakan, tumpang tindih, atau memiliki variasi berlebihan.
+- Kelola perubahan yang berdampak pada penggunaan komponen bersama secara terencana.
+- Sediakan cara untuk menyampaikan masalah atau kebutuhan baru yang ditemukan oleh tim.
+
+Dokumentasi harus cukup jelas untuk mengurangi ambiguitas, tetapi tidak perlu mengulang informasi yang sudah tersedia pada pedoman sistem lain.
+
+### 10.10 Mengevaluasi Komponen dan Pattern
+
+Komponen dan pattern harus dievaluasi berdasarkan kegunaan, konsistensi, kejelasan, fleksibilitas, serta biaya pemeliharaannya.
+
+Evaluasi dapat mempertimbangkan pertanyaan berikut:
+
+1. Apakah komponen atau pattern menyelesaikan kebutuhan yang jelas dan berulang?
+2. Apakah tanggung jawab serta batas penggunaannya dapat dipahami?
+3. Apakah variasi dan konfigurasi yang tersedia memang diperlukan?
+4. Apakah komponen memberikan pengalaman yang konsisten tanpa mengabaikan konteks?
+5. Apakah keadaan dan variasi konten yang relevan telah ditangani?
+6. Apakah komposisi antar komponen tetap mudah dipahami dan dipelihara?
+7. Apakah library atau design system yang digunakan sesuai dengan kebutuhan produk?
+8. Apakah dokumentasi selaras dengan desain dan implementasi?
+9. Apakah manfaat penggunaan ulang sebanding dengan kompleksitas abstraksi yang ditambahkan?
+
+Evaluasi dapat dilakukan melalui inspeksi desain, pengujian komponen, peninjauan implementasi, serta pengamatan penggunaan pattern dalam alur nyata. Temuan harus digunakan untuk memperbaiki atau menyederhanakan sistem komponen secara terarah.
 
 ## 11. Interaction Design
 
