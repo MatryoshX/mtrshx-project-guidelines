@@ -2068,7 +2068,150 @@ Pengujian sebaiknya mencakup resize bertahap, orientasi yang didukung, variasi k
 
 ## 15. Anti-Patterns & Quality Standards
 
-*Bagian ini akan disusun pada tahap berikutnya.*
+Bagian ini mengidentifikasi pola desain yang berulang kali menurunkan kejelasan, usability, aksesibilitas, konsistensi, atau kepercayaan pengguna. Anti-pattern bukan sekadar gaya visual yang tidak disukai; suatu pendekatan menjadi masalah ketika dampaknya menghambat tujuan pengguna atau menimbulkan risiko yang tidak dapat dibenarkan. Quality standards digunakan untuk menilai hasil desain berdasarkan fungsi dan konteks, bukan untuk memaksakan satu tampilan yang seragam.
+
+### 15.1 Menghindari Desain Generik dan Ketergantungan pada Template
+
+Desain tidak boleh bergantung pada template atau tren visual tanpa mempertimbangkan identitas, kebutuhan, dan karakter produk.
+
+- Jangan menggunakan susunan halaman, komponen, atau gaya visual hanya karena populer atau mudah direplikasi.
+- Hindari menjadikan satu template sebagai jawaban untuk seluruh jenis halaman dan alur tugas.
+- Jangan menambahkan elemen dekoratif atau pola visual yang tidak mendukung fungsi maupun identitas produk.
+- Gunakan component library dan design system sebagai alat bantu, bukan sebagai pengganti keputusan desain.
+- Pastikan pilihan visual memiliki alasan yang berkaitan dengan karakter produk dan kebutuhan pengguna.
+- Hindari meniru identitas visual produk lain hingga menimbulkan kebingungan atau menghilangkan karakter produk sendiri.
+
+Penggunaan pola yang sudah dikenal tetap diperbolehkan apabila sesuai dengan konteks. Yang harus dihindari adalah penerapan tanpa evaluasi dan tanpa alasan yang jelas.
+
+### 15.2 Menghindari Kompleksitas dan Kepadatan yang Tidak Perlu
+
+Antarmuka tidak boleh membebani pengguna dengan informasi, pilihan, atau tindakan yang tidak relevan dengan tugasnya.
+
+- Hindari menampilkan terlalu banyak informasi atau kontrol sekaligus tanpa prioritas yang jelas.
+- Jangan memecah tugas sederhana menjadi langkah tambahan yang tidak memberikan manfaat.
+- Hindari navigasi bertingkat atau kategori berlebihan yang menyulitkan penemuan informasi.
+- Jangan menyembunyikan fungsi penting di balik terlalu banyak lapisan atau istilah yang tidak jelas.
+- Hindari penggunaan istilah teknis tanpa kebutuhan atau penjelasan yang memadai.
+- Jangan menghapus petunjuk, konteks, atau umpan balik penting hanya demi tampilan minimalis.
+- Gunakan pengungkapan bertahap apabila benar-benar membantu mengelola kompleksitas dan tetap menjaga kemampuan menemukan informasi.
+
+Kualitas tidak diukur dari sedikitnya elemen, tetapi dari kesesuaian antara kompleksitas antarmuka dan kompleksitas tugas.
+
+### 15.3 Menghindari Penggunaan Komponen dan Pattern secara Berlebihan
+
+Komponen dan pattern harus dipilih berdasarkan kebutuhan, bukan diterapkan secara otomatis pada setiap konten.
+
+- Jangan membungkus seluruh konten dalam card apabila heading, daftar, tabel, atau struktur sederhana lebih sesuai.
+- Hindari penggunaan modal, dialog, tab, accordion, carousel, dan menu bertingkat ketika penyajian langsung lebih mudah dipahami.
+- Jangan membuat komponen dengan banyak variasi yang tidak memiliki perbedaan fungsi atau konteks yang jelas.
+- Hindari membuat komponen terlalu abstrak hingga kebutuhan spesifik sulit dipenuhi atau perilakunya sulit dipahami.
+- Jangan mengulang informasi yang sama pada beberapa komponen tanpa tujuan yang jelas.
+- Pastikan pola berulang benar-benar menyelesaikan kebutuhan yang berulang, bukan sekadar menciptakan keseragaman.
+- Jangan memaksakan komponen library apabila hasilnya bertentangan dengan kebutuhan interaksi atau karakter produk.
+
+Komponen yang baik membantu menjaga konsistensi dan pemeliharaan. Jumlah komponen atau tingkat abstraksi bukan ukuran kualitas dengan sendirinya.
+
+### 15.4 Menghindari Hierarki dan Komunikasi Visual yang Menyesatkan
+
+Representasi visual harus menyampaikan prioritas, status, dan tindakan secara akurat.
+
+- Jangan memberi penekanan yang sama kepada seluruh elemen sehingga prioritas sulit dikenali.
+- Hindari penggunaan warna, ukuran, posisi, atau animasi yang membuat informasi sekunder tampak lebih penting daripada tugas utama.
+- Jangan menggunakan ikon tanpa makna yang cukup jelas atau tanpa label ketika interpretasinya berpotensi ambigu.
+- Hindari menyamarkan tindakan berisiko sebagai kontrol biasa atau membuat tindakan utama sulit dibedakan.
+- Jangan menggunakan indikator status yang tidak mencerminkan keadaan sistem sebenarnya.
+- Hindari grafik atau visualisasi yang mendistorsi hubungan dan perbandingan data.
+- Jangan menggunakan elemen dekoratif yang menyerupai kontrol interaktif apabila elemen tersebut tidak dapat dioperasikan.
+
+Representasi harus membantu pengguna membentuk pemahaman yang benar, bukan sekadar menarik perhatian.
+
+### 15.5 Menghindari Interaksi yang Tidak Terduga atau Memaksa
+
+Produk harus menghormati kendali pengguna dan tidak memanipulasi keputusan melalui pola interaksi yang menyesatkan.
+
+- Jangan menggunakan dark patterns untuk mendorong tindakan yang tidak dimaksudkan pengguna.
+- Hindari pilihan yang sengaja dibuat tidak seimbang, seperti membuat pembatalan jauh lebih sulit daripada persetujuan.
+- Jangan menyembunyikan biaya, konsekuensi, batasan, atau informasi penting sebelum pengguna mengambil keputusan.
+- Hindari tindakan otomatis yang mengubah data, mengirim informasi, atau memulai proses penting tanpa pemahaman dan persetujuan yang sesuai.
+- Jangan membuat kontrol keluar, batal, atau kembali sulit ditemukan tanpa alasan yang sah.
+- Pastikan tindakan destruktif atau berdampak besar memiliki konteks, konfirmasi, atau mekanisme pemulihan yang sebanding dengan risikonya.
+- Jangan menggunakan notifikasi, badge, atau permintaan izin secara berlebihan untuk menarik perhatian tanpa kebutuhan yang jelas.
+
+Interaksi harus mendukung keputusan yang terinformasi. Tujuan bisnis tidak membenarkan manipulasi atau penghilangan kendali pengguna.
+
+### 15.6 Menghindari Ketidakkonsistenan dan Perilaku yang Tidak Dapat Diprediksi
+
+Perbedaan antarbagian produk harus memiliki alasan dan tidak boleh merusak pemahaman pengguna.
+
+- Hindari penggunaan istilah berbeda untuk fungsi yang sama tanpa alasan kontekstual.
+- Jangan mengubah perilaku kontrol yang serupa secara tidak terduga.
+- Hindari perubahan pola navigasi atau penempatan tindakan tanpa mempertimbangkan dampaknya terhadap orientasi pengguna.
+- Jangan menampilkan status yang sama dengan representasi berbeda apabila perbedaan tersebut tidak bermakna.
+- Pastikan variasi komponen memiliki tujuan dan batas penggunaan yang jelas.
+- Hindari pengecualian desain yang terus bertambah tanpa meninjau kembali sistem atau pola dasarnya.
+- Dokumentasikan penyimpangan yang diperlukan agar dapat dipahami dan dipelihara.
+
+Konsistensi tidak berarti seluruh halaman harus identik. Perbedaan diperbolehkan apabila membantu memenuhi kebutuhan konteks dan tetap dapat diprediksi.
+
+### 15.7 Menghindari Pengabaian Aksesibilitas dan Kondisi Penggunaan Nyata
+
+Desain tidak boleh hanya bekerja untuk pengguna, perangkat, atau kondisi yang paling ideal.
+
+- Jangan menjadikan warna, suara, gerak, hover, atau gestur kompleks sebagai satu-satunya cara memperoleh informasi atau menjalankan fungsi penting.
+- Hindari teks, kontrol, dan target interaksi yang sulit digunakan pada konfigurasi tampilan atau metode input yang didukung.
+- Jangan mengabaikan teknologi bantu dalam spesifikasi maupun pengujian.
+- Hindari gerak, kilatan, atau perubahan otomatis yang mengganggu tanpa menyediakan alternatif atau kontrol yang sesuai.
+- Jangan menganggap keberhasilan pemeriksaan otomatis sebagai bukti bahwa seluruh pengalaman sudah aksesibel.
+- Uji konten panjang, bahasa berbeda, pembesaran, kondisi jaringan, dan variasi perangkat yang relevan.
+- Jangan menganggap keterbatasan sementara atau situasional sebagai kondisi yang tidak perlu dipertimbangkan.
+
+Persyaratan aksesibilitas dan adaptasi dijelaskan pada bagian terkait. Bagian ini menegaskan bahwa mengabaikannya merupakan masalah kualitas, bukan sekadar kekurangan kosmetik.
+
+### 15.8 Menghindari Keputusan Visual tanpa Dasar dan Bukti yang Memadai
+
+Keputusan desain harus dapat dijelaskan dan dievaluasi, terutama ketika berdampak pada tugas utama atau risiko pengguna.
+
+- Jangan menganggap preferensi pribadi atau tren sebagai satu-satunya dasar keputusan.
+- Hindari mengubah pola yang telah digunakan tanpa memahami masalah yang ingin diselesaikan.
+- Jangan menyimpulkan keberhasilan hanya dari tampilan mockup atau demonstrasi pada kondisi ideal.
+- Hindari mengabaikan umpan balik, temuan usability, atau data yang bertentangan dengan asumsi awal.
+- Jangan menggunakan metrik visual atau engagement sebagai pengganti keberhasilan pengguna menyelesaikan tugas.
+- Bedakan fakta, asumsi, batasan teknis, dan keputusan yang masih perlu divalidasi.
+- Catat alasan untuk keputusan penting dan ketidakpastian yang masih ada.
+
+Bukti yang diperlukan harus proporsional terhadap dampak keputusan. Tidak semua perubahan membutuhkan riset besar, tetapi keputusan berisiko tinggi tidak boleh hanya mengandalkan dugaan.
+
+### 15.9 Menetapkan Standar Kualitas yang Dapat Dievaluasi
+
+Kualitas desain harus dinilai berdasarkan hasil yang dapat diamati dan relevan dengan tujuan produk.
+
+Standar kualitas sekurang-kurangnya mempertimbangkan aspek berikut:
+
+- **Purpose and task fit:** desain mendukung tujuan produk dan membantu pengguna menyelesaikan tugas yang dimaksud.
+- **Clarity:** informasi, navigasi, status, dan tindakan dapat dipahami tanpa interpretasi yang tidak perlu.
+- **Usability:** alur dapat diselesaikan secara efektif, efisien, dan dengan tingkat kesalahan yang dapat diterima.
+- **Accessibility:** konten dan fungsi dapat digunakan oleh pengguna dengan kebutuhan serta metode interaksi yang beragam.
+- **Consistency:** istilah, pola, komponen, dan perilaku konsisten pada konteks yang sebanding.
+- **Reliability:** keadaan, feedback, dan hasil tindakan mencerminkan kondisi sistem secara akurat.
+- **Adaptability:** pengalaman tetap berfungsi pada variasi perangkat, tampilan, konten, dan konteks yang didukung.
+- **Maintainability:** keputusan desain dan pola yang digunakan dapat dipahami, didokumentasikan, serta dikembangkan.
+- **Distinctiveness:** karakter visual mendukung identitas produk tanpa mengorbankan fungsi atau usability.
+
+Kriteria tersebut harus diterjemahkan menjadi indikator yang sesuai dengan produk, misalnya keberhasilan penyelesaian tugas, tingkat kesalahan, waktu penyelesaian, temuan aksesibilitas, atau konsistensi penerapan pola. Target kuantitatif harus ditetapkan berdasarkan konteks dan baseline yang relevan, bukan menggunakan angka universal tanpa dasar.
+
+### 15.10 Menangani Trade-off dan Menentukan Prioritas Perbaikan
+
+Tidak semua kebutuhan dapat dipenuhi dengan bobot yang sama pada setiap situasi. Trade-off harus dinilai secara transparan dan tidak boleh digunakan untuk membenarkan masalah mendasar yang dapat dicegah.
+
+- Prioritaskan keselamatan, privasi, aksesibilitas, kejelasan, dan keberhasilan tugas ketika terjadi konflik keputusan.
+- Pertimbangkan frekuensi, tingkat dampak, jumlah pengguna terdampak, serta kemungkinan pemulihan ketika menentukan prioritas masalah.
+- Bedakan masalah yang menghalangi tugas utama dari kekurangan visual yang tidak berdampak langsung.
+- Jangan mengorbankan informasi atau kontrol penting hanya untuk memenuhi target estetika atau kepadatan layout.
+- Jelaskan alasan, risiko, batasan, dan alternatif ketika suatu kebutuhan belum dapat dipenuhi.
+- Tetapkan pemilik dan rencana tindak lanjut untuk masalah kualitas yang belum diselesaikan.
+- Tinjau kembali trade-off ketika konteks, kemampuan platform, atau kebutuhan pengguna berubah.
+
+Prioritas perbaikan harus didasarkan pada dampak terhadap pengguna dan produk. Detail proses review, pencatatan temuan, dan validasi penyelesaian dibahas pada Design Review & Validation.
 
 ## 16. Design Review & Validation
 
