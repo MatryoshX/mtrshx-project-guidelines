@@ -13,14 +13,17 @@ dapat memilih tingkat penerapan dan mencatat penyimpangan yang beralasan.
 |---|---|
 | `guidelines/repository-management/` | Aturan pengelolaan dan tata kelola repository ini |
 | `guidelines/software-development/` | Pedoman pengembangan perangkat lunak dan Git |
+| `guidelines/ui-ux-design/` | Prinsip universal dan standar desain UI/UX |
 
 ## Mulai menggunakan
 
 1. Baca [Repository Governance Guidelines](guidelines/repository-management/REPOSITORY-GOVERNANCE-GUIDELINES.md)
    untuk memahami struktur, penamaan, versi, dan kebijakan kontribusi.
 2. Baca [Coding and Git Guidelines](guidelines/software-development/CODING-AND-GIT-GUIDELINES.md).
-3. Pilih tingkat penerapan yang sesuai dengan risiko dan ukuran proyek.
-4. Catat keputusan atau penyimpangan khusus proyek di dokumen acuan proyek itu sendiri.
+3. Untuk perancangan antarmuka, gunakan [UI/UX Design Guidelines](guidelines/ui-ux-design/UI-UX-DESIGN-GUIDELINES.md)
+   sebagai acuan prinsip universal.
+4. Pilih tingkat penerapan yang sesuai dengan risiko dan ukuran proyek.
+5. Catat keputusan atau penyimpangan khusus proyek di dokumen acuan proyek itu sendiri.
 
 ## Versi dan rilis
 
@@ -82,8 +85,5 @@ Perubahan substantif pada pedoman harus memperbarui versi dokumen dan dicatat di
 ## Status
 
 Repository ini telah diinisialisasi dan rilis publik pertamanya telah
-diterbitkan.
-
-Repository memuat pedoman tata kelola yang berlaku serta pedoman pengembangan
-perangkat lunak. Pengembangan selanjutnya dilakukan melalui penambahan dan
-pemeliharaan dokumen pedoman.
+diterbitkan. Pedoman tata kelola dan pengembangan perangkat lunak tersedia.
+Pedoman UI/UX Design sedang dikembangkan melalui Draft Pull Request.
