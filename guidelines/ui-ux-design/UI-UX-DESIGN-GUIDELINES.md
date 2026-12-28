@@ -1445,7 +1445,163 @@ Evaluasi dapat dilakukan melalui inspeksi desain, pengujian komponen, peninjauan
 
 ## 11. Interaction Design
 
-*Bagian ini akan disusun pada tahap berikutnya.*
+Interaction Design mengatur bagaimana pengguna berkomunikasi dengan produk melalui tindakan, input, dan respons sistem. Fokus bagian ini adalah memastikan setiap interaksi dapat dipahami, dilakukan, dan diselesaikan dengan hasil yang dapat diprediksi. Ketentuan ini melengkapi spesifikasi komponen pada Section 10; aspek gerak visual dibahas pada Section 12, sedangkan persyaratan aksesibilitas dan adaptasi perangkat dibahas pada Section 13 dan 14.
+
+### 11.1 Merancang Alur Interaksi Berdasarkan Tujuan
+
+Alur interaksi harus membantu pengguna menyelesaikan tugas dengan langkah yang masuk akal dan beban yang proporsional.
+
+- Identifikasi tujuan, prasyarat, tindakan, dan hasil yang diharapkan pada setiap alur.
+- Susun langkah berdasarkan urutan kerja yang alami dan informasi yang dibutuhkan pengguna.
+- Hindari langkah, konfirmasi, atau perpindahan konteks yang tidak memberikan manfaat yang jelas.
+- Berikan pilihan yang relevan tanpa membebani pengguna dengan opsi yang tidak diperlukan.
+- Pertahankan konteks dan kemajuan pengguna ketika alur melibatkan beberapa tahap.
+- Pastikan tindakan penting tidak bergantung pada pengetahuan tersembunyi atau asumsi yang tidak dijelaskan.
+- Sediakan jalur yang sesuai untuk membatalkan, kembali, atau memperbaiki tindakan apabila memungkinkan.
+
+Alur yang lebih singkat tidak selalu lebih baik apabila menghilangkan konteks, kontrol, atau kesempatan pengguna untuk membuat keputusan yang tepat.
+
+### 11.2 Menyediakan Affordance dan Discoverability
+
+Antarmuka harus memberikan petunjuk yang cukup agar pengguna dapat mengenali elemen yang dapat digunakan dan memahami kemungkinan tindakannya.
+
+- Bedakan elemen interaktif dari konten statis melalui petunjuk visual, posisi, label, atau perilaku yang sesuai.
+- Gunakan label tindakan yang menjelaskan hasil, bukan istilah umum yang ambigu apabila konteks belum cukup jelas.
+- Pastikan ikon memiliki makna yang dapat dikenali; berikan label atau penjelasan ketika maknanya tidak umum.
+- Jangan mengandalkan hover, warna, atau petunjuk visual tunggal untuk mengungkap fungsi penting.
+- Tampilkan opsi lanjutan pada konteks yang tepat tanpa membuat fungsi penting sulit ditemukan.
+- Hindari elemen yang tampak dapat dioperasikan tetapi tidak memiliki tindakan.
+- Pastikan petunjuk tetap tersedia pada metode input dan kondisi penggunaan yang didukung.
+
+Discoverability harus seimbang dengan kesederhanaan tampilan. Fungsi yang jarang digunakan dapat ditempatkan secara kontekstual, tetapi tetap harus dapat ditemukan ketika dibutuhkan.
+
+### 11.3 Menentukan Kontrol dan Metode Input
+
+Kontrol dan metode input harus sesuai dengan jenis data, tindakan, frekuensi penggunaan, dan konteks tugas.
+
+- Pilih kontrol berdasarkan tindakan yang perlu dilakukan, seperti memilih, memasukkan, mengubah, mengurutkan, atau mengonfirmasi nilai.
+- Gunakan kontrol yang perilakunya dikenal atau mudah dipahami oleh sasaran pengguna.
+- Hindari menggunakan kontrol yang kompleks apabila kebutuhan dapat diselesaikan dengan cara yang lebih langsung.
+- Pertahankan hubungan yang jelas antara label, nilai, kontrol, dan instruksi pendukung.
+- Pertimbangkan metode input yang relevan, termasuk keyboard, pointer, sentuhan, stylus, suara, dan teknologi bantu.
+- Jangan membuat interaksi penting hanya dapat dilakukan melalui satu metode input apabila alternatif yang layak diperlukan.
+- Pastikan nilai awal, pilihan bawaan, dan batasan input tidak mengarahkan pengguna pada keputusan yang keliru.
+- Jelaskan konsekuensi pilihan ketika tindakan memiliki dampak yang tidak mudah dibatalkan.
+
+Pemilihan kontrol harus didasarkan pada kebutuhan tugas dan karakteristik pengguna, bukan semata-mata ketersediaan komponen dalam library.
+
+### 11.4 Memberikan Feedback dan Menampilkan Status Sistem
+
+Sistem harus memberikan respons yang cukup agar pengguna memahami apakah tindakan diterima, sedang diproses, berhasil, atau gagal.
+
+- Berikan feedback setelah tindakan yang mengubah data, keadaan, atau tampilan secara bermakna.
+- Tampilkan status proses ketika operasi membutuhkan waktu atau belum menghasilkan keputusan akhir.
+- Bedakan feedback sementara dari status yang perlu tetap terlihat sampai kondisi berubah.
+- Pastikan pesan menjelaskan hasil atau keadaan yang relevan, bukan hanya menampilkan istilah teknis.
+- Hindari feedback berlebihan untuk tindakan sederhana apabila dapat mengganggu alur kerja.
+- Jangan menyatakan operasi berhasil sebelum sistem memastikan hasilnya.
+- Pertahankan informasi penting ketika proses gagal atau belum selesai.
+- Pastikan feedback ditempatkan dekat dengan konteks tindakan apabila hubungan tersebut membantu pemahaman.
+
+Respons sistem harus cukup cepat atau memberikan indikasi kemajuan yang sesuai. Pengguna tidak boleh dibiarkan menebak apakah tindakan telah diterima.
+
+### 11.5 Mengelola Keadaan dan Transisi Interaksi
+
+Setiap interaksi harus memiliki keadaan yang relevan dan perubahan keadaan yang dapat dipahami.
+
+- Identifikasi keadaan sebelum, selama, dan setelah tindakan dilakukan.
+- Tentukan respons untuk keadaan aktif, tidak aktif, terpilih, tidak tersedia, sedang diproses, berhasil, dan gagal sesuai konteks.
+- Pastikan perubahan keadaan tidak menghilangkan data atau konteks yang masih diperlukan.
+- Cegah tindakan berulang yang tidak disengaja ketika operasi sebelumnya masih berlangsung.
+- Jelaskan mengapa suatu tindakan tidak tersedia apabila alasannya tidak dapat dipahami dari konteks.
+- Jaga agar perubahan keadaan antarelemen yang saling bergantung tetap selaras.
+- Hindari perubahan keadaan yang mengejutkan atau mengubah hasil tanpa tindakan pengguna yang jelas.
+- Dokumentasikan perilaku keadaan yang penting agar desain dan implementasi memberikan respons yang sama.
+
+Bagian ini membahas makna dan perilaku keadaan interaksi. Penggunaan gerak atau animasi untuk memperlihatkan perubahan tersebut mengikuti prinsip Motion & Animation.
+
+### 11.6 Mencegah Kesalahan dan Mendukung Pemulihan
+
+Interaksi harus mengurangi kemungkinan kesalahan dan menyediakan cara yang jelas untuk pulih ketika kesalahan terjadi.
+
+- Berikan batasan dan instruksi sebelum input atau tindakan apabila informasi tersebut dapat mencegah kesalahan.
+- Gunakan validasi dan pembatasan yang proporsional tanpa menghalangi tindakan yang sah.
+- Bedakan kesalahan pengguna, kegagalan sistem, dan kondisi eksternal apabila perbedaannya memengaruhi langkah pemulihan.
+- Jelaskan masalah dengan bahasa yang dapat dipahami serta tunjukkan tindakan korektif yang relevan.
+- Pertahankan input atau pekerjaan pengguna ketika terjadi kegagalan, selama aman dan memungkinkan.
+- Sediakan undo, retry, atau mekanisme pemulihan lain ketika sesuai dengan sifat tindakan.
+- Minta konfirmasi sebelum tindakan yang berdampak besar, destruktif, atau sulit dibatalkan.
+- Jangan meminta konfirmasi berulang untuk tindakan rutin yang risikonya rendah.
+- Hindari menyalahkan pengguna dalam pesan kesalahan.
+
+Konfirmasi harus membantu pengguna memahami konsekuensi tindakan, bukan menjadi pengganti desain yang mencegah kesalahan.
+
+### 11.7 Merancang Form dan Validasi Input
+
+Form harus membantu pengguna memberikan informasi secara akurat dengan usaha yang wajar.
+
+- Kelompokkan field berdasarkan hubungan dan urutan pengisian yang masuk akal.
+- Gunakan label yang tetap terlihat dan menjelaskan informasi yang diminta.
+- Tandai field wajib dan opsional secara konsisten.
+- Berikan format, contoh, batasan, atau instruksi sebelum input apabila diperlukan.
+- Pilih jenis field dan kontrol yang sesuai dengan data yang diminta.
+- Validasi input pada waktu yang membantu pengguna memperbaiki masalah tanpa mengganggu proses pengisian.
+- Tempatkan pesan validasi dekat dengan field terkait dan jelaskan cara memperbaikinya.
+- Pertahankan nilai yang sudah dimasukkan ketika validasi atau pengiriman gagal.
+- Hindari meminta informasi yang tidak diperlukan untuk menyelesaikan tujuan form.
+- Jelaskan hasil pengiriman dan langkah berikutnya setelah proses selesai.
+
+Validasi harus mempertimbangkan input yang sah dalam konteks nyata, termasuk variasi format, bahasa, dan metode penulisan. Aturan format tidak boleh lebih ketat daripada kebutuhan data yang sebenarnya.
+
+### 11.8 Mendukung Navigasi, Orientasi, dan Kontinuitas Tugas
+
+Interaksi navigasi harus membantu pengguna memahami posisi, pilihan yang tersedia, serta cara melanjutkan atau kembali dari suatu tugas.
+
+- Sediakan petunjuk posisi atau konteks ketika struktur produk atau alur cukup kompleks.
+- Pertahankan hubungan antara tindakan navigasi dan hasil perpindahan yang diharapkan.
+- Hindari memindahkan pengguna ke konteks lain tanpa indikasi yang memadai.
+- Pastikan tindakan kembali, tutup, atau batal memiliki hasil yang konsisten dengan ekspektasi pengguna.
+- Pertahankan kemajuan tugas ketika pengguna berpindah tahap atau membuka informasi pendukung, apabila memungkinkan.
+- Berikan cara untuk melanjutkan tugas yang tertunda atau belum selesai jika relevan.
+- Hindari pola navigasi yang membuat pengguna kehilangan orientasi atau tidak dapat kembali ke konteks sebelumnya.
+- Jelaskan perubahan konteks yang memengaruhi data, hak akses, atau hasil tindakan.
+
+Struktur navigasi dan pengelompokan informasi mengikuti Information Architecture. Bagian ini berfokus pada perilaku navigasi selama pengguna menjalankan tugas.
+
+### 11.9 Menangani Interaksi Asinkron dan Interupsi
+
+Interaksi yang melibatkan proses tertunda, jaringan, atau pekerjaan latar harus tetap memberikan kejelasan dan kontrol.
+
+- Tunjukkan bahwa tindakan telah diterima ketika hasilnya belum tersedia.
+- Berikan indikator kemajuan atau perkiraan status hanya apabila informasinya dapat dipercaya.
+- Tentukan perilaku ketika proses berhasil, gagal, dibatalkan, atau melewati batas waktu.
+- Cegah pengiriman atau eksekusi ganda yang dapat menimbulkan efek samping.
+- Sediakan pembatalan apabila proses dapat dihentikan dengan aman.
+- Pertahankan hasil atau kemajuan yang sudah diperoleh ketika proses terinterupsi.
+- Berikan cara untuk mencoba kembali tanpa mengulang langkah yang tidak perlu.
+- Jelaskan ketika hasil mungkin belum tersinkron atau belum tersimpan secara permanen.
+- Jangan menganggap perpindahan halaman, aplikasi, atau koneksi sebagai bukti bahwa proses telah selesai.
+
+Perilaku harus mempertimbangkan kemungkinan koneksi terputus, aplikasi ditutup, atau pengguna beralih ke tugas lain. Batasan teknis dan tingkat kepastian status harus disampaikan secara jujur.
+
+### 11.10 Mengevaluasi Interaction Design
+
+Interaction Design harus dievaluasi berdasarkan keterpahaman, prediktabilitas, efisiensi, kemampuan pemulihan, dan keberhasilan penyelesaian tugas.
+
+Evaluasi dapat mempertimbangkan pertanyaan berikut:
+
+1. Apakah pengguna memahami tujuan dan langkah yang perlu dilakukan?
+2. Apakah affordance, label, dan pilihan tindakan dapat ditemukan serta dipahami?
+3. Apakah kontrol sesuai dengan jenis tugas dan metode input yang didukung?
+4. Apakah sistem memberikan feedback dan status yang tepat waktu serta bermakna?
+5. Apakah keadaan dan perubahan interaksi dapat diprediksi?
+6. Apakah kesalahan dapat dicegah dan dipulihkan tanpa kehilangan pekerjaan yang tidak perlu?
+7. Apakah form dan validasi membantu menghasilkan input yang benar?
+8. Apakah pengguna dapat mempertahankan orientasi dan kontinuitas tugas?
+9. Apakah proses asinkron dan interupsi ditangani secara jelas?
+10. Apakah interaksi dapat digunakan oleh pengguna dengan kemampuan dan kebutuhan yang beragam?
+
+Evaluasi dapat dilakukan melalui walkthrough tugas, pengujian usability, inspeksi alur, serta analisis kesalahan dan umpan balik pengguna. Temuan harus digunakan untuk memperbaiki alur dan perilaku interaksi, bukan hanya tampilan kontrol.
 
 ## 12. Motion & Animation
 
