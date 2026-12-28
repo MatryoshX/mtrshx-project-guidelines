@@ -445,7 +445,138 @@ Penerapan UCD harus berlangsung secara proporsional dan berkelanjutan. Kedalaman
 
 ## 4. Information Architecture
 
-*Bagian ini akan disusun pada tahap berikutnya.*
+Information Architecture (IA) adalah proses menyusun, mengelompokkan, memberi nama, dan menghubungkan informasi serta fungsi agar pengguna dapat memahami ruang informasi produk dan menemukan hal yang dibutuhkan. Bagian ini berfokus pada struktur informasi dan hubungan antarbagian, bukan pada riset pengguna atau teknik visualisasi tata letak.
+
+Struktur informasi harus mengikuti kebutuhan dan tugas yang telah diidentifikasi melalui proses User-Centered Design. IA menjadi dasar bagi navigasi, pencarian, pengelompokan konten, dan pengembangan struktur produk.
+
+### 4.1 Menentukan Ruang Lingkup dan Inventaris Informasi
+
+Sebelum menetapkan struktur, tim harus memahami jenis informasi dan fungsi yang akan disediakan oleh produk.
+
+- Identifikasi konten, fitur, entitas, dan sumber informasi yang termasuk dalam ruang lingkup produk.
+- Catat tujuan, pemilik, status, serta hubungan penting dari setiap kelompok informasi apabila relevan.
+- Bedakan informasi yang ditujukan kepada pengguna dari informasi internal atau teknis yang tidak perlu ditampilkan.
+- Identifikasi konten yang berulang, tumpang tindih, usang, atau tidak lagi memiliki tujuan yang jelas.
+- Tentukan batas ruang lingkup agar struktur tidak berkembang tanpa kebutuhan yang dapat dijelaskan.
+
+Inventaris dapat berupa daftar konten, katalog fitur, atau content inventory. Bentuk dokumentasinya dapat disesuaikan dengan skala dan kompleksitas produk.
+
+### 4.2 Mengelompokkan Informasi secara Bermakna
+
+Informasi harus dikelompokkan berdasarkan hubungan dan makna yang dapat dipahami dalam konteks produk.
+
+- Kelompokkan konten atau fungsi yang memiliki tujuan, topik, atau hubungan konseptual yang jelas.
+- Gunakan kategori yang memiliki batas dan cakupan yang dapat dijelaskan.
+- Hindari kategori yang tumpang tindih tanpa aturan keanggotaan yang jelas.
+- Jangan membuat kategori hanya untuk mengisi struktur atau menyeimbangkan jumlah item.
+- Hindari pengelompokan yang terlalu luas sehingga makna kategori tidak lagi membantu pengguna membedakan isi.
+- Hindari pemecahan yang terlalu rinci apabila justru menambah beban navigasi.
+
+Satu informasi dapat memiliki lebih dari satu jalur pengelompokan apabila hubungan tersebut memang berguna, tetapi struktur utamanya harus tetap dapat dipahami dan dikelola.
+
+### 4.3 Menetapkan Hierarki dan Hubungan Informasi
+
+Hierarki harus menunjukkan hubungan antara kategori, subkategori, halaman, dan unit informasi secara logis.
+
+- Susun tingkat hierarki berdasarkan hubungan konseptual dan kebutuhan menemukan informasi, bukan semata-mata mengikuti struktur organisasi internal.
+- Pastikan setiap tingkat memiliki fungsi yang jelas dan tidak mengulang peran tingkat lain.
+- Batasi kedalaman hierarki sesuai kompleksitas konten dan kemampuan pengguna memahami hubungan antarbagian.
+- Sediakan hubungan silang ketika informasi berkaitan dengan lebih dari satu topik atau alur tugas.
+- Hindari struktur yang membuat informasi penting tersembunyi terlalu dalam atau hanya dapat dicapai melalui satu jalur yang tidak intuitif.
+
+Tidak ada jumlah tingkat hierarki yang berlaku untuk semua produk. Kedalaman struktur harus ditentukan berdasarkan kompleksitas dan divalidasi terhadap tugas yang perlu diselesaikan.
+
+### 4.4 Menggunakan Label dan Terminologi yang Jelas
+
+Label adalah nama yang digunakan untuk kategori, navigasi, halaman, tindakan, dan kelompok informasi. Label harus menyampaikan makna secara konsisten.
+
+- Gunakan istilah yang familiar dan sesuai dengan bahasa serta konteks produk.
+- Pilih label yang spesifik dan cukup membedakan satu kategori dari kategori lain.
+- Gunakan pola penamaan yang konsisten untuk item dengan fungsi atau tingkat hierarki yang sebanding.
+- Hindari jargon internal, singkatan yang tidak umum, istilah ambigu, dan label yang terlalu generik.
+- Jangan menggunakan label yang menjanjikan isi atau fungsi yang tidak tersedia di dalamnya.
+- Jika istilah teknis tidak dapat dihindari, berikan penjelasan yang sesuai dengan konteks penggunaannya.
+
+Label yang ringkas tidak selalu lebih baik apabila menghilangkan makna penting. Kejelasan harus lebih diutamakan daripada pemendekan istilah semata.
+
+### 4.5 Merancang Struktur Navigasi
+
+Navigasi harus merepresentasikan struktur informasi dan membantu pengguna berpindah ke bagian yang relevan.
+
+- Sediakan jalur navigasi yang sesuai dengan cakupan dan kompleksitas produk.
+- Bedakan navigasi utama, navigasi kontekstual, dan navigasi pendukung berdasarkan perannya.
+- Gunakan susunan dan istilah yang konsisten pada bagian yang memiliki fungsi sebanding.
+- Tunjukkan lokasi atau konteks pengguna saat berpindah di dalam struktur yang kompleks.
+- Pastikan bagian penting tidak hanya dapat ditemukan melalui satu jalur apabila alternatif yang wajar diperlukan.
+- Hindari menampilkan seluruh kemungkinan tujuan dalam satu tingkat navigasi apabila pengelompokan bertahap akan lebih mudah dipahami.
+
+Pola navigasi seperti global navigation, local navigation, breadcrumbs, tab, atau navigasi berbasis konteks dapat digunakan sesuai kebutuhan. Tidak satu pun pola tersebut wajib diterapkan pada semua produk.
+
+### 4.6 Menyediakan Pencarian dan Penemuan Informasi
+
+Pencarian dapat melengkapi navigasi, terutama pada produk dengan konten yang banyak, struktur yang luas, atau kebutuhan menemukan item tertentu secara langsung.
+
+- Sediakan pencarian apabila jumlah, variasi, atau pola penggunaan informasi membuat navigasi saja tidak memadai.
+- Tentukan cakupan pencarian dengan jelas, termasuk jenis konten atau atribut yang dapat dicari.
+- Gunakan istilah dan metadata yang konsisten agar hasil pencarian relevan.
+- Sediakan hasil yang dapat dikenali, dengan informasi pembeda yang cukup untuk membantu pengguna memilih.
+- Tangani kondisi tanpa hasil, kueri yang tidak sesuai, dan kegagalan pencarian dengan petunjuk yang berguna.
+- Sediakan penyaringan atau pengurutan apabila benar-benar membantu mempersempit kumpulan hasil.
+
+Pencarian bukan pengganti struktur informasi yang baik. Pengguna tetap harus dapat memahami konteks dan hubungan informasi, termasuk ketika mereka tidak menggunakan fitur pencarian.
+
+### 4.7 Menjaga Konsistensi Struktur Konten dan Metadata
+
+Konten dengan jenis atau fungsi yang sebanding sebaiknya mengikuti struktur dan metadata yang konsisten.
+
+- Tetapkan atribut atau metadata yang diperlukan untuk membedakan, mengelompokkan, mengurutkan, atau menemukan konten.
+- Gunakan definisi dan format metadata yang konsisten pada seluruh bagian yang relevan.
+- Bedakan metadata yang terlihat oleh pengguna dari metadata internal sistem.
+- Hindari atribut yang tidak memiliki tujuan penggunaan atau pemeliharaan yang jelas.
+- Pastikan hubungan antara konten, kategori, dan metadata tidak menghasilkan informasi yang saling bertentangan.
+- Pertimbangkan status, kepemilikan, versi, atau tanggal pembaruan apabila informasi tersebut memengaruhi kepercayaan dan penggunaan konten.
+
+Struktur konten yang konsisten membantu pengelolaan jangka panjang dan mengurangi perbedaan yang tidak disengaja antarbagian produk.
+
+### 4.8 Mendukung Perubahan dan Pertumbuhan Produk
+
+IA harus dapat berkembang ketika konten, fitur, atau kebutuhan produk berubah, tanpa mengorbankan keterpahaman struktur yang sudah ada.
+
+- Gunakan kategori dan hubungan yang cukup stabil untuk mengakomodasi penambahan konten yang dapat diperkirakan.
+- Hindari membuat hierarki yang terlalu bergantung pada jumlah item saat ini.
+- Tetapkan aturan untuk menambahkan, memindahkan, menggabungkan, mengarsipkan, atau menghapus kategori dan konten.
+- Pertimbangkan dampak perubahan struktur terhadap tautan, navigasi, referensi, dan kebiasaan pengguna yang sudah terbentuk.
+- Pertahankan akses atau sediakan pengalihan yang sesuai apabila lokasi informasi berubah dan tautan lama masih mungkin digunakan.
+- Dokumentasikan perubahan struktur yang berdampak luas agar pengelolaannya konsisten.
+
+Fleksibilitas tidak berarti struktur harus mengakomodasi semua kemungkinan sejak awal. Kompleksitas tambahan harus sebanding dengan kebutuhan yang nyata atau dapat diperkirakan secara masuk akal.
+
+### 4.9 Memvalidasi Arsitektur Informasi
+
+Struktur informasi harus dievaluasi untuk memastikan bahwa pengelompokan, label, dan jalur penemuan dapat dipahami serta mendukung tugas pengguna.
+
+Validasi dapat menggunakan metode yang sesuai dengan pertanyaan evaluasi, antara lain:
+
+- **Card sorting** untuk mempelajari cara peserta mengelompokkan informasi.
+- **Tree testing** untuk mengevaluasi apakah pengguna dapat menemukan tujuan melalui struktur hierarki dan label.
+- Evaluasi navigasi untuk mengidentifikasi jalur yang membingungkan atau tidak konsisten.
+- Analisis kueri pencarian dan hasil tanpa temuan untuk mengenali kesenjangan istilah atau struktur.
+- Review inventaris dan metadata untuk menemukan duplikasi, kategori kosong, atau konten yang tidak memiliki tempat yang tepat.
+
+Hasil validasi harus ditafsirkan sesuai karakteristik peserta, tugas, dan batasan metode. Temuan tidak boleh dianggap mewakili seluruh pengguna tanpa dasar yang memadai.
+
+### 4.10 Prinsip Keputusan Arsitektur Informasi
+
+Ketika menentukan atau mengubah IA, keputusan harus mempertimbangkan:
+
+1. Apakah pengelompokan dan label menyampaikan makna yang jelas?
+2. Apakah pengguna dapat menemukan informasi melalui jalur yang masuk akal?
+3. Apakah hubungan antarbagian mencerminkan kebutuhan dan tugas produk?
+4. Apakah struktur menghindari duplikasi, ambiguitas, dan kedalaman yang tidak perlu?
+5. Apakah pencarian, navigasi, dan metadata saling mendukung?
+6. Apakah struktur dapat dipelihara dan berkembang tanpa perubahan yang membingungkan?
+
+Keputusan penting mengenai kategori, terminologi, dan perubahan hierarki sebaiknya didokumentasikan apabila memengaruhi banyak bagian produk atau berpotensi mengubah cara pengguna menemukan informasi.
 
 ## 5. Layout & Composition
 
