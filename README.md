@@ -86,4 +86,5 @@ Perubahan substantif pada pedoman harus memperbarui versi dokumen dan dicatat di
 
 Repository ini telah diinisialisasi dan rilis publik pertamanya telah
 diterbitkan. Pedoman tata kelola dan pengembangan perangkat lunak tersedia.
-Pedoman UI/UX Design sedang dalam proses review melalui Pull Request.
+UI/UX Design Guidelines versi 0.1.0 telah tersedia di branch `main` sebagai
+acuan prinsip desain universal.
