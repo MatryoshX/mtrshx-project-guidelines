@@ -1,7 +1,7 @@
 # Guideline Proyek Coding dan Git
 
 Lisensi dokumen: CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
-Versi 1.5 | 27 Desember 2026 | Disusun dari repo Credential Manager (`MatryoshX/cm-on-go-temp`, sampai commit `679ec04` = CP13.1)
+Versi 1.5.1 | 28 Desember 2026 | Disusun dari repo Credential Manager (`MatryoshX/cm-on-go-temp`, sampai commit `679ec04` = CP13.1)
 
 ## Cara memakai dokumen ini
 
@@ -794,6 +794,10 @@ Di runner Windows, ganti `sha256sum` dengan `Get-FileHash` atau jalankan langkah
 
 ## Riwayat Perubahan
 
+### Versi 1.5.1
+
+- **Diperbaiki:** menghapus pengulangan entri versi 1.1–1.4 pada riwayat perubahan; isi riwayat versi sebelumnya tetap dipertahankan satu kali.
+
 ### Versi 1.5
 
 - **Diubah:** workflow proyek formal menggunakan branch dan PR sebagai paket implementasi utama; verifikasi lokal pemilik tetap wajib.
@@ -821,24 +825,3 @@ Di runner Windows, ganti `sha256sum` dengan `Get-FileHash` atau jalankan langkah
 - **Tag ringan vs beranotasi** dijelaskan dan diuji langsung (bagian 5.1).
 - **Dua nama author di CM** bukan lagi "celah": penyebabnya identitas dummy di awal, sudah diganti (bagian 5.3).
 
-
-### Versi 1.4
-
-- **Baru:** bagian 5.6 (proteksi branch `main`).
-
-### Versi 1.3
-
-- **Baru:** bagian 3.6 (entri CHANGELOG per CP dan tanggal setelah verifikasi) dan bagian 5.5 (asisten yang terhubung ke GitHub).
-
-### Versi 1.2
-
-- **Baru:** bagian 6.6 (alur rilis: langkah netral bahasa dan peta artefak per bahasa).
-- Templat CD di Lampiran E diganti templat rilis berupa draf yang diterbitkan pemilik.
-- **Dihapus:** bagian 14 dan catatan status proyek lain; hal khusus proyek ditulis di dokumen acuan proyeknya.
-
-### Versi 1.1
-
-- **Netral bahasa.** Bagian 7 tidak lagi mengandaikan Rust; bagian 7.2 memuat peta alat untuk 12 bahasa dan 7.3 menjelaskan mana aturan yang bergantung bahasa dan mana yang tidak.
-- **Baru:** bagian 5.4 (branch, issue, dan pull request untuk proyek satu orang), bagian 6.5 (CI/CD), Lampiran E (templat CI).
-- **Tag ringan vs beranotasi** dijelaskan dan diuji langsung (bagian 5.1).
-- **Dua nama author di CM** bukan lagi "celah": penyebabnya identitas dummy di awal, sudah diganti (bagian 5.3).
