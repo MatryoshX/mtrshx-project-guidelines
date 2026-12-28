@@ -1756,7 +1756,162 @@ Evaluasi dapat dilakukan melalui inspeksi desain, pengujian pada perangkat nyata
 
 ## 13. Accessibility & Inclusivity
 
-*Bagian ini akan disusun pada tahap berikutnya.*
+Accessibility & Inclusivity memastikan produk dapat dipahami dan digunakan oleh orang dengan kemampuan, kebutuhan, pengalaman, bahasa, serta kondisi penggunaan yang beragam. Aksesibilitas harus dipertimbangkan sejak perencanaan dan desain, bukan hanya diperiksa setelah implementasi selesai. Prinsip pada bagian ini berlaku lintas platform; persyaratan teknis dan API spesifik dijelaskan dalam panduan implementasi terkait.
+
+### 13.1 Menerapkan Prinsip Desain Inklusif
+
+Desain harus mempertimbangkan keragaman pengguna dan hambatan yang mungkin muncul dalam konteks penggunaan nyata.
+
+- Pertimbangkan kebutuhan pengguna dengan keterbatasan penglihatan, pendengaran, mobilitas, kemampuan kognitif, atau kombinasi kebutuhan tersebut.
+- Perhatikan keterbatasan sementara dan situasional, seperti cedera, lingkungan bising, pencahayaan buruk, penggunaan satu tangan, atau koneksi yang tidak stabil.
+- Jangan mengasumsikan bahwa seluruh pengguna memiliki kemampuan sensorik, motorik, kognitif, bahasa, perangkat, atau tingkat pengalaman yang sama.
+- Gunakan bahasa dan representasi yang menghormati pengguna serta tidak memperkuat stereotip atau stigma.
+- Pertimbangkan variasi bahasa, budaya, usia, literasi, dan konteks sosial yang relevan dengan sasaran produk.
+- Libatkan pengguna dengan kebutuhan aksesibilitas dalam riset dan evaluasi apabila memungkinkan.
+- Jangan menganggap satu solusi aksesibilitas otomatis sesuai untuk semua orang; sediakan pilihan yang relevan tanpa menambah kompleksitas yang tidak perlu.
+
+Desain inklusif bertujuan mengurangi hambatan penggunaan. Hal ini tidak berarti setiap variasi harus diselesaikan melalui konfigurasi individual, tetapi keputusan desain harus didasarkan pada kebutuhan yang nyata dan dapat dipertanggungjawabkan.
+
+### 13.2 Menyediakan Struktur dan Semantik yang Bermakna
+
+Informasi dan kontrol harus memiliki struktur serta makna yang dapat dikenali, baik secara visual maupun oleh teknologi bantu.
+
+- Gunakan struktur dokumen dan hierarki heading yang logis serta berurutan.
+- Pastikan kontrol memiliki nama, peran, dan nilai atau keadaan yang dapat dikenali secara programatis.
+- Hubungkan label, instruksi, dan pesan validasi dengan kontrol yang relevan.
+- Tandai elemen dekoratif agar tidak menambah informasi yang tidak diperlukan bagi teknologi bantu.
+- Sediakan nama atau alternatif tekstual untuk ikon dan kontrol yang tidak memiliki label teks terlihat.
+- Gunakan elemen semantik sesuai tujuan, bukan hanya berdasarkan tampilan visualnya.
+- Pastikan perubahan keadaan penting dapat dikenali secara programatis, bukan hanya melalui perubahan visual.
+
+Struktur semantik harus menggambarkan fungsi dan hubungan yang sebenarnya. Tampilan yang terlihat benar tidak cukup apabila struktur yang diterima teknologi bantu menjadi ambigu atau tidak lengkap.
+
+### 13.3 Mendukung Navigasi Keyboard dan Fokus
+
+Fungsi utama produk harus dapat dioperasikan melalui metode input yang relevan tanpa bergantung sepenuhnya pada pointer atau gestur tertentu.
+
+- Pastikan kontrol dan tindakan penting dapat dijangkau serta dioperasikan menggunakan keyboard apabila platform mendukungnya.
+- Sediakan urutan fokus yang logis dan selaras dengan urutan serta tujuan konten.
+- Tampilkan indikator fokus yang jelas dan tidak tertutup oleh elemen lain.
+- Pastikan fokus tidak terperangkap tanpa mekanisme keluar yang dapat dipahami.
+- Kelola perpindahan fokus ketika dialog, panel, menu, atau konteks interaksi baru dibuka dan ditutup.
+- Jangan mengubah fokus secara tiba-tiba ketika pengguna sedang menjalankan tugas.
+- Sediakan alternatif untuk tindakan yang hanya mengandalkan drag, hover, atau gestur kompleks apabila tindakan tersebut penting.
+- Pastikan shortcut tidak mengambil alih fungsi umum atau menghalangi metode input standar tanpa alasan yang jelas.
+
+Perilaku fokus harus membantu pengguna memahami posisi dan konteks interaksi. Detail teknis pengelolaan fokus dapat berbeda menurut platform dan harus dijabarkan dalam panduan implementasi.
+
+### 13.4 Mendukung Screen Reader dan Teknologi Bantu
+
+Antarmuka harus menyediakan informasi yang diperlukan agar teknologi bantu dapat menyampaikan konten, kontrol, dan perubahan keadaan secara tepat.
+
+- Pastikan nama dan peran kontrol menjelaskan fungsi yang sebenarnya.
+- Sediakan teks alternatif yang bermakna untuk gambar informatif; gambar dekoratif sebaiknya tidak menghasilkan pengumuman yang mengganggu.
+- Jangan menggunakan nama kontrol yang sama untuk tindakan berbeda apabila dapat menimbulkan ambiguitas.
+- Pastikan urutan pembacaan mengikuti hubungan dan urutan informasi yang masuk akal.
+- Sampaikan perubahan status penting, hasil tindakan, dan pesan kesalahan melalui mekanisme yang dapat dikenali teknologi bantu.
+- Hindari pengumuman otomatis yang terlalu sering atau tidak relevan sehingga mengganggu pengguna.
+- Pastikan konten dan fungsi tidak hanya tersedia melalui hover, animasi, atau petunjuk visual.
+- Uji pengalaman menggunakan screen reader dan teknologi bantu yang relevan dengan platform sasaran.
+
+Dukungan teknologi bantu harus diperiksa pada implementasi nyata. Keberadaan label atau atribut aksesibilitas saja tidak menjamin bahwa alur penggunaan dapat dipahami dan diselesaikan.
+
+### 13.5 Menjaga Keterbacaan dan Penyampaian Informasi
+
+Informasi harus tetap dapat dipahami tanpa bergantung pada satu karakteristik visual atau sensorik.
+
+- Jangan menyampaikan status, kategori, kesalahan, atau instruksi hanya melalui warna.
+- Gunakan teks, ikon, pola, label, atau petunjuk tambahan yang sesuai untuk memperjelas makna visual.
+- Pastikan teks dan komponen penting memiliki kontras yang memadai terhadap latar belakangnya.
+- Hindari teks yang terlalu kecil, tipis, rapat, atau memiliki susunan yang menyulitkan pembacaan.
+- Jangan menggunakan gambar teks apabila teks sebenarnya dapat disajikan sebagai teks yang dapat diakses.
+- Pastikan informasi penting tidak hanya tersedia melalui audio; sediakan alternatif visual atau tekstual yang sesuai.
+- Gunakan bahasa yang jelas dan langsung, serta jelaskan istilah khusus apabila sasaran pengguna mungkin belum mengenalnya.
+- Jangan mengandalkan bentuk, posisi, atau warna sebagai satu-satunya petunjuk untuk memahami instruksi.
+
+Ketentuan teknis mengenai kontras dan tipografi harus mengikuti standar aksesibilitas yang relevan serta dijelaskan secara konsisten dengan Color System dan Typography. Bagian ini menegaskan hasil aksesibilitas yang harus dicapai, bukan mengulang seluruh sistem visual tersebut.
+
+### 13.6 Mendukung Pembesaran, Reflow, dan Variasi Tampilan
+
+Konten harus tetap tersedia dan dapat digunakan ketika pengguna mengubah ukuran teks, memperbesar tampilan, atau menggunakan pengaturan tampilan alternatif.
+
+- Pastikan pembesaran teks tidak menyebabkan konten penting terpotong atau fungsi utama tidak dapat dijangkau.
+- Dukung reflow konten ketika ruang tampilan menyempit, sejauh sesuai dengan karakteristik platform dan jenis konten.
+- Hindari ketergantungan pada ukuran tetap yang membuat teks, kontrol, atau informasi menjadi tidak terbaca.
+- Pastikan urutan dan hubungan konten tetap dapat dipahami ketika tata letak berubah.
+- Jangan menyembunyikan informasi atau fungsi penting hanya karena pengguna menggunakan pembesaran atau pengaturan tampilan tertentu.
+- Pertimbangkan kebutuhan tema kontras tinggi, forced colors, atau preferensi tampilan sistem apabila tersedia.
+- Uji tampilan dengan pembesaran dan konfigurasi teks yang berbeda, bukan hanya ukuran bawaan.
+
+Adaptasi terhadap ukuran layar dan perangkat dibahas lebih lanjut pada Responsive & Adaptive Design. Bagian ini berfokus pada kemampuan pengguna untuk memperbesar dan menyesuaikan penyajian tanpa kehilangan akses terhadap informasi atau fungsi.
+
+### 13.7 Menyediakan Target Interaksi dan Kontrol yang Aksesibel
+
+Kontrol harus dapat dikenali, dijangkau, dan dioperasikan oleh pengguna dengan kemampuan motorik serta metode input yang beragam.
+
+- Sediakan area interaksi yang memadai sesuai standar dan pedoman platform yang relevan.
+- Berikan jarak yang cukup antar kontrol untuk mengurangi salah aktivasi.
+- Jangan mengandalkan presisi gerakan tinggi untuk tindakan yang penting.
+- Sediakan alternatif untuk gestur kompleks atau tindakan yang memerlukan gerakan berkelanjutan.
+- Pastikan kontrol dapat digunakan dengan metode input yang didukung, termasuk keyboard, pointer, sentuhan, dan teknologi bantu.
+- Hindari kontrol yang hanya muncul ketika pointer berada di atas elemen apabila fungsi tersebut perlu tersedia bagi semua pengguna.
+- Pastikan keadaan aktif, terpilih, nonaktif, dan fokus dapat dibedakan dengan jelas.
+- Jangan membuat kontrol terlalu kecil atau terlalu berdekatan hanya demi memenuhi komposisi visual.
+
+Ukuran target dan jarak kontrol harus mengikuti standar aksesibilitas serta konvensi platform yang berlaku. Nilai teknis spesifik perlu diverifikasi dan dicantumkan pada panduan implementasi, bukan diasumsikan sama untuk seluruh platform.
+
+### 13.8 Membuat Media dan Konten Multimodal yang Aksesibel
+
+Konten audio, video, gambar, dan media interaktif harus menyediakan alternatif yang sesuai dengan informasi yang disampaikan.
+
+- Sediakan caption untuk konten video yang memiliki dialog atau informasi audio penting.
+- Sediakan transkrip untuk konten audio dan, apabila relevan, video.
+- Pastikan informasi penting yang disampaikan melalui suara juga tersedia dalam bentuk visual atau tekstual.
+- Sediakan deskripsi tekstual untuk gambar, diagram, atau visualisasi yang mengandung informasi penting.
+- Jangan menggunakan caption atau teks alternatif yang tidak mewakili isi media secara akurat.
+- Hindari pemutaran audio otomatis yang dapat mengejutkan atau mengganggu pengguna.
+- Pastikan kontrol pemutar media dapat dikenali dan dioperasikan melalui metode input yang relevan.
+- Untuk media langsung atau interaktif, jelaskan batasan aksesibilitas dan sediakan alternatif yang layak apabila memungkinkan.
+
+Alternatif media harus mempertahankan informasi utama, bukan sekadar menyediakan pengganti formal. Jenis alternatif perlu disesuaikan dengan karakter konten dan kebutuhan pengguna.
+
+### 13.9 Mendukung Pemahaman, Form, dan Pemulihan Kesalahan
+
+Interaksi harus dapat dipahami dan diselesaikan tanpa mengandalkan ingatan, interpretasi yang ambigu, atau kemampuan tertentu yang tidak relevan dengan tugas.
+
+- Gunakan instruksi dan label yang spesifik, konsisten, serta mudah dipahami.
+- Jangan mengandalkan placeholder sebagai satu-satunya label field.
+- Jelaskan format dan persyaratan input sebelum atau ketika pengguna membutuhkannya.
+- Identifikasi kesalahan dengan jelas, hubungkan pesan dengan field terkait, dan jelaskan cara memperbaikinya.
+- Jangan menghapus input yang valid ketika terjadi kesalahan atau kegagalan proses.
+- Berikan waktu yang wajar untuk membaca, memahami, dan menyelesaikan tugas; sediakan kontrol waktu tambahan apabila relevan dan memungkinkan.
+- Hindari perubahan konteks, pengiriman otomatis, atau tindakan yang tidak diharapkan ketika pengguna sedang memasukkan informasi.
+- Gunakan pola dan istilah yang dapat diprediksi untuk mengurangi beban kognitif.
+- Sediakan bantuan kontekstual untuk tugas kompleks tanpa memaksa pengguna membaca penjelasan yang tidak relevan.
+- Pastikan pesan dan status penting dapat diakses oleh teknologi bantu.
+
+Prinsip perilaku form, validasi, dan pemulihan dijelaskan pada Interaction Design. Bagian ini menekankan agar perilaku tersebut tetap dapat digunakan oleh pengguna dengan kebutuhan aksesibilitas yang beragam.
+
+### 13.10 Menguji dan Mengevaluasi Aksesibilitas
+
+Aksesibilitas harus dievaluasi selama proses desain dan implementasi, serta diperiksa kembali ketika produk atau pola interaksinya berubah.
+
+Evaluasi dapat mempertimbangkan pertanyaan berikut:
+
+1. Apakah struktur, nama, peran, dan keadaan elemen dapat dikenali secara programatis?
+2. Apakah fungsi utama dapat dijangkau dan dioperasikan tanpa pointer?
+3. Apakah indikator dan urutan fokus jelas serta dapat diprediksi?
+4. Apakah screen reader dan teknologi bantu dapat menyampaikan konten serta perubahan keadaan secara tepat?
+5. Apakah informasi tetap dapat dipahami tanpa mengandalkan warna, suara, atau gerak saja?
+6. Apakah teks dan kontrol tetap dapat digunakan ketika ukuran tampilan atau teks diperbesar?
+7. Apakah target interaksi dapat dioperasikan dengan kemampuan motorik yang beragam?
+8. Apakah media menyediakan caption, transkrip, atau alternatif yang sesuai?
+9. Apakah instruksi, form, dan pesan kesalahan mudah dipahami serta mendukung pemulihan?
+10. Apakah pengalaman telah diuji dengan kombinasi teknologi bantu, perangkat, dan kondisi penggunaan yang relevan?
+
+Evaluasi sebaiknya menggabungkan pemeriksaan otomatis, inspeksi manual, pengujian keyboard, pengujian dengan teknologi bantu, serta pengujian bersama pengguna penyandang disabilitas apabila memungkinkan. Pemeriksaan otomatis dapat membantu menemukan masalah tertentu, tetapi tidak menggantikan evaluasi manual dan pengujian pengalaman nyata.
+
+Standar seperti Web Content Accessibility Guidelines (WCAG) dan pedoman aksesibilitas platform yang relevan dapat digunakan sebagai acuan. Versi, tingkat kesesuaian, serta penerapan persyaratan harus ditentukan berdasarkan konteks produk dan diverifikasi pada tahap review. Memenuhi pemeriksaan teknis tertentu tidak dengan sendirinya membuktikan bahwa seluruh pengalaman telah inklusif atau bebas hambatan.
 
 ## 14. Responsive & Adaptive Design
 
