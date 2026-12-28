@@ -998,7 +998,151 @@ Evaluasi dapat dilakukan melalui inspeksi desain dan implementasi, pengujian kon
 
 ## 8. Color System
 
-*Bagian ini akan disusun pada tahap berikutnya.*
+Color system mengatur pemilihan, pengelompokan, dan penerapan warna agar setiap warna memiliki peran yang dapat dipahami serta digunakan secara konsisten. Sistem warna harus mendukung identitas produk, membantu membedakan fungsi dan status, serta menjaga kejelasan informasi pada berbagai konteks antarmuka.
+
+Bagian ini berfokus pada peran dan pengelolaan warna sebagai sistem. Penggunaan warna untuk membentuk penekanan visual tetap berkaitan dengan Visual Hierarchy, sedangkan persyaratan aksesibilitas yang lebih terperinci dibahas pada Accessibility & Inclusivity. Tidak ada palet, nilai warna, atau gaya visual tertentu yang diwajibkan untuk seluruh produk.
+
+### 8.1 Menentukan Peran Warna dalam Produk
+
+Pemilihan warna harus berangkat dari tujuan komunikasi, karakter produk, dan konteks penggunaannya.
+
+- Tentukan fungsi warna dalam membantu pengguna mengenali informasi, kontrol, status, dan hubungan antar elemen.
+- Pertimbangkan identitas produk dan karakter merek tanpa mengorbankan kejelasan fungsi antarmuka.
+- Sesuaikan pilihan warna dengan jenis produk, audiens, konteks penggunaan, dan lingkungan tampilannya.
+- Bedakan kebutuhan warna untuk konten, struktur antarmuka, tindakan, status, dan dekorasi.
+- Hindari memilih warna hanya berdasarkan tren atau preferensi estetika tanpa mempertimbangkan fungsi dan dampaknya.
+- Jangan menganggap satu palet cocok untuk semua produk atau seluruh konteks penggunaan.
+
+Warna harus memiliki tujuan yang dapat dijelaskan. Penggunaan dekoratif dapat diterapkan apabila tidak mengaburkan makna, mengurangi keterbacaan, atau mengganggu fungsi antarmuka.
+
+### 8.2 Membangun Fondasi dan Semantic Color Tokens
+
+Sistem warna sebaiknya dibangun dari fondasi warna yang dikelola melalui peran semantik, bukan melalui nilai warna yang tersebar tanpa aturan.
+
+- Pisahkan warna dasar atau palette primitives dari semantic color tokens yang digunakan oleh komponen dan konten.
+- Tetapkan token berdasarkan peran, misalnya surface, background, text, border, action, focus, status, dan overlay sesuai kebutuhan produk.
+- Gunakan nama token yang menjelaskan fungsi atau konteks penggunaannya, bukan hanya nama warna atau nilai numeriknya.
+- Pastikan token dengan peran serupa memiliki makna dan perilaku yang konsisten di seluruh produk.
+- Hindari membuat token baru apabila peran yang dibutuhkan sudah dapat dipenuhi oleh token yang tersedia.
+- Dokumentasikan hubungan antara token semantik dan fondasi warna agar perubahan dapat dikelola dengan aman.
+- Izinkan variasi token apabila konteks komponen atau kebutuhan produk memang memerlukannya.
+
+Jumlah dan struktur token harus proporsional terhadap kompleksitas produk. Sistem yang terlalu sederhana dapat membatasi kebutuhan antarmuka, sedangkan sistem yang terlalu rumit dapat menyulitkan pemeliharaan.
+
+### 8.3 Menetapkan Makna dan Semantik Warna
+
+Warna yang digunakan untuk menyampaikan makna tertentu harus memiliki interpretasi yang konsisten.
+
+- Tetapkan makna warna untuk peran yang berulang, seperti tindakan utama, pilihan aktif, informasi, keberhasilan, peringatan, dan kesalahan.
+- Gunakan warna dengan makna yang sama secara konsisten pada konteks yang sebanding.
+- Pastikan warna tidak memberikan indikasi yang bertentangan dengan label, ikon, atau pesan yang menyertainya.
+- Bedakan warna identitas merek dari warna yang memiliki makna fungsional atau status.
+- Jangan menggunakan warna status untuk dekorasi apabila hal tersebut dapat mengubah interpretasi pengguna.
+- Tinjau makna warna ketika produk digunakan pada domain atau konteks budaya yang berbeda.
+
+Makna warna tidak selalu universal. Interpretasi harus mempertimbangkan konteks produk dan pemahaman sasaran pengguna, serta tidak boleh hanya mengandalkan asumsi bahwa suatu warna memiliki arti yang sama bagi semua orang.
+
+### 8.4 Menjaga Kontras dan Keterbacaan
+
+Kombinasi warna harus memungkinkan teks, ikon, kontrol, dan informasi penting dikenali dengan jelas.
+
+- Periksa kontras antara teks dan latar belakang pada seluruh kombinasi yang benar-benar digunakan.
+- Evaluasi kontras pada ukuran teks, bobot font, dan kondisi tampilan yang relevan.
+- Pastikan batas, indikator, dan komponen antarmuka yang perlu dikenali memiliki perbedaan visual yang memadai dari area sekitarnya.
+- Jangan menganggap warna yang tampak berbeda pada palet otomatis memiliki kontras yang cukup ketika diterapkan bersama.
+- Hindari penggunaan warna yang terlalu dekat secara visual untuk membedakan informasi yang memiliki fungsi berbeda.
+- Periksa kombinasi warna pada kondisi normal maupun variasi tema yang didukung.
+- Gunakan kriteria dan metode pengukuran kontras yang sesuai dengan standar aksesibilitas yang ditetapkan pada bagian Accessibility & Inclusivity.
+
+Pemeriksaan harus dilakukan pada pasangan warna aktual, bukan hanya dengan melihat setiap warna secara terpisah. Nilai dan kriteria teknis yang diwajibkan akan dirinci pada bagian aksesibilitas agar ketentuan tidak terduplikasi.
+
+### 8.5 Menerapkan Warna pada Komponen dan Interaksi
+
+Warna komponen harus mencerminkan peran dan keadaan komponen secara konsisten.
+
+- Tetapkan penggunaan warna untuk keadaan yang relevan, seperti default, hover, focus, pressed, selected, disabled, dan loading.
+- Pastikan perubahan warna memberikan petunjuk yang sesuai dengan perubahan keadaan atau kemampuan interaksi.
+- Gunakan warna tindakan secara konsisten pada kontrol dengan fungsi sebanding.
+- Bedakan komponen interaktif dari konten noninteraktif tanpa menciptakan indikasi interaksi yang keliru.
+- Pastikan keadaan disabled tetap dapat dikenali tanpa membuat informasi atau kontrol yang diperlukan menjadi tidak terbaca.
+- Hindari memberikan warna yang sama kepada dua fungsi berbeda apabila dapat menyebabkan kebingungan.
+- Pertimbangkan komponen pihak ketiga dan sistem platform agar penerapan warnanya tetap selaras dengan token produk.
+
+Warna tidak boleh menjadi satu-satunya cara untuk menunjukkan bahwa suatu elemen dapat digunakan atau sedang berada dalam keadaan tertentu. Petunjuk tambahan harus disediakan apabila diperlukan untuk memperjelas perilaku.
+
+### 8.6 Menangani Status, Feedback, dan Peringatan
+
+Warna status harus membantu pengguna memahami kondisi sistem dan konsekuensi yang relevan.
+
+- Tetapkan penggunaan warna yang konsisten untuk status informatif, keberhasilan, peringatan, kesalahan, dan kondisi kritis apabila kategori tersebut dibutuhkan.
+- Sesuaikan intensitas dan cakupan penggunaan warna dengan tingkat kepentingan pesan.
+- Pastikan warna status diterapkan bersama teks, ikon, atau penanda lain yang menjelaskan maknanya.
+- Bedakan pesan yang membutuhkan tindakan pengguna dari informasi yang hanya bersifat kontekstual.
+- Jangan menggunakan warna keberhasilan untuk kondisi yang belum benar-benar berhasil atau warna kesalahan untuk kondisi normal.
+- Pastikan pesan status tetap dapat dikenali ketika ditampilkan di luar konteks komponen asalnya, misalnya pada notifikasi atau ringkasan.
+- Hindari penggunaan warna peringatan secara berlebihan sehingga urgensi pesan penting menjadi berkurang.
+
+Warna status harus menggambarkan kondisi aktual. Ketentuan tentang isi pesan, waktu penyampaian, dan perilaku feedback dibahas lebih lanjut pada Interaction Design.
+
+### 8.7 Mendukung Tema dan Variasi Tampilan
+
+Sistem warna harus dapat mendukung tema atau variasi tampilan yang memang menjadi kebutuhan produk.
+
+- Jika produk menyediakan tema terang dan gelap, tetapkan pasangan token semantik yang mempertahankan peran serta maknanya pada setiap tema.
+- Jangan sekadar membalik atau menggelapkan seluruh nilai warna tanpa mengevaluasi hasil penerapannya.
+- Pastikan warna teks, permukaan, batas, tindakan, status, dan fokus tetap dapat dibedakan pada setiap tema.
+- Pertahankan makna token meskipun nilai warna aktualnya berbeda antar tema.
+- Pertimbangkan variasi kontras atau preferensi tampilan apabila relevan dengan kebutuhan pengguna dan kemampuan platform.
+- Pastikan perubahan tema tidak menyebabkan status atau fungsi tertentu kehilangan kejelasan.
+- Dokumentasikan tema yang didukung dan batasan penerapannya.
+
+Tidak semua produk harus menyediakan banyak tema. Variasi tampilan hanya perlu diterapkan apabila memberikan manfaat yang nyata dan dapat dipelihara secara konsisten. Detail adaptasi terhadap perangkat dan preferensi sistem dibahas pada Responsive & Adaptive Design serta panduan implementasi platform.
+
+### 8.8 Menggunakan Warna pada Data dan Visualisasi
+
+Warna dalam tabel, grafik, peta, dan visualisasi data harus membantu pembacaan tanpa mengubah interpretasi data.
+
+- Tetapkan pemetaan warna yang konsisten untuk kategori atau seri data yang memiliki makna tetap.
+- Pilih kombinasi warna yang dapat dibedakan pada konteks visualisasi yang digunakan.
+- Jangan menggunakan warna semata-mata untuk memperindah grafik apabila dapat mengaburkan perbandingan atau pola data.
+- Pastikan nilai penting tetap dapat dibedakan melalui label, pola, bentuk, posisi, atau penanda lain.
+- Hindari penggunaan kombinasi warna yang sulit dibedakan untuk kategori yang harus dibandingkan secara langsung.
+- Gunakan skala warna yang sesuai dengan sifat data, misalnya kategori, urutan, atau rentang nilai.
+- Pastikan legenda dan penjelasan pemetaan warna mudah ditemukan serta sesuai dengan data yang ditampilkan.
+
+Pemilihan skema warna visualisasi harus mengikuti karakteristik data dan tugas pengguna. Warna tidak boleh membuat perbedaan yang tidak ada pada data atau menyembunyikan perbedaan yang penting.
+
+### 8.9 Menjaga Konsistensi dan Mengelola Perubahan
+
+Sistem warna harus dapat dipelihara ketika produk, komponen, dan identitas visual berkembang.
+
+- Kelola penggunaan warna melalui token atau mekanisme terpusat yang sesuai dengan teknologi produk.
+- Hindari menyebarkan nilai warna arbitrer secara langsung pada banyak komponen tanpa alasan yang terdokumentasi.
+- Dokumentasikan token, peran, tema, dan pengecualian yang digunakan.
+- Tinjau dampak perubahan token terhadap seluruh komponen dan konteks sebelum menerapkannya.
+- Hapus atau gabungkan token yang tidak lagi digunakan apabila aman dilakukan.
+- Pastikan perubahan warna tidak mengubah makna status, tindakan, atau informasi secara tidak sengaja.
+- Sinkronkan sistem warna antara desain, dokumentasi, dan implementasi.
+
+Pengecualian dapat digunakan apabila kebutuhan khusus tidak dapat diwakili oleh token yang ada. Pengecualian tersebut harus memiliki alasan dan ruang lingkup yang jelas agar tidak berkembang menjadi pola penggunaan warna yang tidak terkendali.
+
+### 8.10 Mengevaluasi Sistem Warna
+
+Sistem warna harus dievaluasi berdasarkan kejelasan makna, keterbacaan, konsistensi, dan kesesuaiannya dengan konteks produk.
+
+Evaluasi dapat mempertimbangkan pertanyaan berikut:
+
+1. Apakah setiap warna memiliki peran atau alasan penggunaan yang jelas?
+2. Apakah fondasi warna dan semantic tokens tersusun serta terdokumentasi dengan baik?
+3. Apakah warna dengan makna fungsional yang sama digunakan secara konsisten?
+4. Apakah teks, ikon, batas, dan kontrol memiliki kontras yang memadai?
+5. Apakah keadaan komponen dan status sistem dapat dikenali dengan tepat?
+6. Apakah tema atau variasi tampilan mempertahankan makna dan keterbacaan?
+7. Apakah visualisasi data menggunakan warna sesuai karakteristik data?
+8. Apakah penggunaan warna tetap dapat dipahami tanpa mengandalkan persepsi warna saja?
+9. Apakah perubahan sistem warna dapat dikelola tanpa menimbulkan inkonsistensi?
+
+Evaluasi dapat dilakukan melalui inspeksi desain dan implementasi, pemeriksaan kontras, pengujian pada tema yang didukung, serta peninjauan visualisasi dan status dalam konteks penggunaan nyata. Temuan evaluasi harus digunakan untuk memperbaiki sistem warna secara terstruktur.
 
 ## 9. Spacing & Sizing
 
