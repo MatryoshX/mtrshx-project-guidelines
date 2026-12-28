@@ -300,7 +300,148 @@ Prinsip-prinsip pada bagian ini menjadi landasan bagi pembahasan yang lebih spes
 
 ## 3. User-Centered Design
 
-*Bagian ini akan disusun pada tahap berikutnya.*
+User-Centered Design (UCD) adalah pendekatan perancangan yang menempatkan pemahaman terhadap pengguna, tujuan, dan konteks penggunaan sebagai bagian dari proses pengambilan keputusan. Pendekatan ini memastikan bahwa kebutuhan pengguna dipertimbangkan sejak perencanaan hingga evaluasi, bukan hanya setelah implementasi selesai.
+
+UCD bukan sekadar kegiatan mengumpulkan pendapat pengguna. Informasi yang diperoleh harus diterjemahkan menjadi kebutuhan, prioritas, keputusan desain, dan kriteria evaluasi yang dapat ditelusuri.
+
+### 3.1 Memahami Pengguna dan Konteks Penggunaan
+
+Sebelum menentukan solusi desain, tim harus memahami siapa pengguna sasaran dan dalam kondisi apa produk akan digunakan.
+
+Pemahaman tersebut sebaiknya mencakup:
+
+- Karakteristik dan kelompok pengguna yang relevan dengan tujuan produk.
+- Tujuan, kebutuhan, motivasi, dan tugas yang ingin diselesaikan.
+- Tingkat pengetahuan, pengalaman, serta familiaritas terhadap domain produk.
+- Perangkat, lingkungan, metode input, dan kondisi penggunaan.
+- Hambatan, keterbatasan, serta kebutuhan aksesibilitas yang mungkin memengaruhi penggunaan.
+- Faktor sosial, bahasa, budaya, dan organisasi apabila relevan dengan konteks produk.
+
+Karakteristik pengguna tidak boleh ditentukan hanya berdasarkan asumsi internal atau stereotip. Apabila informasi belum tersedia, asumsi harus dinyatakan sebagai hipotesis yang perlu divalidasi.
+
+### 3.2 Mengidentifikasi Kebutuhan dan Tujuan Pengguna
+
+Kebutuhan pengguna harus dirumuskan berdasarkan masalah atau tujuan yang ingin mereka selesaikan, bukan langsung diterjemahkan menjadi daftar fitur.
+
+- Bedakan kebutuhan pengguna dari solusi yang diusulkan.
+- Identifikasi tugas utama, tugas pendukung, dan kondisi yang dapat menghambat penyelesaiannya.
+- Tentukan kebutuhan berdasarkan prioritas, frekuensi, dampak, dan risiko.
+- Pertimbangkan kebutuhan pengguna baru maupun pengguna berpengalaman.
+- Hindari menambahkan fungsi yang tidak memiliki hubungan jelas dengan kebutuhan atau tujuan produk.
+
+Kebutuhan yang dirumuskan dengan baik membantu tim mengevaluasi apakah suatu fitur benar-benar diperlukan dan apakah solusi yang dipilih menyelesaikan masalah yang tepat.
+
+### 3.3 Menggunakan Data dan Riset yang Relevan
+
+Keputusan desain sebaiknya didukung oleh bukti yang sesuai dengan pertanyaan dan tahap pengembangan.
+
+Metode yang dapat digunakan antara lain:
+
+- Wawancara untuk memahami pengalaman, motivasi, dan kesulitan pengguna.
+- Observasi untuk mengetahui bagaimana tugas dilakukan dalam konteks nyata.
+- Survei untuk mengumpulkan pola atau kecenderungan dari kelompok responden yang lebih luas.
+- Analisis penggunaan produk untuk memahami perilaku aktual, dengan memperhatikan privasi dan keterbatasan data.
+- Usability testing untuk mengidentifikasi hambatan ketika pengguna menyelesaikan tugas.
+- Analisis dukungan pelanggan, umpan balik, dan laporan masalah untuk menemukan kebutuhan yang belum terpenuhi.
+
+Pemilihan metode harus mempertimbangkan tujuan riset, karakteristik responden, sumber daya, dan kualitas bukti yang dibutuhkan. Angka kuantitatif tidak selalu menjelaskan alasan di balik perilaku, sedangkan temuan kualitatif tidak boleh dianggap mewakili seluruh populasi tanpa dasar yang memadai.
+
+### 3.4 Mewakili Pengguna secara Bertanggung Jawab
+
+Representasi pengguna dapat membantu tim memahami kelompok sasaran dan menjaga fokus selama proses desain. Representasi tersebut harus didasarkan pada informasi yang relevan dan tidak disajikan seolah-olah merupakan fakta apabila hanya berupa asumsi.
+
+- Persona, archetype, atau profil pengguna dapat digunakan apabila membantu menjelaskan kebutuhan dan pola perilaku yang relevan.
+- Setiap representasi harus memiliki tujuan penggunaan yang jelas dan didukung oleh data atau asumsi yang dinyatakan secara terbuka.
+- Hindari membuat profil yang terlalu rinci tetapi tidak berpengaruh terhadap keputusan desain.
+- Jangan menganggap satu persona mewakili seluruh variasi pengguna.
+- Perbarui representasi apabila bukti baru menunjukkan perubahan kebutuhan atau karakteristik kelompok sasaran.
+
+Representasi pengguna merupakan alat bantu komunikasi dan pengambilan keputusan, bukan pengganti riset atau validasi langsung.
+
+### 3.5 Memetakan Tugas dan Perjalanan Pengguna
+
+Alur penggunaan harus dipahami dari sudut pandang tugas yang ingin diselesaikan pengguna, termasuk langkah sebelum dan sesudah berinteraksi dengan antarmuka.
+
+Tim dapat menggunakan artefak seperti task flow, user flow, atau user journey apabila sesuai dengan kompleksitas produk.
+
+Pemetaan sebaiknya mengidentifikasi:
+
+- Tujuan yang ingin dicapai pada setiap tahap.
+- Langkah, pilihan, dan informasi yang dibutuhkan pengguna.
+- Titik keputusan dan perpindahan antarbagian atau kanal.
+- Hambatan, pengulangan, dan potensi kesalahan.
+- Kondisi berhasil, gagal, tertunda, atau terhenti.
+- Peluang untuk mengurangi usaha yang tidak diperlukan.
+
+Pemetaan tidak harus dibuat untuk setiap interaksi kecil. Gunakan tingkat detail yang sebanding dengan kompleksitas, risiko, dan pentingnya tugas.
+
+### 3.6 Melibatkan Pengguna secara Proporsional
+
+Keterlibatan pengguna harus disesuaikan dengan tahap pengembangan dan tingkat ketidakpastian keputusan.
+
+- Libatkan pengguna yang relevan ketika kebutuhan atau pola penggunaan belum dipahami dengan cukup baik.
+- Uji konsep atau prototipe sebelum keputusan desain yang mahal atau sulit diubah ditetapkan, apabila memungkinkan.
+- Libatkan kelompok pengguna yang beragam dan relevan, terutama ketika produk digunakan oleh kelompok dengan kebutuhan berbeda.
+- Jangan menganggap persetujuan satu atau beberapa responden sebagai bukti bahwa solusi sesuai untuk seluruh pengguna.
+- Apabila keterlibatan langsung tidak memungkinkan, gunakan bukti sekunder yang dapat dipertanggungjawabkan dan catat keterbatasannya.
+
+Tingkat keterlibatan dapat berbeda berdasarkan skala proyek. Namun, keputusan yang memiliki dampak besar terhadap pengguna sebaiknya tidak hanya mengandalkan preferensi atau intuisi tim.
+
+### 3.7 Memvalidasi Solusi terhadap Kebutuhan Pengguna
+
+Validasi bertujuan untuk mengetahui apakah solusi yang dirancang membantu pengguna mencapai tujuan dengan cara yang dapat dipahami dan digunakan.
+
+Evaluasi dapat mempertimbangkan:
+
+- Apakah pengguna dapat menyelesaikan tugas yang menjadi tujuan utama.
+- Apakah langkah, istilah, dan informasi dapat dipahami.
+- Apakah terjadi kesalahan, kebingungan, atau hambatan yang tidak diperlukan.
+- Apakah pengguna dapat mengetahui status dan hasil tindakannya.
+- Apakah solusi dapat digunakan dalam konteks dan kondisi yang relevan.
+- Apakah terdapat dampak negatif yang tidak diperkirakan.
+
+Kriteria keberhasilan harus disesuaikan dengan tujuan evaluasi. Waktu penyelesaian, tingkat keberhasilan tugas, jumlah kesalahan, dan umpan balik pengguna dapat digunakan apabila relevan, tetapi tidak satu pun metrik tersebut cukup untuk menjelaskan kualitas pengalaman secara keseluruhan.
+
+### 3.8 Iterasi Berdasarkan Temuan
+
+UCD merupakan proses berulang. Temuan dari riset dan evaluasi harus digunakan untuk memperbaiki keputusan desain, bukan hanya dikumpulkan sebagai dokumentasi.
+
+- Prioritaskan temuan berdasarkan dampak terhadap pengguna, frekuensi, tingkat risiko, dan cakupan masalah.
+- Bedakan masalah yang teramati dari dugaan penyebabnya.
+- Tentukan tindakan perbaikan dan alasan prioritasnya.
+- Uji kembali perubahan yang berpotensi memengaruhi keberhasilan tugas atau perilaku pengguna.
+- Catat masalah yang belum dapat diselesaikan beserta batasan atau risikonya.
+
+Iterasi tidak berarti setiap masukan harus diterapkan. Tim harus menilai relevansi, bukti, dampak, dan kesesuaiannya dengan tujuan produk sebelum menentukan perubahan.
+
+### 3.9 Mempertimbangkan Privasi dan Etika Riset
+
+Pengumpulan dan penggunaan informasi pengguna harus dilakukan secara bertanggung jawab.
+
+- Informasikan tujuan pengumpulan data kepada partisipan dengan bahasa yang dapat dipahami.
+- Kumpulkan hanya data yang diperlukan untuk tujuan riset atau evaluasi.
+- Dapatkan persetujuan yang sesuai sebelum melibatkan partisipan atau menggunakan data yang memerlukan persetujuan.
+- Lindungi informasi pribadi dan batasi akses sesuai kebutuhan.
+- Hindari pertanyaan, metode, atau skenario yang memanipulasi atau menekan partisipan.
+- Sajikan temuan secara jujur, termasuk keterbatasan dan kemungkinan bias.
+
+Ketentuan privasi dan etika yang berlaku dapat berbeda berdasarkan wilayah, organisasi, dan jenis data. Tim harus mengikuti persyaratan yang relevan untuk proyeknya.
+
+### 3.10 Menyeimbangkan Kebutuhan Pengguna dan Batasan Produk
+
+Kebutuhan pengguna harus menjadi pertimbangan utama, tetapi keputusan produk juga dipengaruhi oleh tujuan bisnis, persyaratan organisasi, keamanan, aksesibilitas, kelayakan teknis, dan sumber daya.
+
+Ketika kebutuhan tersebut saling berbenturan:
+
+1. Identifikasi kebutuhan dan pihak yang terdampak.
+2. Jelaskan batasan dan risiko dari setiap alternatif.
+3. Prioritaskan keselamatan, privasi, keamanan, aksesibilitas, serta integritas pengalaman pengguna.
+4. Pilih solusi yang paling sesuai dengan tujuan dan bukti yang tersedia.
+5. Dokumentasikan kompromi penting dan dampaknya terhadap pengguna.
+
+Batasan proyek tidak boleh digunakan sebagai alasan otomatis untuk mengabaikan kebutuhan pengguna. Jika kebutuhan tertentu belum dapat dipenuhi, keterbatasannya harus dipahami dan ditangani secara transparan.
+
+Penerapan UCD harus berlangsung secara proporsional dan berkelanjutan. Kedalaman riset maupun evaluasi dapat disesuaikan dengan skala proyek, tetapi keputusan desain tetap harus memiliki dasar yang dapat dijelaskan dan diuji.
 
 ## 4. Information Architecture
 
