@@ -1146,7 +1146,152 @@ Evaluasi dapat dilakukan melalui inspeksi desain dan implementasi, pemeriksaan k
 
 ## 9. Spacing & Sizing
 
-*Bagian ini akan disusun pada tahap berikutnya.*
+Spacing & sizing mengatur jarak, dimensi, dan proporsi elemen antarmuka agar konten serta kontrol dapat ditampilkan dengan teratur dan digunakan secara efektif. Sistem yang terencana membantu menjaga konsistensi, mengelola kepadatan informasi, dan memastikan elemen memiliki ruang yang memadai sesuai fungsi serta konteksnya.
+
+Bagian ini berfokus pada sistem pengukuran dan penerapan jarak serta dimensi. Keputusan mengenai susunan wilayah dan komposisi halaman dibahas pada Layout & Composition, sedangkan penyesuaian terhadap ukuran layar dan karakteristik perangkat dibahas pada Responsive & Adaptive Design. Ketentuan tipografi, termasuk ukuran huruf dan line height, tetap mengikuti Typography.
+
+### 9.1 Menetapkan Prinsip Spacing dan Sizing
+
+Jarak dan dimensi harus ditentukan berdasarkan fungsi elemen, hubungan antarkonten, serta kebutuhan penggunaan.
+
+- Tentukan jarak dan ukuran berdasarkan peran, konteks, dan kebutuhan interaksi elemen.
+- Gunakan ukuran yang mendukung keterbacaan, pemahaman, dan penggunaan kontrol.
+- Bedakan jarak yang menunjukkan hubungan antar elemen dari jarak yang memisahkan kelompok informasi.
+- Pertimbangkan kepadatan konten dan frekuensi penggunaan ketika menentukan ukuran serta ruang.
+- Hindari menetapkan jarak atau dimensi hanya berdasarkan preferensi visual tanpa alasan fungsional.
+- Jangan menganggap satu nilai jarak atau ukuran cocok untuk seluruh komponen dan konteks.
+
+Spacing dan sizing harus membantu membentuk hubungan yang dapat dipahami, bukan sekadar mengisi ruang kosong atau membuat tampilan terlihat seragam.
+
+### 9.2 Membangun Spacing Scale
+
+Sistem spacing sebaiknya menggunakan skala yang terencana agar jarak dapat diterapkan dan dipelihara secara konsisten.
+
+- Tetapkan skala jarak yang mencakup kebutuhan umum, dari jarak rapat hingga pemisahan kelompok yang lebih besar.
+- Pilih langkah skala yang mudah diterapkan dan cukup fleksibel untuk kebutuhan produk.
+- Gunakan nilai dalam skala yang telah ditetapkan sebagai pilihan utama.
+- Hindari membuat nilai jarak baru untuk setiap elemen apabila nilai yang tersedia sudah memadai.
+- Dokumentasikan peran atau contoh penggunaan nilai spacing apabila diperlukan untuk mencegah interpretasi yang berbeda.
+- Izinkan nilai khusus apabila terdapat kebutuhan yang tidak dapat dipenuhi secara wajar oleh skala utama.
+- Tinjau skala berdasarkan variasi komponen dan konten nyata, bukan hanya contoh sederhana.
+
+Skala dapat menggunakan pendekatan numerik atau unit dasar tertentu, tetapi tidak ada rasio, unit, maupun jumlah langkah yang diwajibkan untuk semua produk.
+
+### 9.3 Mengatur Dimensi dan Ukuran Elemen
+
+Ukuran elemen harus sesuai dengan fungsi, jenis konten, dan kebutuhan penggunaannya.
+
+- Tentukan lebar dan tinggi berdasarkan konten, fungsi, serta batasan komponen.
+- Hindari ukuran tetap apabila konten atau konteks penggunaan membutuhkan fleksibilitas.
+- Gunakan batas minimum dan maksimum apabila diperlukan untuk menjaga dimensi tetap terkendali.
+- Pastikan elemen tidak menjadi terlalu kecil sehingga sulit dikenali, dibaca, atau dioperasikan.
+- Pertimbangkan ukuran konten aktual, termasuk label panjang, nilai dinamis, dan variasi bahasa.
+- Gunakan ukuran intrinsik atau berbasis konten apabila lebih sesuai daripada memaksakan dimensi tetap.
+- Pastikan elemen yang memiliki fungsi sebanding menggunakan pendekatan sizing yang konsisten.
+
+Ukuran harus mencerminkan kebutuhan sebenarnya. Keseragaman dimensi tidak boleh dipaksakan apabila perbedaan fungsi atau konten memerlukan ukuran yang berbeda.
+
+### 9.4 Menjaga Hubungan Jarak dan Pengelompokan
+
+Jarak harus membantu pengguna memahami elemen mana yang saling berkaitan dan mana yang merupakan bagian berbeda.
+
+- Gunakan jarak yang lebih dekat untuk elemen yang memiliki hubungan langsung apabila sesuai dengan konteks.
+- Berikan pemisahan yang cukup antara kelompok konten atau fungsi yang berbeda.
+- Terapkan pola jarak yang konsisten pada struktur komponen yang sebanding.
+- Jangan menggunakan jarak sebagai satu-satunya penanda hubungan apabila struktur atau label tambahan diperlukan.
+- Pastikan jarak tidak membuat hubungan antara label, nilai, kontrol, dan pesan pendukung menjadi ambigu.
+- Hindari pemisahan yang terlalu besar sehingga elemen yang berkaitan tampak tidak berhubungan.
+- Evaluasi jarak pada keseluruhan kelompok, bukan hanya antar elemen secara terpisah.
+
+Penerapan jarak harus memperkuat struktur konten yang telah dirancang. Jarak tidak dapat menggantikan pengelompokan informasi atau struktur navigasi yang tepat.
+
+### 9.5 Mengatur Padding, Margin, dan Internal Spacing
+
+Ruang di dalam dan di luar komponen harus dikelola berdasarkan kebutuhan masing-masing.
+
+- Gunakan padding untuk menyediakan ruang antara batas komponen dan konten di dalamnya.
+- Gunakan margin atau mekanisme spacing antar elemen untuk mengatur pemisahan di luar komponen sesuai sistem yang digunakan.
+- Pertahankan ruang internal yang memadai agar konten dan kontrol tidak terasa sesak.
+- Pastikan jarak internal tidak mengurangi area penggunaan kontrol atau membuat konten sulit dipahami.
+- Gunakan pola internal spacing yang konsisten pada komponen dengan struktur dan fungsi sebanding.
+- Hindari menumpuk beberapa mekanisme jarak yang menghasilkan ruang berlebihan atau sulit diprediksi.
+- Pertimbangkan bagaimana padding dan margin berinteraksi ketika komponen digunakan di dalam komponen atau container lain.
+
+Implementasi dapat menggunakan mekanisme teknis yang berbeda pada setiap platform. Prinsip yang harus dipertahankan adalah hubungan jarak yang jelas dan hasil akhir yang konsisten.
+
+### 9.6 Menentukan Ukuran dan Area Interaksi
+
+Dimensi kontrol harus mempertimbangkan kemudahan pengenalan, ketepatan input, dan kemampuan pengguna untuk mengoperasikannya.
+
+- Sediakan area interaksi yang memadai untuk tombol, field, pilihan, dan kontrol lainnya.
+- Bedakan ukuran visual suatu ikon atau elemen dari ukuran area interaksi yang dapat digunakan.
+- Pastikan kontrol yang berdekatan memiliki jarak atau batas interaksi yang cukup agar tidak mudah salah dipilih.
+- Pertimbangkan metode input yang didukung, termasuk sentuhan, mouse, keyboard, stylus, dan teknologi bantu.
+- Jangan mengurangi area interaksi hanya untuk mencapai tampilan yang lebih ringkas.
+- Pastikan ukuran kontrol tetap sesuai ketika label atau konten berubah.
+- Terapkan ukuran yang sebanding untuk kontrol dengan tingkat kepentingan dan pola penggunaan yang sama.
+
+Nilai minimum area target dan ketentuan khusus platform harus mengikuti standar aksesibilitas serta panduan implementasi yang relevan. Bagian ini menetapkan prinsip sizing tanpa menduplikasi angka teknis yang akan dibahas pada bagian terkait.
+
+### 9.7 Mengelola Kepadatan dan Ruang Kosong
+
+Kepadatan antarmuka harus disesuaikan dengan kompleksitas informasi dan kebutuhan tugas pengguna.
+
+- Gunakan ruang kosong untuk memperjelas pemisahan, hubungan, dan struktur konten.
+- Sesuaikan kepadatan dengan jenis produk, volume informasi, dan frekuensi tugas.
+- Hindari tampilan yang terlalu padat hingga kontrol dan informasi sulit dibedakan.
+- Hindari ruang kosong berlebihan yang membuat alur kerja terputus atau informasi penting sulit dikaitkan.
+- Pertimbangkan kebutuhan pengguna yang memerlukan tampilan lebih rapat maupun lebih longgar apabila produk mendukung variasi kepadatan.
+- Pastikan perubahan kepadatan tidak menghilangkan informasi, label, atau affordance penting.
+- Evaluasi keseimbangan ruang pada konten nyata dengan variasi jumlah data.
+
+Tidak ada tingkat kepadatan yang selalu benar untuk semua produk. Tampilan harus menyediakan ruang yang cukup tanpa memboroskan area yang diperlukan untuk menyelesaikan tugas.
+
+### 9.8 Menangani Konten Dinamis dan Variasi Panjang
+
+Sistem jarak dan ukuran harus tetap berfungsi ketika konten berubah atau memiliki panjang yang tidak dapat dipastikan sebelumnya.
+
+- Uji komponen dengan konten pendek, panjang, kosong, dan jumlah data yang bervariasi.
+- Hindari dimensi tetap yang menyebabkan teks terpotong atau elemen saling bertumpuk.
+- Pastikan komponen dapat berkembang atau menyesuaikan ukuran ketika konten membutuhkan ruang tambahan.
+- Gunakan batas ukuran dan mekanisme overflow hanya apabila perilakunya sesuai dengan kebutuhan pengguna.
+- Pastikan perubahan jumlah item tidak menghasilkan jarak yang tidak konsisten atau celah yang membingungkan.
+- Pertimbangkan label panjang, nama, identifier, angka, dan konten multibahasa.
+- Jangan mengandalkan satu set data contoh untuk memvalidasi dimensi komponen.
+
+Jika konten harus dibatasi, pengguna tetap harus memiliki cara yang sesuai untuk memahami atau mengakses informasi lengkap. Perilaku teks dan pemenggalan konten mengikuti ketentuan Typography.
+
+### 9.9 Menjaga Konsistensi dan Mengelola Variasi
+
+Sistem spacing dan sizing harus dapat digunakan kembali tanpa menghilangkan kebutuhan variasi yang sah.
+
+- Kelola nilai jarak dan ukuran melalui token, variabel, atau mekanisme terpusat yang sesuai dengan teknologi produk.
+- Gunakan nama yang menjelaskan peran atau skala agar nilai dapat dipahami dan dipelihara.
+- Hindari nilai arbitrer yang tersebar pada banyak komponen tanpa alasan yang terdokumentasi.
+- Dokumentasikan variasi khusus yang digunakan secara berulang.
+- Tinjau dampak perubahan skala terhadap komponen dan tampilan yang sudah ada.
+- Hapus nilai atau token yang tidak lagi digunakan apabila aman dilakukan.
+- Pastikan desain dan implementasi menggunakan definisi ukuran serta jarak yang selaras.
+
+Pengecualian dapat diterapkan untuk kebutuhan khusus, seperti komponen kompleks atau konten dengan karakteristik tertentu. Pengecualian harus memiliki tujuan yang jelas dan tidak berkembang menjadi sistem paralel yang tidak terkendali.
+
+### 9.10 Mengevaluasi Sistem Spacing dan Sizing
+
+Sistem spacing dan sizing harus dievaluasi berdasarkan konsistensi, kejelasan hubungan, kenyamanan penggunaan, dan ketahanannya terhadap variasi konten.
+
+Evaluasi dapat mempertimbangkan pertanyaan berikut:
+
+1. Apakah skala spacing mencakup kebutuhan umum tanpa menghasilkan terlalu banyak nilai yang tidak perlu?
+2. Apakah ukuran elemen sesuai dengan fungsi dan jenis kontennya?
+3. Apakah jarak membantu membedakan kelompok dan hubungan antar elemen?
+4. Apakah padding, margin, dan internal spacing diterapkan secara konsisten?
+5. Apakah kontrol memiliki dimensi dan area interaksi yang memadai?
+6. Apakah kepadatan dan ruang kosong sesuai dengan kebutuhan tugas?
+7. Apakah komponen tetap berfungsi ketika konten berubah atau bertambah panjang?
+8. Apakah nilai spacing dan sizing dapat dikelola serta digunakan kembali?
+9. Apakah pengecualian memiliki alasan dan ruang lingkup yang jelas?
+
+Evaluasi dapat dilakukan melalui inspeksi desain dan implementasi, pengujian komponen dengan konten nyata, serta pemeriksaan pada berbagai keadaan dan kepadatan tampilan. Temuan harus digunakan untuk memperbaiki sistem secara terstruktur.
 
 ## 10. Components & Patterns
 
