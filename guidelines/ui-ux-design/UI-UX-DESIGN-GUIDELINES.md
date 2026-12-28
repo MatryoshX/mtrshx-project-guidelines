@@ -1915,7 +1915,156 @@ Standar seperti Web Content Accessibility Guidelines (WCAG) dan pedoman aksesibi
 
 ## 14. Responsive & Adaptive Design
 
-*Bagian ini akan disusun pada tahap berikutnya.*
+Responsive & Adaptive Design memastikan antarmuka tetap dapat dipahami dan digunakan pada variasi ukuran layar, perangkat, orientasi, metode input, serta kondisi penggunaan. Responsivitas bukan sekadar mengecilkan atau memperbesar layout, sedangkan adaptivitas bukan alasan untuk mengubah perilaku secara tidak konsisten. Setiap penyesuaian harus mempertahankan akses terhadap informasi, fungsi, dan alur tugas yang relevan. Prinsip pada bagian ini berlaku lintas platform; detail breakpoint, API, dan teknik implementasi dijelaskan dalam panduan platform terkait.
+
+### 14.1 Merancang Berdasarkan Konten dan Kebutuhan Pengguna
+
+Keputusan responsive dan adaptive harus berangkat dari karakter konten, tugas, serta konteks penggunaan, bukan dari ukuran perangkat yang populer semata.
+
+- Identifikasi konten, fungsi, dan tindakan yang harus tetap tersedia pada setiap kondisi tampilan.
+- Tentukan prioritas informasi berdasarkan kebutuhan tugas, bukan sekadar urutan visual pada layar besar.
+- Pertimbangkan konteks penggunaan seperti mobilitas, jarak pandang, orientasi perangkat, metode input, dan lingkungan.
+- Jangan menganggap satu ukuran layar atau satu jenis perangkat mewakili seluruh pengguna.
+- Pertahankan tujuan dan hasil tugas ketika susunan antarmuka berubah.
+- Gunakan data penggunaan dan pengujian pada perangkat yang relevan untuk mendukung keputusan adaptasi.
+- Hindari menyembunyikan fungsi penting hanya karena ruang tampilan terbatas.
+
+Ukuran viewport dapat menjadi salah satu pertimbangan, tetapi keputusan perubahan layout harus didasarkan pada kebutuhan konten dan interaksi yang nyata.
+
+### 14.2 Menetapkan Breakpoint Berdasarkan Kebutuhan Layout
+
+Breakpoint harus ditentukan ketika komposisi atau perilaku antarmuka memerlukan perubahan agar tetap efektif.
+
+- Tentukan breakpoint berdasarkan titik ketika konten mulai kehilangan keterbacaan, ruang, atau kegunaan.
+- Hindari memilih breakpoint hanya karena mengikuti kategori perangkat atau framework tertentu.
+- Gunakan jumlah breakpoint secukupnya untuk menangani perubahan layout yang bermakna.
+- Pastikan transisi antar rentang ukuran tidak menimbulkan celah, tumpang tindih, atau keadaan yang tidak dapat digunakan.
+- Pertimbangkan lebar konten aktual, bukan hanya lebar viewport keseluruhan.
+- Dokumentasikan alasan dan dampak breakpoint yang memengaruhi struktur atau perilaku utama.
+- Uji ukuran di sekitar setiap breakpoint, termasuk kondisi tepat sebelum dan sesudah perubahan.
+
+Breakpoint harus menjadi keputusan desain yang dapat dijelaskan dan dipelihara, bukan kumpulan angka yang ditambahkan tanpa kebutuhan.
+
+### 14.3 Mengatur Layout yang Fleksibel dan Proporsional
+
+Layout harus memanfaatkan ruang yang tersedia tanpa memaksakan dimensi tetap yang menghambat konten.
+
+- Gunakan ukuran fleksibel dan batas minimum atau maksimum ketika sesuai dengan karakter konten.
+- Pastikan kolom, panel, dan area konten dapat menyesuaikan ruang tanpa membuat informasi terlalu padat atau terlalu renggang.
+- Hindari lebar tetap yang menyebabkan overflow atau memotong konten pada viewport yang lebih sempit.
+- Batasi lebar konten apabila area yang terlalu luas menyulitkan pembacaan atau pemindaian.
+- Atur ulang kolom atau panel menjadi susunan yang lebih sesuai ketika ruang horizontal tidak mencukupi.
+- Pertahankan hubungan visual dan logis antar elemen setelah layout berubah.
+- Jangan mengandalkan scrolling horizontal untuk membaca konten umum apabila penyajian ulang dapat dilakukan tanpa menghilangkan makna.
+
+Layout fleksibel harus tetap memiliki batas yang menjaga keterbacaan, stabilitas, dan kejelasan struktur.
+
+### 14.4 Menyesuaikan Navigasi dan Struktur Konten
+
+Navigasi dan penyajian konten dapat berubah mengikuti ruang yang tersedia, tetapi pengguna harus tetap dapat menemukan lokasi dan fungsi yang dibutuhkan.
+
+- Pertahankan akses ke tujuan navigasi utama pada berbagai ukuran tampilan.
+- Ubah pola navigasi hanya apabila perubahan tersebut meningkatkan kegunaan pada konteks terkait.
+- Pastikan menu yang dipadatkan atau dipindahkan tetap mudah ditemukan dan dioperasikan.
+- Jangan menghilangkan item navigasi penting tanpa menyediakan jalur alternatif yang jelas.
+- Pertahankan urutan informasi yang logis ketika konten disusun ulang.
+- Pastikan judul, konteks halaman, dan hubungan antarbagian tetap dapat dikenali.
+- Hindari membuat pengguna harus mengingat informasi dari area yang tidak lagi terlihat untuk menyelesaikan tugas.
+- Evaluasi dampak perubahan navigasi terhadap orientasi dan kontinuitas tugas.
+
+Penyusunan ulang visual tidak boleh menghasilkan urutan baca atau urutan interaksi yang membingungkan.
+
+### 14.5 Menyesuaikan Komponen dan Pola Interaksi
+
+Komponen harus tetap berfungsi dan menyampaikan makna yang sama ketika ruang, perangkat, atau metode input berubah.
+
+- Pastikan komponen dapat menyesuaikan ukuran dan susunan tanpa kehilangan konten atau kontrol penting.
+- Pilih variasi komponen berdasarkan konteks penggunaan, bukan hanya agar tampilan terlihat lebih ringkas.
+- Sediakan alternatif untuk interaksi yang tidak sesuai pada metode input tertentu, misalnya hover-only pada perangkat sentuh.
+- Pastikan kontrol tetap memiliki affordance yang jelas ketika label, ikon, atau susunannya berubah.
+- Hindari memadatkan kontrol hingga sulit dikenali atau dioperasikan.
+- Pertahankan konsistensi makna, status, dan hasil tindakan pada seluruh variasi.
+- Uji dialog, tabel, menu, form, dan komponen kompleks pada ruang tampilan yang terbatas.
+- Pastikan komponen tidak menutupi konten atau kontrol penting ketika ukuran viewport berubah.
+
+Perubahan presentasi komponen dapat berbeda antar konteks, tetapi tidak boleh mengubah hasil tindakan secara tidak terduga.
+
+### 14.6 Mendukung Orientasi dan Metode Input yang Beragam
+
+Desain harus mempertimbangkan bahwa perangkat dapat digunakan dalam orientasi dan dengan metode input yang berbeda.
+
+- Pastikan fungsi utama tetap tersedia pada orientasi yang didukung.
+- Jangan memaksa satu orientasi kecuali tugas atau karakteristik teknis benar-benar memerlukannya.
+- Pertimbangkan perbedaan penggunaan keyboard, pointer, sentuhan, stylus, dan metode input lain yang relevan.
+- Jangan mengasumsikan bahwa perangkat dengan layar kecil selalu menggunakan sentuhan atau perangkat dengan layar besar selalu menggunakan pointer.
+- Pastikan perubahan orientasi tidak menghilangkan data yang sedang dimasukkan atau mengganggu progres tugas.
+- Sesuaikan affordance dan kontrol dengan kemampuan metode input tanpa membuat perilaku menjadi tidak konsisten.
+- Uji kombinasi orientasi dan metode input yang relevan dengan sasaran produk.
+
+Kategori perangkat tidak boleh dijadikan satu-satunya dasar untuk menentukan kemampuan input yang tersedia.
+
+### 14.7 Menangani Konten Dinamis dan Kondisi Ekstrem
+
+Layout harus tetap stabil ketika konten berubah panjang, jumlah, atau keadaan, serta ketika ruang tampilan berada di luar kondisi ideal.
+
+- Uji teks panjang, terjemahan, angka besar, nama pengguna, gambar, dan konten yang jumlahnya tidak dapat dipastikan.
+- Pastikan konten tidak terpotong atau saling menimpa ketika ukuran teks dan bahasa berubah.
+- Tangani keadaan kosong, loading, error, dan data dalam jumlah besar pada setiap variasi layout yang relevan.
+- Hindari pergeseran layout yang tidak perlu ketika konten dimuat atau diperbarui.
+- Pastikan elemen penting tetap dapat dijangkau pada viewport yang pendek maupun sempit.
+- Tentukan perilaku overflow secara eksplisit untuk tabel, kode, grafik, dan konten yang memang memerlukan ruang dua dimensi.
+- Sediakan cara untuk mengakses informasi yang tidak dapat ditampilkan sekaligus tanpa menghilangkan konteksnya.
+- Uji pada ukuran yang tidak umum dan konten yang tidak ideal, bukan hanya pada contoh desain yang rapi.
+
+Kondisi ekstrem harus diperlakukan sebagai bagian dari kualitas desain, bukan sebagai pengecualian yang boleh diabaikan.
+
+### 14.8 Menjaga Aksesibilitas pada Berbagai Tampilan
+
+Perubahan responsive dan adaptive harus mempertahankan aksesibilitas, termasuk ketika pengguna memperbesar konten atau menggunakan teknologi bantu.
+
+- Pertahankan struktur semantik dan urutan baca yang logis ketika elemen dipindahkan atau disusun ulang.
+- Pastikan urutan fokus tetap sesuai dengan urutan dan konteks interaksi.
+- Jangan menyembunyikan konten atau kontrol yang diperlukan oleh pengguna teknologi bantu ketika tampilan berubah.
+- Pastikan pembesaran teks dan reflow tidak menyebabkan fungsi utama hilang atau tidak dapat dijangkau.
+- Jangan mengandalkan gestur, orientasi, atau kemampuan perangkat tertentu sebagai satu-satunya cara untuk menyelesaikan tugas.
+- Pastikan target interaksi dan jarak antar kontrol tetap memadai pada setiap variasi.
+- Pertahankan dukungan reduced motion dan preferensi tampilan pengguna.
+- Uji perubahan layout dengan teknologi bantu serta konfigurasi tampilan yang relevan.
+
+Ketentuan aksesibilitas umum dijelaskan pada Accessibility & Inclusivity. Bagian ini menekankan agar adaptasi layout tidak merusak pemenuhan kebutuhan tersebut.
+
+### 14.9 Mengelola Perbedaan Platform dan Konteks Perangkat
+
+Responsif dan adaptif harus mempertimbangkan kemampuan serta konvensi platform tanpa mengasumsikan bahwa seluruh platform membutuhkan implementasi yang sama.
+
+- Gunakan pola platform-native apabila pola tersebut meningkatkan pemahaman dan kegunaan bagi pengguna sasaran.
+- Pertimbangkan perbedaan safe area, system UI, window resizing, multi-window, dan batasan perangkat apabila relevan.
+- Pastikan perubahan ukuran jendela pada perangkat desktop tidak menghasilkan layout yang rusak.
+- Pertimbangkan kemampuan perangkat dan kondisi jaringan ketika penyajian konten atau media memiliki konsekuensi performa.
+- Jangan memaksakan keseragaman implementasi apabila karakteristik platform membutuhkan pendekatan berbeda.
+- Pertahankan identitas, terminologi, dan perilaku inti produk di antara platform.
+- Dokumentasikan perbedaan yang berdampak pada tugas, aksesibilitas, atau konsistensi pengalaman.
+
+Detail teknis harus dijelaskan dalam panduan implementasi platform. Prinsip universal tetap menjadi acuan untuk menjaga fungsi, kejelasan, dan kontinuitas pengalaman.
+
+### 14.10 Mengevaluasi Responsive & Adaptive Design
+
+Responsive & Adaptive Design harus diuji pada variasi tampilan dan kondisi penggunaan yang mewakili kebutuhan produk.
+
+Evaluasi dapat mempertimbangkan pertanyaan berikut:
+
+1. Apakah konten dan fungsi penting tetap tersedia pada ukuran tampilan yang relevan?
+2. Apakah breakpoint muncul berdasarkan kebutuhan layout dan bekerja tanpa celah atau overflow yang tidak diharapkan?
+3. Apakah layout tetap proporsional, terbaca, dan stabil pada ruang yang luas maupun terbatas?
+4. Apakah navigasi dan urutan konten tetap mudah dipahami setelah disusun ulang?
+5. Apakah komponen dan pola interaksi tetap dapat dikenali serta dioperasikan?
+6. Apakah orientasi dan metode input yang relevan telah dipertimbangkan?
+7. Apakah konten dinamis, teks panjang, dan keadaan ekstrem ditangani dengan baik?
+8. Apakah aksesibilitas dan urutan fokus tetap terjaga pada variasi layout?
+9. Apakah perbedaan platform telah ditangani tanpa menghilangkan konsistensi pengalaman inti?
+10. Apakah desain telah diuji pada perangkat, viewport, dan kondisi penggunaan yang mewakili sasaran produk?
+
+Pengujian sebaiknya mencakup resize bertahap, orientasi yang didukung, variasi konten, metode input, pembesaran tampilan, serta perangkat nyata atau emulator yang relevan. Pengujian pada beberapa ukuran preset saja tidak cukup untuk menemukan seluruh masalah. Temuan harus digunakan untuk memperbaiki aturan layout dan perilaku adaptasi, bukan sekadar menambahkan pengecualian untuk satu ukuran tertentu.
 
 ## 15. Anti-Patterns & Quality Standards
 
