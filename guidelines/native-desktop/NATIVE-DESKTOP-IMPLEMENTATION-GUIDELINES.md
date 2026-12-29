@@ -93,15 +93,15 @@ Pembaca diharapkan memahami dasar rekayasa perangkat lunak dan memiliki atau dap
 
 Istilah normatif digunakan untuk membedakan kewajiban dari rekomendasi dan pilihan implementasi. Maknanya mengikuti BCP 14, yaitu RFC 2119 dan RFC 8174:
 
-| Istilah | Makna |
+| Istilah | Padanan bahasa Indonesia | Makna |
 |---|---|
-| MUST | Persyaratan wajib yang harus dipenuhi dalam cakupan penerapannya. |
-| MUST NOT | Larangan mutlak dalam cakupan penerapannya. |
-| SHOULD | Rekomendasi kuat. Penyimpangan memerlukan alasan yang dapat dipertanggungjawabkan dan pertimbangan dampak. |
-| SHOULD NOT | Praktik yang sebaiknya dihindari, kecuali terdapat alasan kontekstual yang jelas. |
-| MAY | Pilihan yang bersifat opsional. |
+| MUST | Harus / wajib | Persyaratan yang wajib dipenuhi dalam cakupan penerapannya. |
+| MUST NOT | Tidak boleh | Larangan mutlak dalam cakupan penerapannya. |
+| SHOULD | Sebaiknya | Rekomendasi kuat. Penyimpangan memerlukan alasan yang dapat dipertanggungjawabkan dan pertimbangan dampak. |
+| SHOULD NOT | Sebaiknya tidak | Praktik yang sebaiknya dihindari, kecuali terdapat alasan kontekstual yang jelas. |
+| MAY | Boleh (opsional) | Pilihan yang bersifat opsional. |
 
-Istilah tersebut membawa makna normatif ketika ditulis dengan huruf kapital dan digunakan untuk menyatakan persyaratan. Kata yang sama dalam uraian biasa tidak otomatis menjadi ketentuan normatif.
+Kata kunci bahasa Inggris tersebut membawa makna normatif ketika ditulis dengan huruf kapital dan digunakan untuk menyatakan persyaratan. Padanan bahasa Indonesia pada tabel juga membawa kekuatan normatif yang sama ketika digunakan untuk menyatakan ketentuan. Penggunaan kata yang sama dalam uraian nonnormatif tidak otomatis menjadi ketentuan normatif.
 
 Setiap ketentuan dalam dokumen ini dapat memiliki salah satu dari tiga tingkat cakupan:
 
@@ -320,11 +320,11 @@ Tidak semua aplikasi harus memiliki lima layer atau modul terpisah. Struktur har
 
 ### 4.2 Arah Dependensi
 
-Arah dependensi MUST dirancang secara sadar. Logika inti SHOULD tidak bergantung langsung pada detail framework UI, database tertentu, atau API sistem operasi.
+Arah dependensi MUST dirancang secara sadar. Logika inti SHOULD NOT bergantung langsung pada detail framework UI, database tertentu, atau API sistem operasi.
 
 Jika domain atau application layer membutuhkan layanan eksternal, kontrak layanan SHOULD didefinisikan pada sisi yang membutuhkan, sedangkan implementasinya disediakan oleh infrastructure atau platform adapter.
 
-Dependensi antarbagian MUST tidak membentuk siklus yang menghambat pengujian, pemahaman, atau perubahan. Jika siklus tidak dapat dihindari karena keterbatasan teknologi, batas dan dampaknya harus dijelaskan.
+Dependensi antarbagian MUST NOT membentuk siklus yang menghambat pengujian, pemahaman, atau perubahan. Jika siklus tidak dapat dihindari karena keterbatasan teknologi, batas dan dampaknya harus dijelaskan.
 
 ### 4.3 Composition Root dan Inisialisasi
 
@@ -545,7 +545,7 @@ Aplikasi MAY menyimpan ukuran, posisi, state maximized, atau susunan jendela unt
 
 Saat memulihkan state jendela, aplikasi MUST memeriksa apakah display dan area kerja masih tersedia. Data yang rusak atau tidak kompatibel MUST diabaikan secara aman dan diganti dengan default yang dapat digunakan.
 
-State jendela SHOULD tidak menyimpan data sensitif. Jika jendela menampilkan dokumen atau konteks privat, pemulihan harus tunduk pada aturan autentikasi dan privasi produk.
+State jendela SHOULD NOT menyimpan data sensitif. Jika jendela menampilkan dokumen atau konteks privat, pemulihan harus tunduk pada aturan autentikasi dan privasi produk.
 
 ### 6.7 Kebijakan Multi-Window
 
@@ -586,7 +586,7 @@ Input yang tidak dikenal atau tidak didukung MUST ditangani dengan aman. Aplikas
 
 ### 7.2 Keyboard dan Shortcut
 
-Aplikasi desktop SHOULD mendukung navigasi dan operasi melalui keyboard untuk fungsi inti. Shortcut MUST tidak mengganggu shortcut sistem atau mengambil alih kombinasi yang dicadangkan OS tanpa alasan dan mekanisme yang sah.
+Aplikasi desktop SHOULD mendukung navigasi dan operasi melalui keyboard untuk fungsi inti. Shortcut MUST NOT mengganggu shortcut sistem atau mengambil alih kombinasi yang dicadangkan OS tanpa alasan dan mekanisme yang sah.
 
 Shortcut SHOULD mengikuti konvensi platform, termasuk perbedaan modifier key dan menu accelerator. Implementasi MUST mempertimbangkan layout keyboard, input method editor (IME), dead key, dan karakter yang dihasilkan melalui komposisi.
 
@@ -660,7 +660,7 @@ Pertimbangan platform meliputi:
 - **macOS:** ikuti pemisahan bundle aplikasi, Application Support, Preferences, Caches, dan direktori pengguna yang sesuai.
 - **Linux:** pertimbangkan XDG Base Directory Specification untuk konfigurasi, data, cache, dan state pengguna, serta perbedaan lokasi yang disediakan paket atau sandbox.
 
-Data yang dibuat oleh aplikasi SHOULD tidak disimpan di dalam direktori instalasi apabila direktori tersebut dapat bersifat read-only, dikelola package manager, atau diganti saat update.
+Data yang dibuat oleh aplikasi SHOULD NOT disimpan di dalam direktori instalasi apabila direktori tersebut dapat bersifat read-only, dikelola package manager, atau diganti saat update.
 
 ### 8.2 Path dan Identitas File
 
@@ -714,7 +714,7 @@ Temporary file, cache, dan log MUST ditempatkan pada lokasi yang sesuai dengan f
 
 Temporary file yang memuat data sensitif MUST dilindungi setara dengan data sumber dan dibersihkan setelah tidak diperlukan. Penghapusan biasa tidak boleh diklaim sebagai secure erasure kecuali mekanisme yang digunakan benar-benar memberikan jaminan tersebut pada media dan filesystem terkait.
 
-Log MUST tidak menyimpan kredensial, token, private key, atau konten sensitif. Cache MUST dapat dibangun ulang atau memiliki prosedur invalidasi yang aman jika datanya tidak lagi valid.
+Log MUST NOT menyimpan kredensial, token, private key, atau konten sensitif. Cache MUST dapat dibangun ulang atau memiliki prosedur invalidasi yang aman jika datanya tidak lagi valid.
 
 ### 8.8 Removable Storage dan Media Eksternal
 
@@ -800,7 +800,7 @@ Fitur ekspor, backup, sinkronisasi, atau berbagi data SHOULD menjelaskan data ya
 
 ### 9.7 Logging, Telemetry, dan Crash Data
 
-Log dan diagnostik MUST tidak memuat password, token, private key, isi dokumen privat, atau data pribadi yang tidak diperlukan. Data yang berpotensi sensitif SHOULD disamarkan, dipotong, atau dikecualikan sebelum dicatat.
+Log dan diagnostik MUST NOT memuat password, token, private key, isi dokumen privat, atau data pribadi yang tidak diperlukan. Data yang berpotensi sensitif SHOULD disamarkan, dipotong, atau dikecualikan sebelum dicatat.
 
 Telemetry atau pelaporan crash ke pihak eksternal bersifat conditional. Jika digunakan, aplikasi MUST menjelaskan tujuan, kategori data, penerima, dan kontrol pengguna yang tersedia. Pengumpulan data yang tidak diperlukan untuk fungsi atau keamanan produk SHOULD dihindari.
 
@@ -844,7 +844,7 @@ Pekerjaan background MUST memiliki alasan, prioritas, dan kondisi penghentian ya
 
 Penggunaan GPU SHOULD sebanding dengan kebutuhan fitur. Aplikasi MUST NOT mengasumsikan akselerasi GPU selalu tersedia atau selalu lebih efisien daripada pemrosesan CPU.
 
-Aplikasi SHOULD mempertimbangkan pembatasan daya, thermal throttling, dan variasi kemampuan perangkat. Pekerjaan yang dapat ditunda SHOULD tidak mengganggu operasi foreground yang lebih penting.
+Aplikasi SHOULD mempertimbangkan pembatasan daya, thermal throttling, dan variasi kemampuan perangkat. Pekerjaan yang dapat ditunda SHOULD NOT mengganggu operasi foreground yang lebih penting.
 
 ### 10.4 Memori dan Siklus Hidup Resource
 
@@ -866,7 +866,7 @@ Performa storage SHOULD diuji pada perangkat dan filesystem yang termasuk target
 
 Startup SHOULD memuat komponen minimum yang diperlukan untuk menyediakan fungsi inti. Pekerjaan tambahan dapat ditunda jika tidak mengubah status kesiapan yang dijanjikan kepada pengguna.
 
-Shutdown MUST tidak menunggu pekerjaan non-esensial tanpa batas. Pekerjaan penting harus memiliki batas waktu dan strategi penyelesaian, pembatalan, atau pemulihan yang sesuai.
+Shutdown MUST NOT menunggu pekerjaan non-esensial tanpa batas. Pekerjaan penting harus memiliki batas waktu dan strategi penyelesaian, pembatalan, atau pemulihan yang sesuai.
 
 Pemulihan setelah crash atau sesi terputus SHOULD meminimalkan pekerjaan ulang yang tidak diperlukan tanpa mengorbankan integritas data. Strategi tersebut harus mempertimbangkan biaya CPU, I/O, dan ukuran state yang disimpan.
 
@@ -907,7 +907,7 @@ Komponen antarmuka MUST mengekspos informasi semantik melalui accessibility API 
 
 Kontrol khusus atau custom-drawn MUST menyediakan representasi aksesibilitas yang setara apabila kontrol tersebut menyampaikan informasi atau menerima input. Elemen dekoratif SHOULD dikecualikan dari accessibility tree jika tidak memberi informasi atau fungsi.
 
-Implementasi MUST tidak mengandalkan tampilan visual saja untuk menyampaikan status, instruksi, atau hasil operasi.
+Implementasi MUST NOT mengandalkan tampilan visual saja untuk menyampaikan status, instruksi, atau hasil operasi.
 
 ### 11.2 Keyboard, Fokus, dan Teknologi Bantu
 
@@ -921,7 +921,7 @@ Custom control MUST mendukung operasi dan state aksesibilitas yang setara dengan
 
 Aplikasi SHOULD menghormati preferensi sistem yang relevan, termasuk high contrast atau increased contrast, ukuran teks, scaling, reduced motion, dan tema terang/gelap apabila didukung toolkit.
 
-Informasi penting MUST tidak disampaikan hanya melalui warna, animasi, suara, atau posisi. Jika animasi tidak esensial, aplikasi SHOULD mengurangi atau menonaktifkannya ketika preferensi reduced motion aktif.
+Informasi penting MUST NOT disampaikan hanya melalui warna, animasi, suara, atau posisi. Jika animasi tidak esensial, aplikasi SHOULD mengurangi atau menonaktifkannya ketika preferensi reduced motion aktif.
 
 Teks dan kontrol MUST tetap dapat digunakan pada tingkat scaling yang didukung. Aplikasi SHOULD menguji layout pada beberapa skala tampilan dan ukuran teks, termasuk kondisi ketika label atau konten menjadi lebih panjang.
 
@@ -1035,7 +1035,7 @@ Aplikasi MUST NOT memasang service dengan hak istimewa atau membuat mekanisme pe
 
 Jika aplikasi melakukan pekerjaan panjang atau mengelola data penting, aplikasi SHOULD mempertimbangkan peristiwa suspend, resume, lock, logout, shutdown, dan perubahan daya yang tersedia pada platform.
 
-Aplikasi MUST tidak mengasumsikan bahwa proses akan selalu mendapat kesempatan menyelesaikan pekerjaan sebelum sistem shutdown atau suspend. Operasi penting harus memiliki strategi persistence dan pemulihan yang sesuai.
+Aplikasi MUST NOT mengasumsikan bahwa proses akan selalu mendapat kesempatan menyelesaikan pekerjaan sebelum sistem shutdown atau suspend. Operasi penting harus memiliki strategi persistence dan pemulihan yang sesuai.
 
 Permintaan untuk mencegah sleep atau mempertahankan aktivitas sistem MUST dibatasi pada durasi dan kebutuhan yang jelas. Aplikasi MUST melepaskan permintaan tersebut ketika tidak lagi diperlukan.
 
@@ -1115,7 +1115,7 @@ Setiap paket MUST memiliki identitas aplikasi yang stabil, nama produk, versi, p
 
 Identifier aplikasi SHOULD konsisten antarversi dan antarartefak untuk platform yang sama. Perubahan identifier MUST diperlakukan sebagai perubahan kompatibilitas yang dapat memengaruhi data pengguna, asosiasi file, izin, dan update.
 
-Metadata paket SHOULD menyertakan ringkasan, kategori, informasi dukungan, dan deklarasi dependensi yang sesuai dengan format distribusi. Informasi tersebut MUST tidak menyesatkan pengguna mengenai kemampuan atau hak akses aplikasi.
+Metadata paket SHOULD menyertakan ringkasan, kategori, informasi dukungan, dan deklarasi dependensi yang sesuai dengan format distribusi. Informasi tersebut MUST NOT menyesatkan pengguna mengenai kemampuan atau hak akses aplikasi.
 
 ### 13.7 Code Signing dan Integritas Artefak
 
@@ -1127,7 +1127,7 @@ Aplikasi MUST NOT meminta pengguna mengabaikan peringatan keamanan OS sebagai pr
 
 ### 13.8 Installer, First Run, dan Uninstall
 
-Installer MUST menjelaskan komponen yang dipasang, lokasi atau cakupan instalasi, serta perubahan sistem yang dilakukan. Instalasi SHOULD tidak mengubah preferensi atau data pengguna yang sudah ada tanpa kebutuhan dan otorisasi yang jelas.
+Installer MUST menjelaskan komponen yang dipasang, lokasi atau cakupan instalasi, serta perubahan sistem yang dilakukan. Instalasi SHOULD NOT mengubah preferensi atau data pengguna yang sudah ada tanpa kebutuhan dan otorisasi yang jelas.
 
 First-run initialization MUST dapat diulang dengan aman jika proses pertama gagal atau terputus. Aplikasi MUST membedakan kegagalan instalasi dari kegagalan konfigurasi awal saat aplikasi dijalankan.
 
@@ -1171,7 +1171,7 @@ Aplikasi SHOULD memberi pengguna informasi versi saat ini, versi tujuan, serta p
 
 ### 14.3 Keamanan dan Hak Akses Update
 
-Proses update MUST tidak memperluas hak akses aplikasi melebihi kebutuhan instalasi. Jika update membutuhkan elevasi, permintaan tersebut MUST dilakukan melalui mekanisme OS yang sah dan menjelaskan alasan kebutuhan hak tambahan.
+Proses update MUST NOT memperluas hak akses aplikasi melebihi kebutuhan instalasi. Jika update membutuhkan elevasi, permintaan tersebut MUST dilakukan melalui mekanisme OS yang sah dan menjelaskan alasan kebutuhan hak tambahan.
 
 Komponen updater yang berjalan terpisah MUST memiliki batas kepercayaan dan antarmuka yang jelas. Aplikasi MUST mencegah paket yang tidak sah, downgrade yang tidak diizinkan, atau penggantian komponen melalui lokasi yang dapat ditulis pihak tidak tepercaya.
 
@@ -1189,7 +1189,7 @@ Aplikasi MUST NOT menghapus versi atau data yang masih diperlukan untuk pemuliha
 
 Perubahan format data atau konfigurasi MUST memiliki versi dan prosedur migrasi yang terdokumentasi. Migrasi SHOULD mempertahankan data pengguna dan menyediakan validasi hasil.
 
-Migrasi yang berisiko atau tidak dapat dibalik SHOULD didahului backup atau checkpoint yang sesuai. Jika migrasi gagal, aplikasi MUST tidak meninggalkan data aktif dalam keadaan ambigu; aplikasi harus dapat melanjutkan migrasi dengan aman, melakukan rollback, atau memberi instruksi pemulihan yang jelas.
+Migrasi yang berisiko atau tidak dapat dibalik SHOULD didahului backup atau checkpoint yang sesuai. Jika migrasi gagal, aplikasi MUST NOT meninggalkan data aktif dalam keadaan ambigu; aplikasi harus dapat melanjutkan migrasi dengan aman, melakukan rollback, atau memberi instruksi pemulihan yang jelas.
 
 Aplikasi MUST NOT menghapus format lama sebelum data baru diverifikasi sesuai kriteria integritas yang ditetapkan. Jika beberapa versi aplikasi dapat mengakses data yang sama, aturan kompatibilitas dan kemungkinan downgrade MUST ditentukan.
 
@@ -1215,7 +1215,7 @@ Fitur atau platform yang dihentikan MUST memiliki kebijakan migrasi atau alterna
 
 Penghentian dukungan versi SHOULD mencantumkan tanggal atau kondisi akhir dukungan, dampak terhadap update keamanan, serta langkah yang disarankan bagi pengguna.
 
-Aplikasi MUST tidak menonaktifkan akses ke data pengguna semata-mata karena versi aplikasi tidak lagi didukung, kecuali ada alasan keamanan atau integritas yang kuat dan dijelaskan secara transparan.
+Aplikasi MUST NOT menonaktifkan akses ke data pengguna semata-mata karena versi aplikasi tidak lagi didukung, kecuali ada alasan keamanan atau integritas yang kuat dan dijelaskan secara transparan.
 
 ### 14.9 Catatan Rilis dan Komunikasi Perubahan
 
@@ -1249,7 +1249,7 @@ Test MUST mengisolasi data dan resource agar tidak mengubah lingkungan pengguna 
 
 Pengujian UI SHOULD mencakup alur pengguna yang kritis, status aplikasi, validasi, dialog, navigasi keyboard, dan perubahan state.
 
-Pengujian otomatis UI MUST tidak bergantung pada koordinat layar yang rapuh jika tersedia selector semantik atau accessibility identifier yang lebih stabil.
+Pengujian otomatis UI MUST NOT bergantung pada koordinat layar yang rapuh jika tersedia selector semantik atau accessibility identifier yang lebih stabil.
 
 Pengujian end-to-end SHOULD dijalankan pada build yang menyerupai artefak release. Jika pengujian membutuhkan akun, jaringan, atau layanan eksternal, kondisi dan dependensinya MUST didokumentasikan serta data uji MUST dipisahkan dari data produksi.
 
@@ -1292,7 +1292,7 @@ Pengujian otomatis tidak menggantikan peninjauan desain keamanan untuk perubahan
 
 Pengujian SHOULD dilakukan dengan teknologi bantu dan preferensi aksesibilitas pada platform yang didukung. Cakupan dapat mencakup screen reader, keyboard-only, scaling, high contrast, reduced motion, dan accessibility tree.
 
-Pengujian lokalisasi SHOULD mencakup locale berbeda, format regional, teks panjang, Unicode, IME, serta RTL jika termasuk target. Screenshot atau pemeriksaan visual dapat membantu, tetapi MUST tidak menjadi satu-satunya metode validasi aksesibilitas.
+Pengujian lokalisasi SHOULD mencakup locale berbeda, format regional, teks panjang, Unicode, IME, serta RTL jika termasuk target. Screenshot atau pemeriksaan visual dapat membantu, tetapi MUST NOT menjadi satu-satunya metode validasi aksesibilitas.
 
 ### 15.9 Pengujian Performa dan Stabilitas
 
@@ -1314,7 +1314,7 @@ Untuk Linux, pengujian MUST sesuai dengan distribusi atau format paket yang dikl
 
 Hasil pengujian MUST dapat ditelusuri ke versi source atau artefak yang diuji. Laporan SHOULD mencatat lingkungan, langkah, hasil aktual, hasil yang diharapkan, serta bukti yang diperlukan untuk mereproduksi kegagalan.
 
-Kegagalan test MUST tidak diabaikan atau ditandai berhasil tanpa alasan yang terdokumentasi. Test yang dilewati, flaky, atau tidak dapat dijalankan SHOULD dicatat beserta dampaknya terhadap keyakinan rilis.
+Kegagalan test MUST NOT diabaikan atau ditandai berhasil tanpa alasan yang terdokumentasi. Test yang dilewati, flaky, atau tidak dapat dijalankan SHOULD dicatat beserta dampaknya terhadap keyakinan rilis.
 
 Kriteria rilis MUST menetapkan bagaimana defect kritis, kerentanan, regresi data, dan kegagalan platform ditangani. Klaim bahwa aplikasi telah diuji pada platform tertentu MUST didukung oleh bukti pengujian pada platform tersebut.
 
@@ -1332,7 +1332,7 @@ Pernyataan dukungan SHOULD membedakan:
 - Platform yang hanya digunakan untuk eksperimen atau belum diverifikasi.
 - Platform atau versi yang sudah tidak didukung.
 
-Dokumentasi MUST tidak menyatakan dukungan hanya berdasarkan kemampuan teoritis framework atau keberhasilan kompilasi.
+Dokumentasi MUST NOT menyatakan dukungan hanya berdasarkan kemampuan teoritis framework atau keberhasilan kompilasi.
 
 ### 16.2 Dokumentasi Arsitektur dan Integrasi Native
 
@@ -1380,7 +1380,7 @@ Proyek SHOULD memetakan persyaratan yang relevan dari dokumen ini ke komponen, k
 
 Persyaratan yang tidak berlaku MUST memiliki alasan yang dapat ditinjau. Persyaratan conditional hanya berlaku ketika fitur atau kemampuan terkait menjadi bagian dari cakupan produk.
 
-Pengecualian terhadap persyaratan MUST atau MUST NOT tidak boleh dibuat secara diam-diam. Jika pengecualian diperlukan karena batas platform atau alasan teknis yang sah, proyek MUST mencatat alasan, risiko, mitigasi, pemilik keputusan, dan kondisi peninjauan ulang.
+Ketentuan MUST atau MUST NOT yang tidak dipenuhi merupakan ketidakpatuhan, bukan pengecualian yang mengubah tingkat normatifnya. Jika proyek tidak dapat memenuhinya karena batas platform atau alasan teknis yang sah, proyek MUST mendokumentasikan ketidakpatuhan tersebut beserta alasan, risiko, mitigasi, pemilik keputusan, dan kondisi peninjauan ulang. Ketidakpatuhan tersebut MUST NOT dinyatakan sebagai kepatuhan.
 
 ### 16.8 Bukti Implementasi dan Review
 
@@ -1390,7 +1390,7 @@ Review MUST membedakan antara:
 - Persyaratan yang telah diterapkan dan memiliki bukti.
 - Persyaratan yang belum diterapkan.
 - Persyaratan yang tidak berlaku dengan alasan.
-- Persyaratan yang memiliki pengecualian atau risiko tersisa.
+- Persyaratan yang memiliki ketidakpatuhan terdokumentasi atau risiko tersisa.
 
 Pernyataan kepatuhan tidak boleh didasarkan hanya pada checklist tanpa verifikasi bukti. Temuan MUST memiliki status dan tindak lanjut yang dapat ditelusuri.
 
@@ -1409,15 +1409,15 @@ Dokumentasi yang sudah tidak sesuai dengan implementasi MUST diperbarui atau dit
 - Microsoft Learn, [Windows App SDK documentation](https://learn.microsoft.com/en-us/windows/apps/windows-app-sdk/).
 - Apple Developer, [AppKit](https://developer.apple.com/documentation/appkit).
 - freedesktop.org, [Desktop Entry Specification](https://specifications.freedesktop.org/desktop-entry/latest/).
-- Microsoft Learn, [Windows app security](https://learn.microsoft.com/en-us/windows/apps/security/).
-- Microsoft Learn, [UI Automation overview](https://learn.microsoft.com/en-us/dotnet/framework/ui-automation/ui-automation-overview).
-- Apple Developer, [Keychain Services](https://developer.apple.com/documentation/security/keychain_services).
+- Microsoft Learn, [Windows app development best practices](https://learn.microsoft.com/en-us/windows/apps/get-started/best-practices).
+- Microsoft Learn, [Develop accessible Windows apps](https://learn.microsoft.com/en-us/windows/apps/develop/accessibility).
+- Apple Developer, [Keychain Services](https://developer.apple.com/documentation/security/keychain-services).
 - Apple Developer, [Accessibility](https://developer.apple.com/accessibility/).
 - freedesktop.org, [XDG Desktop Portal](https://flatpak.github.io/xdg-desktop-portal/).
-- freedesktop.org, [XDG Base Directory Specification](https://specifications.freedesktop.org/basedir-spec/latest/).
+- freedesktop.org, [XDG Base Directory Specification](https://specifications.freedesktop.org/basedir/latest/).
 - Unicode Consortium, [Unicode Standard Annex #29: Unicode Text Segmentation](https://www.unicode.org/reports/tr29/).
 - Unicode Consortium, [Common Locale Data Repository (CLDR)](https://cldr.unicode.org/).
 - Microsoft Learn, [MSIX documentation](https://learn.microsoft.com/en-us/windows/msix/).
 - Apple Developer, [Notarizing macOS software before distribution](https://developer.apple.com/documentation/security/notarizing_macos_software_before_distribution).
 - freedesktop.org, [AppStream Metadata Specification](https://www.freedesktop.org/software/appstream/docs/).
-- freedesktop.org, [XDG Autostart Specification](https://specifications.freedesktop.org/autostart-spec/latest/).
+- freedesktop.org, [XDG Autostart Specification](https://specifications.freedesktop.org/autostart/latest/).
