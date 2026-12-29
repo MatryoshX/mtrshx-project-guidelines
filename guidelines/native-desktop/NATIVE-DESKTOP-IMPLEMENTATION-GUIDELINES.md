@@ -1063,19 +1063,344 @@ Perbedaan perilaku dan batas dukungan Windows, macOS, dan Linux SHOULD dicatat d
 
 ## 13. Packaging, Distribution, and Installation
 
-*Bagian ini akan dikembangkan.*
+Packaging dan distribusi harus menghasilkan artefak yang sesuai dengan platform target, dapat diverifikasi, dan dapat dipasang atau dijalankan melalui proses yang terdokumentasi. Metode distribusi dapat berbeda antarplatform dan tidak boleh diasumsikan saling kompatibel.
+
+### 13.1 Strategi Packaging
+
+Proyek MUST menetapkan format paket atau artefak distribusi untuk setiap platform yang didukung. Pemilihan format SHOULD mempertimbangkan mekanisme instalasi platform, kebutuhan update, dependensi runtime, sandbox, signing, dan cara pengguna memperoleh aplikasi.
+
+Artefak untuk Windows, macOS, dan Linux MUST dibangun serta divalidasi secara terpisah sesuai kebutuhan platform. Satu paket tidak boleh diasumsikan dapat digunakan pada seluruh distribusi Linux atau versi OS.
+
+Proyek SHOULD membedakan artefak development, testing, dan release. Artefak release MUST memiliki identitas versi dan konfigurasi yang dapat ditelusuri ke sumber serta proses build-nya.
+
+### 13.2 Dependensi Runtime dan Komponen Native
+
+Paket MUST menyertakan atau mendeklarasikan dependensi runtime yang diperlukan agar aplikasi dapat berjalan pada lingkungan target. Dependensi yang disediakan OS MUST memiliki versi minimum atau rentang kompatibilitas yang terdokumentasi.
+
+Aplikasi MUST NOT mengasumsikan bahwa library native, runtime, codec, font, atau komponen sistem tertentu telah terpasang kecuali keberadaannya merupakan persyaratan platform yang dinyatakan.
+
+Jika dependensi dibundel, proyek SHOULD mempertimbangkan ukuran paket, lisensi, pembaruan keamanan, dan kemungkinan konflik dengan komponen sistem. Komponen native yang dimuat saat runtime MUST berasal dari lokasi dan sumber yang dapat dipercaya.
+
+### 13.3 Windows Packaging
+
+Untuk Windows, format distribusi dapat mencakup installer tradisional, MSIX, atau paket lain yang sesuai dengan model aplikasi dan target pengguna.
+
+Proyek MUST menetapkan arsitektur CPU yang didukung, versi minimum Windows, dependensi runtime, dan mode instalasi per-user atau per-machine jika relevan.
+
+Installer MUST menangani upgrade, uninstall, kegagalan instalasi, dan rollback sejauh didukung teknologi packaging. Instalasi per-machine yang membutuhkan hak administrator MUST dijelaskan sebelum proses elevasi.
+
+Aplikasi yang menggunakan file association, protocol handler, service, atau startup entry SHOULD mendaftarkan dan membersihkan integrasi tersebut melalui mekanisme instalasi yang konsisten.
+
+### 13.4 macOS Packaging
+
+Untuk macOS, aplikasi SHOULD didistribusikan dalam format dan struktur bundle yang sesuai dengan model platform. Proyek MUST menetapkan versi minimum macOS dan arsitektur yang didukung, termasuk apakah distribusi universal atau terpisah digunakan.
+
+Aplikasi yang didistribusikan di luar lingkungan pengembangan MUST memenuhi persyaratan code signing dan notarization yang berlaku untuk jalur distribusinya. Entitlement dan sandbox MUST sesuai dengan kemampuan yang benar-benar digunakan.
+
+Proses packaging MUST memastikan resource, framework, helper, dan komponen native yang diperlukan tercakup dalam bundle atau tersedia melalui mekanisme yang didukung. Struktur bundle MUST NOT dimodifikasi setelah penandatanganan apabila perubahan tersebut membatalkan signature.
+
+### 13.5 Linux Packaging
+
+Linux memiliki variasi distribusi, package manager, desktop environment, library, dan sistem init. Proyek MUST menyatakan distribusi atau baseline runtime yang didukung dan tidak boleh menyebut dukungan Linux secara umum tanpa batasan yang dapat diuji.
+
+Format distribusi dapat mencakup paket native distribusi, Flatpak, AppImage, atau metode lain yang sesuai. Setiap format memiliki model dependency, permission, integrasi desktop, dan update yang berbeda; proyek MUST mendokumentasikan batasannya.
+
+Paket native SHOULD mengikuti kebijakan filesystem dan package manager distribusi target. Paket sandbox SHOULD mendeklarasikan permission minimum dan menggunakan portal untuk akses yang memerlukan interaksi pengguna apabila tersedia.
+
+Aplikasi MUST NOT menulis data pengguna ke direktori yang dikelola package manager atau mengasumsikan lokasi instalasi tertentu.
+
+### 13.6 Identitas, Metadata, dan Ikon Aplikasi
+
+Setiap paket MUST memiliki identitas aplikasi yang stabil, nama produk, versi, publisher atau maintainer, ikon, dan metadata platform yang diperlukan.
+
+Identifier aplikasi SHOULD konsisten antarversi dan antarartefak untuk platform yang sama. Perubahan identifier MUST diperlakukan sebagai perubahan kompatibilitas yang dapat memengaruhi data pengguna, asosiasi file, izin, dan update.
+
+Metadata paket SHOULD menyertakan ringkasan, kategori, informasi dukungan, dan deklarasi dependensi yang sesuai dengan format distribusi. Informasi tersebut MUST tidak menyesatkan pengguna mengenai kemampuan atau hak akses aplikasi.
+
+### 13.7 Code Signing dan Integritas Artefak
+
+Artefak release SHOULD ditandatangani menggunakan mekanisme yang sesuai dengan platform dan jalur distribusi. Kunci penandatanganan MUST dilindungi dan aksesnya dibatasi.
+
+Proyek MUST memverifikasi bahwa signature dan integritas artefak valid sebelum distribusi. Jika signature tidak tersedia untuk jalur distribusi tertentu, proyek SHOULD menyediakan checksum atau mekanisme verifikasi lain melalui kanal distribusi tepercaya.
+
+Aplikasi MUST NOT meminta pengguna mengabaikan peringatan keamanan OS sebagai prosedur instalasi normal. Instruksi instalasi tidak boleh mendorong pengguna menonaktifkan perlindungan sistem secara luas.
+
+### 13.8 Installer, First Run, dan Uninstall
+
+Installer MUST menjelaskan komponen yang dipasang, lokasi atau cakupan instalasi, serta perubahan sistem yang dilakukan. Instalasi SHOULD tidak mengubah preferensi atau data pengguna yang sudah ada tanpa kebutuhan dan otorisasi yang jelas.
+
+First-run initialization MUST dapat diulang dengan aman jika proses pertama gagal atau terputus. Aplikasi MUST membedakan kegagalan instalasi dari kegagalan konfigurasi awal saat aplikasi dijalankan.
+
+Uninstall MUST menghapus komponen aplikasi yang dipasang sesuai tanggung jawab installer. Penghapusan data pengguna, dokumen, konfigurasi, atau backup MUST mengikuti kebijakan retensi yang jelas dan tidak boleh dilakukan diam-diam.
+
+### 13.9 Artefak Release dan Reproducibility
+
+Proyek SHOULD menyimpan metadata build yang memungkinkan artefak ditelusuri ke versi source, konfigurasi, toolchain, dan dependency set yang digunakan.
+
+Build release SHOULD dilakukan melalui proses yang konsisten dan dapat diulang. Jika reproducible build belum dapat dicapai, proyek SHOULD mendokumentasikan faktor yang menyebabkan hasil build berbeda.
+
+Artefak yang didistribusikan MUST diuji setelah proses packaging, bukan hanya diuji dari lingkungan development. Pengujian harus memastikan aplikasi dapat dipasang atau dijalankan pada lingkungan target yang bersih sesuai metode distribusinya.
+
+### 13.10 Distribusi dan Kanal Rilis
+
+Kanal distribusi MUST ditentukan berdasarkan target pengguna dan platform. Proyek SHOULD membedakan rilis stabil, prerelease, preview, atau kanal pengujian jika lebih dari satu kanal digunakan.
+
+Sumber unduhan MUST dapat diidentifikasi dan dipelihara. Proyek SHOULD menyediakan checksum, signature, atau metadata verifikasi yang sesuai serta menghindari distribusi artefak yang tidak lagi didukung tanpa penjelasan.
+
+Perubahan kanal distribusi atau format paket MUST didokumentasikan jika dapat memengaruhi proses instalasi, update, atau dukungan pengguna.
 
 ## 14. Updates, Maintenance, and Backward Compatibility
 
-*Bagian ini akan dikembangkan.*
+Aplikasi desktop memiliki siklus pemeliharaan yang mencakup pembaruan aplikasi, migrasi data, perubahan dependensi, dan penghentian dukungan platform. Pembaruan harus menjaga integritas data serta memberikan jalur pemulihan ketika proses gagal.
+
+### 14.1 Kebijakan Versi dan Dukungan
+
+Proyek MUST menetapkan kebijakan versi aplikasi, rentang OS yang didukung, arsitektur CPU, dan masa pemeliharaan setiap jalur rilis.
+
+Perubahan yang memengaruhi kompatibilitas aplikasi, format data, konfigurasi, plugin, atau integrasi OS SHOULD diklasifikasikan dan dikomunikasikan secara jelas. Skema versioning yang digunakan MUST didefinisikan dalam dokumentasi proyek.
+
+Versi minimum OS dan dependency runtime SHOULD ditinjau secara berkala berdasarkan kebutuhan keamanan, dukungan vendor, dan kemampuan teknis produk. Penghentian dukungan MUST diumumkan sebelum menjadi persyaratan rilis apabila memungkinkan.
+
+### 14.2 Mekanisme Update
+
+Mekanisme update dapat disediakan oleh aplikasi, OS, package manager, app store, atau kanal distribusi eksternal. Proyek MUST menetapkan sumber update yang dipercaya dan mekanisme verifikasi integritasnya.
+
+Jika aplikasi memiliki updater sendiri, updater MUST memverifikasi sumber, identitas, dan integritas paket sebelum pemasangan. Komunikasi update MUST menggunakan transport yang aman dan tidak boleh menonaktifkan validasi sertifikat untuk mengatasi kegagalan.
+
+Aplikasi SHOULD memberi pengguna informasi versi saat ini, versi tujuan, serta perubahan penting yang relevan. Update otomatis, jika disediakan, MUST mengikuti kebijakan transparansi dan kontrol pengguna yang sesuai.
+
+### 14.3 Keamanan dan Hak Akses Update
+
+Proses update MUST tidak memperluas hak akses aplikasi melebihi kebutuhan instalasi. Jika update membutuhkan elevasi, permintaan tersebut MUST dilakukan melalui mekanisme OS yang sah dan menjelaskan alasan kebutuhan hak tambahan.
+
+Komponen updater yang berjalan terpisah MUST memiliki batas kepercayaan dan antarmuka yang jelas. Aplikasi MUST mencegah paket yang tidak sah, downgrade yang tidak diizinkan, atau penggantian komponen melalui lokasi yang dapat ditulis pihak tidak tepercaya.
+
+Kunci, token, dan credential update MUST dilindungi dan tidak boleh disimpan dalam bentuk plaintext di lokasi yang dapat diakses secara tidak semestinya.
+
+### 14.4 Pembaruan Atomik dan Pemulihan Kegagalan
+
+Jika teknologi packaging memungkinkan, update SHOULD menggunakan mekanisme staging dan commit yang mengurangi kemungkinan instalasi berada dalam keadaan parsial.
+
+Proses update MUST memiliki perilaku yang jelas ketika unduhan, verifikasi, ekstraksi, pemasangan, atau migrasi gagal. Aplikasi SHOULD mempertahankan versi sebelumnya atau menyediakan mekanisme recovery apabila update tidak dapat diselesaikan.
+
+Aplikasi MUST NOT menghapus versi atau data yang masih diperlukan untuk pemulihan sebelum versi baru dinyatakan dapat dijalankan. Status update berhasil hanya boleh ditetapkan setelah pemeriksaan yang relevan selesai.
+
+### 14.5 Migrasi Data dan Konfigurasi
+
+Perubahan format data atau konfigurasi MUST memiliki versi dan prosedur migrasi yang terdokumentasi. Migrasi SHOULD mempertahankan data pengguna dan menyediakan validasi hasil.
+
+Migrasi yang berisiko atau tidak dapat dibalik SHOULD didahului backup atau checkpoint yang sesuai. Jika migrasi gagal, aplikasi MUST tidak meninggalkan data aktif dalam keadaan ambigu; aplikasi harus dapat melanjutkan migrasi dengan aman, melakukan rollback, atau memberi instruksi pemulihan yang jelas.
+
+Aplikasi MUST NOT menghapus format lama sebelum data baru diverifikasi sesuai kriteria integritas yang ditetapkan. Jika beberapa versi aplikasi dapat mengakses data yang sama, aturan kompatibilitas dan kemungkinan downgrade MUST ditentukan.
+
+### 14.6 Backward dan Forward Compatibility
+
+Proyek MUST mendefinisikan tingkat kompatibilitas yang diharapkan untuk data pengguna, konfigurasi, plugin, dan integrasi eksternal.
+
+Aplikasi SHOULD membaca data dari versi sebelumnya jika kompatibilitas tersebut termasuk dukungan produk. Data dari versi yang lebih baru MUST ditangani secara aman; aplikasi MUST NOT menulis ulang atau menghapus data yang tidak dipahaminya tanpa kebijakan yang jelas.
+
+Downgrade aplikasi tidak boleh diasumsikan aman setelah migrasi data. Jika downgrade tidak didukung, aplikasi SHOULD mendeteksi kondisi tersebut dan mencegah operasi yang dapat merusak data.
+
+### 14.7 Dependensi dan Pemeliharaan Platform
+
+Dependensi runtime, framework, SDK, dan komponen native MUST dipantau untuk perubahan API, penghentian dukungan, serta advisori keamanan.
+
+Pembaruan dependency SHOULD diuji terhadap platform dan konfigurasi yang didukung. Penggantian dependency yang memengaruhi perilaku native, permission, format data, atau packaging MUST ditinjau secara khusus.
+
+Proyek SHOULD menetapkan proses untuk memperbarui toolchain build dan signing tanpa menghilangkan kemampuan membangun ulang versi yang masih dipelihara.
+
+### 14.8 Penghentian Fitur dan End-of-Life
+
+Fitur atau platform yang dihentikan MUST memiliki kebijakan migrasi atau alternatif apabila penghapusannya memengaruhi data atau alur kerja pengguna.
+
+Penghentian dukungan versi SHOULD mencantumkan tanggal atau kondisi akhir dukungan, dampak terhadap update keamanan, serta langkah yang disarankan bagi pengguna.
+
+Aplikasi MUST tidak menonaktifkan akses ke data pengguna semata-mata karena versi aplikasi tidak lagi didukung, kecuali ada alasan keamanan atau integritas yang kuat dan dijelaskan secara transparan.
+
+### 14.9 Catatan Rilis dan Komunikasi Perubahan
+
+Setiap rilis SHOULD memiliki catatan perubahan yang mengidentifikasi fitur, perbaikan, perubahan kompatibilitas, dan isu yang diketahui.
+
+Perubahan yang membutuhkan tindakan pengguna MUST dijelaskan sebelum atau selama proses update. Instruksi pemulihan SHOULD tersedia jika update dapat memengaruhi data, konfigurasi, atau integrasi OS.
+
+Catatan rilis teknis dan proses version control mengikuti Coding and Git Guidelines serta tata kelola repositori yang berlaku.
 
 ## 15. Testing and Quality Assurance
 
-*Bagian ini akan dikembangkan.*
+Pengujian aplikasi desktop harus memverifikasi fungsi aplikasi sekaligus interaksinya dengan OS, filesystem, perangkat, dan lingkungan desktop. Hasil pengujian harus dapat ditelusuri ke versi aplikasi dan konfigurasi yang diuji.
+
+### 15.1 Strategi dan Cakupan Pengujian
+
+Proyek MUST menetapkan strategi pengujian yang mencakup risiko domain, integrasi platform, dan jalur penggunaan utama. Cakupan SHOULD disusun berdasarkan dampak kegagalan dan tingkat dukungan platform, bukan hanya jumlah test case.
+
+Strategi SHOULD membedakan unit test, integration test, UI atau end-to-end test, compatibility test, security test, performance test, dan pengujian manual yang memerlukan perangkat atau teknologi bantu.
+
+Pengujian MUST mencakup jalur kegagalan dan kondisi tidak ideal, bukan hanya alur sukses. Detail praktik pengujian umum dan workflow CI mengikuti Coding and Git Guidelines; bagian ini menetapkan cakupan khusus aplikasi desktop.
+
+### 15.2 Pengujian Unit dan Integrasi
+
+Unit test SHOULD memverifikasi aturan domain, transformasi data, validasi, dan logika yang dapat diuji tanpa OS penuh.
+
+Integration test SHOULD memverifikasi interaksi antarmodul dan boundary dengan filesystem, database, IPC, credential store, serta API platform. Dependensi eksternal MAY diganti dengan test double untuk skenario terkontrol, tetapi pengujian dengan implementasi nyata tetap diperlukan untuk integrasi yang berisiko.
+
+Test MUST mengisolasi data dan resource agar tidak mengubah lingkungan pengguna atau mengganggu proses lain. File sementara, database test, dan proses helper MUST dibersihkan setelah pengujian, termasuk ketika test gagal.
+
+### 15.3 Pengujian UI dan End-to-End
+
+Pengujian UI SHOULD mencakup alur pengguna yang kritis, status aplikasi, validasi, dialog, navigasi keyboard, dan perubahan state.
+
+Pengujian otomatis UI MUST tidak bergantung pada koordinat layar yang rapuh jika tersedia selector semantik atau accessibility identifier yang lebih stabil.
+
+Pengujian end-to-end SHOULD dijalankan pada build yang menyerupai artefak release. Jika pengujian membutuhkan akun, jaringan, atau layanan eksternal, kondisi dan dependensinya MUST didokumentasikan serta data uji MUST dipisahkan dari data produksi.
+
+### 15.4 Matriks Platform dan Lingkungan
+
+Proyek MUST menentukan matriks pengujian berdasarkan platform, versi OS, arsitektur CPU, runtime, dan format distribusi yang dinyatakan didukung.
+
+Matriks SHOULD mencakup variasi lingkungan yang dapat memengaruhi perilaku aplikasi, misalnya:
+- **Windows:** versi Windows yang didukung, arsitektur, skala DPI, akun standar dan elevated bila relevan, serta format instalasi.
+- **macOS:** versi macOS, arsitektur Apple silicon/Intel sesuai dukungan, signing/notarization, permission, dan sandbox.
+- **Linux:** distribusi atau baseline runtime yang dinyatakan, desktop environment, Wayland/X11 jika relevan, package format, serta ketersediaan portal atau layanan sistem.
+
+Tidak semua kombinasi harus diuji pada setiap perubahan. Proyek SHOULD menentukan kombinasi wajib, kombinasi berkala, dan kombinasi yang diuji ketika area terkait berubah. Klaim dukungan MUST didasarkan pada hasil pengujian yang sesuai.
+
+### 15.5 Pengujian Lifecycle dan Pemulihan
+
+Pengujian MUST mencakup startup, shutdown, restart, penutupan jendela, kehilangan fokus, suspend/resume jika didukung, dan penghentian proses yang tidak normal.
+
+Untuk aplikasi yang menyimpan data, pengujian SHOULD mensimulasikan kegagalan saat operasi tulis, migrasi, update, dan pemulihan. Hasil setelah aplikasi dijalankan kembali MUST sesuai dengan jaminan integritas yang ditetapkan.
+
+Single-instance atau multiple-instance behavior MUST diuji jika termasuk kemampuan produk, termasuk kondisi instance utama belum siap, komunikasi gagal, dan akses data bersamaan.
+
+### 15.6 Pengujian File System dan Perangkat
+
+Pengujian SHOULD mencakup path dengan spasi dan karakter Unicode, izin terbatas, file terkunci, disk penuh, file besar, symlink bila relevan, serta lokasi jaringan atau removable storage jika didukung.
+
+Aplikasi yang mendukung removable media MUST diuji ketika media dilepas atau koneksi terputus selama operasi. Aplikasi yang berinteraksi dengan perangkat eksternal SHOULD diuji terhadap koneksi, pemutusan, dan perubahan identitas perangkat.
+
+Pengujian MUST menggunakan direktori dan data khusus test. Pengujian tidak boleh menghapus, menimpa, atau memodifikasi data pengguna sebenarnya.
+
+### 15.7 Pengujian Keamanan dan Privasi
+
+Pengujian keamanan SHOULD mencakup validasi input eksternal, IPC, permission, penyimpanan rahasia, file association, URI handler, proses update, dan perilaku ketika akses ditolak.
+
+Proyek SHOULD menguji bahwa log, telemetry, crash report, dan pesan error tidak membocorkan rahasia atau data sensitif. Jika aplikasi mengirim data ke layanan eksternal, pengujian SHOULD memverifikasi kategori data dan tujuan pengiriman sesuai kebijakan privasi.
+
+Pengujian otomatis tidak menggantikan peninjauan desain keamanan untuk perubahan yang memengaruhi boundary kepercayaan atau hak akses.
+
+### 15.8 Pengujian Aksesibilitas dan Lokalisasi
+
+Pengujian SHOULD dilakukan dengan teknologi bantu dan preferensi aksesibilitas pada platform yang didukung. Cakupan dapat mencakup screen reader, keyboard-only, scaling, high contrast, reduced motion, dan accessibility tree.
+
+Pengujian lokalisasi SHOULD mencakup locale berbeda, format regional, teks panjang, Unicode, IME, serta RTL jika termasuk target. Screenshot atau pemeriksaan visual dapat membantu, tetapi MUST tidak menjadi satu-satunya metode validasi aksesibilitas.
+
+### 15.9 Pengujian Performa dan Stabilitas
+
+Jika performa merupakan persyaratan produk, proyek SHOULD menetapkan benchmark yang dapat diulang untuk startup, operasi utama, konsumsi resource, dan pekerjaan background.
+
+Pengujian stabilitas SHOULD mencakup sesi penggunaan panjang, pembukaan dan penutupan jendela berulang, perubahan display, operasi data besar, dan kondisi resource terbatas sesuai profil risiko aplikasi.
+
+Regresi performa atau resource MUST dianalisis terhadap baseline yang relevan. Hasil benchmark SHOULD mencatat perangkat, OS, build, dan kondisi pengujian.
+
+### 15.10 Pengujian Packaging dan Instalasi
+
+Artefak release MUST diuji setelah packaging pada lingkungan target yang bersih atau disiapkan khusus untuk validasi.
+
+Pengujian SHOULD mencakup instalasi baru, upgrade dari versi sebelumnya, uninstall, first run, file association, shortcut, permission, signing, dan perilaku update sesuai fitur yang disediakan.
+
+Untuk Linux, pengujian MUST sesuai dengan distribusi atau format paket yang diklaim didukung. Keberhasilan berjalan pada satu distribusi tidak otomatis membuktikan kompatibilitas seluruh distribusi.
+
+### 15.11 Pelaporan Hasil dan Kriteria Rilis
+
+Hasil pengujian MUST dapat ditelusuri ke versi source atau artefak yang diuji. Laporan SHOULD mencatat lingkungan, langkah, hasil aktual, hasil yang diharapkan, serta bukti yang diperlukan untuk mereproduksi kegagalan.
+
+Kegagalan test MUST tidak diabaikan atau ditandai berhasil tanpa alasan yang terdokumentasi. Test yang dilewati, flaky, atau tidak dapat dijalankan SHOULD dicatat beserta dampaknya terhadap keyakinan rilis.
+
+Kriteria rilis MUST menetapkan bagaimana defect kritis, kerentanan, regresi data, dan kegagalan platform ditangani. Klaim bahwa aplikasi telah diuji pada platform tertentu MUST didukung oleh bukti pengujian pada platform tersebut.
 
 ## 16. Documentation and Implementation Compliance
 
-*Bagian ini akan dikembangkan.*
+Dokumentasi teknis harus menjelaskan keputusan dan batas implementasi desktop agar aplikasi dapat dibangun, diuji, didistribusikan, dan dipelihara secara konsisten. Kepatuhan terhadap pedoman ini harus dapat ditinjau berdasarkan bukti implementasi.
+
+### 16.1 Dokumentasi Platform yang Didukung
+
+Proyek MUST mendokumentasikan platform, versi minimum OS, arsitektur CPU, runtime, dan format distribusi yang didukung.
+
+Pernyataan dukungan SHOULD membedakan:
+- Platform yang didukung penuh dan diuji secara rutin.
+- Platform yang didukung dengan batasan tertentu.
+- Platform yang hanya digunakan untuk eksperimen atau belum diverifikasi.
+- Platform atau versi yang sudah tidak didukung.
+
+Dokumentasi MUST tidak menyatakan dukungan hanya berdasarkan kemampuan teoritis framework atau keberhasilan kompilasi.
+
+### 16.2 Dokumentasi Arsitektur dan Integrasi Native
+
+Proyek SHOULD mendokumentasikan komponen arsitektur utama, boundary antar-layer, adapter platform, serta dependensi native yang memengaruhi perilaku aplikasi.
+
+Integrasi native yang penting SHOULD menjelaskan API atau layanan OS yang digunakan, alasan pemilihan, permission atau entitlement yang diperlukan, serta fallback ketika kemampuan tidak tersedia.
+
+Keputusan arsitektur yang berdampak luas SHOULD mencatat konteks, alternatif yang dipertimbangkan, konsekuensi, dan batasan. Dokumentasi harus diperbarui ketika implementasi berubah sehingga penjelasan tidak menyesatkan.
+
+### 16.3 Dokumentasi Build, Packaging, dan Release
+
+Proyek MUST menyediakan instruksi build dan packaging untuk setiap platform yang didukung. Instruksi SHOULD mencantumkan toolchain, versi SDK, dependensi, konfigurasi signing, environment variable non-rahasia, serta prasyarat sistem.
+
+Rahasia signing dan credential MUST NOT dimasukkan ke dokumentasi, repository, atau artefak publik. Proyek SHOULD menjelaskan cara memperoleh atau mengonfigurasi rahasia melalui kanal yang aman tanpa mengungkap nilainya.
+
+Prosedur release SHOULD mencakup validasi artefak, pemeriksaan signature, pengujian instalasi, dan publikasi catatan rilis.
+
+### 16.4 Dokumentasi Permission dan Privasi
+
+Aplikasi MUST mendokumentasikan permission, entitlement, capability, service, atau integrasi sistem yang digunakan dan tujuan penggunaannya.
+
+Jika aplikasi mengumpulkan, menyimpan, memproses, atau mengirim data pengguna, dokumentasi privasi SHOULD menjelaskan kategori data, tujuan, lokasi penyimpanan, retensi, penerima, serta kontrol yang tersedia bagi pengguna.
+
+Dokumentasi MUST sesuai dengan perilaku aktual aplikasi. Permission yang tidak lagi digunakan SHOULD dihapus dari konfigurasi dan dokumentasi.
+
+### 16.5 Dokumentasi Format Data dan Migrasi
+
+Format data persisten, konfigurasi, cache yang perlu dipulihkan, dan protokol IPC SHOULD didokumentasikan apabila perubahan format dapat memengaruhi kompatibilitas atau pemulihan.
+
+Dokumentasi MUST menjelaskan versi format, aturan validasi, batas kompatibilitas, dan prosedur migrasi yang relevan. Jika format memiliki spesifikasi terpisah, dokumentasi aplikasi SHOULD merujuk pada spesifikasi tersebut sebagai sumber kebenaran.
+
+Prosedur backup, restore, downgrade, dan pemulihan setelah update gagal SHOULD dijelaskan sesuai kemampuan produk. Instruksi tidak boleh menjanjikan pemulihan yang belum diuji.
+
+### 16.6 Dokumentasi Operasional dan Troubleshooting
+
+Proyek SHOULD menyediakan informasi untuk mendiagnosis masalah startup, permission, file access, integrasi OS, update, dan kompatibilitas runtime.
+
+Pesan error yang ditampilkan kepada pengguna SHOULD membantu menentukan langkah berikutnya tanpa membocorkan detail internal atau data sensitif. Informasi diagnostik teknis dapat disediakan melalui log atau laporan yang aksesnya sesuai kebijakan keamanan.
+
+Dokumentasi troubleshooting SHOULD membedakan langkah yang aman dilakukan pengguna dari tindakan yang memerlukan hak administrator atau bantuan maintainer.
+
+### 16.7 Pemetaan Kepatuhan terhadap Pedoman
+
+Proyek SHOULD memetakan persyaratan yang relevan dari dokumen ini ke komponen, konfigurasi, pengujian, atau dokumentasi implementasi.
+
+Persyaratan yang tidak berlaku MUST memiliki alasan yang dapat ditinjau. Persyaratan conditional hanya berlaku ketika fitur atau kemampuan terkait menjadi bagian dari cakupan produk.
+
+Pengecualian terhadap persyaratan MUST atau MUST NOT tidak boleh dibuat secara diam-diam. Jika pengecualian diperlukan karena batas platform atau alasan teknis yang sah, proyek MUST mencatat alasan, risiko, mitigasi, pemilik keputusan, dan kondisi peninjauan ulang.
+
+### 16.8 Bukti Implementasi dan Review
+
+Kepatuhan SHOULD dinilai menggunakan bukti yang sesuai, seperti kode, konfigurasi, hasil test, laporan analisis, metadata paket, dokumentasi, dan hasil validasi pada platform target.
+
+Review MUST membedakan antara:
+- Persyaratan yang telah diterapkan dan memiliki bukti.
+- Persyaratan yang belum diterapkan.
+- Persyaratan yang tidak berlaku dengan alasan.
+- Persyaratan yang memiliki pengecualian atau risiko tersisa.
+
+Pernyataan kepatuhan tidak boleh didasarkan hanya pada checklist tanpa verifikasi bukti. Temuan MUST memiliki status dan tindak lanjut yang dapat ditelusuri.
+
+### 16.9 Pemeliharaan Dokumen
+
+Dokumentasi implementasi SHOULD ditinjau ketika platform minimum, dependency native, format data, permission, mekanisme update, atau proses distribusi berubah.
+
+Perubahan terhadap pedoman ini mengikuti tata kelola repositori dan aturan versioning yang berlaku. Proyek implementasi SHOULD mencatat versi pedoman yang digunakan sebagai acuan apabila kepatuhan perlu diaudit atau dibandingkan antarversi.
+
+Dokumentasi yang sudah tidak sesuai dengan implementasi MUST diperbarui atau ditandai sebagai usang agar tidak menjadi sumber keputusan teknis yang keliru.
 
 ## Referensi
 
@@ -1092,3 +1417,7 @@ Perbedaan perilaku dan batas dukungan Windows, macOS, dan Linux SHOULD dicatat d
 - freedesktop.org, [XDG Base Directory Specification](https://specifications.freedesktop.org/basedir-spec/latest/).
 - Unicode Consortium, [Unicode Standard Annex #29: Unicode Text Segmentation](https://www.unicode.org/reports/tr29/).
 - Unicode Consortium, [Common Locale Data Repository (CLDR)](https://cldr.unicode.org/).
+- Microsoft Learn, [MSIX documentation](https://learn.microsoft.com/en-us/windows/msix/).
+- Apple Developer, [Notarizing macOS software before distribution](https://developer.apple.com/documentation/security/notarizing_macos_software_before_distribution).
+- freedesktop.org, [AppStream Metadata Specification](https://www.freedesktop.org/software/appstream/docs/).
+- freedesktop.org, [XDG Autostart Specification](https://specifications.freedesktop.org/autostart-spec/latest/).
