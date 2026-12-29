@@ -1413,7 +1413,7 @@ Dokumentasi yang sudah tidak sesuai dengan implementasi MUST diperbarui atau dit
 - Microsoft Learn, [Develop accessible Windows apps](https://learn.microsoft.com/en-us/windows/apps/develop/accessibility).
 - Apple Developer, [Keychain Services](https://developer.apple.com/documentation/security/keychain-services).
 - Apple Developer, [Accessibility](https://developer.apple.com/accessibility/).
-- freedesktop.org, [XDG Desktop Portal](https://flatpak.github.io/xdg-desktop-portal/).
+- freedesktop.org, [XDG Desktop Portal documentation](https://flatpak.github.io/xdg-desktop-portal/docs/).
 - freedesktop.org, [XDG Base Directory Specification](https://specifications.freedesktop.org/basedir/latest/).
 - Unicode Consortium, [Unicode Standard Annex #29: Unicode Text Segmentation](https://www.unicode.org/reports/tr29/).
 - Unicode Consortium, [Common Locale Data Repository (CLDR)](https://cldr.unicode.org/).
