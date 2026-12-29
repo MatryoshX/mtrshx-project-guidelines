@@ -25,7 +25,7 @@ dapat memilih tingkat penerapan dan mencatat penyimpangan yang beralasan.
    sebagai acuan prinsip universal.
 4. Untuk implementasi aplikasi desktop native, gunakan [Native Desktop Implementation Guidelines](guidelines/native-desktop/NATIVE-DESKTOP-IMPLEMENTATION-GUIDELINES.md) sebagai acuan teknis lintas platform (Windows, macOS, dan Linux). Dokumen ini masih dalam pengembangan.
 5. Pilih tingkat penerapan yang sesuai dengan risiko dan ukuran proyek.
-5. Catat keputusan atau penyimpangan khusus proyek di dokumen acuan proyek itu sendiri.
+6. Catat keputusan atau penyimpangan khusus proyek di dokumen acuan proyek itu sendiri.
 
 ## Versi dan rilis
 
