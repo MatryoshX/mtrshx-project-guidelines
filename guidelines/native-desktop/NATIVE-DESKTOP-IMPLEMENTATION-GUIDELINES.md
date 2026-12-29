@@ -94,7 +94,7 @@ Pembaca diharapkan memahami dasar rekayasa perangkat lunak dan memiliki atau dap
 Istilah normatif digunakan untuk membedakan kewajiban dari rekomendasi dan pilihan implementasi. Maknanya mengikuti BCP 14, yaitu RFC 2119 dan RFC 8174:
 
 | Istilah | Padanan bahasa Indonesia | Makna |
-|---|---|
+|---|---|---|
 | MUST | Harus / wajib | Persyaratan yang wajib dipenuhi dalam cakupan penerapannya. |
 | MUST NOT | Tidak boleh | Larangan mutlak dalam cakupan penerapannya. |
 | SHOULD | Sebaiknya | Rekomendasi kuat. Penyimpangan memerlukan alasan yang dapat dipertanggungjawabkan dan pertimbangan dampak. |
