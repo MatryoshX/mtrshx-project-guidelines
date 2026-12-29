@@ -742,19 +742,324 @@ Jika format dapat digunakan lintas platform, implementasi MUST menghindari keter
 
 ## 9. Security and Privacy
 
-*Bagian ini akan dikembangkan.*
+Aplikasi desktop dapat mengakses data lokal, kredensial, perangkat, jaringan, dan layanan sistem dengan tingkat kewenangan yang berbeda. Keamanan harus menjadi bagian dari rancangan implementasi, bukan hanya pemeriksaan sebelum rilis.
+
+### 9.1 Model Ancaman dan Batas Kepercayaan
+
+Setiap proyek SHOULD menetapkan model ancaman yang sebanding dengan sensitivitas data dan kemampuan aplikasi. Model tersebut sekurang-kurangnya mengidentifikasi aset yang dilindungi, aktor atau sumber ancaman yang relevan, boundary kepercayaan, asumsi lingkungan, serta batas perlindungan aplikasi.
+
+Model ancaman SHOULD membedakan risiko yang dapat dikurangi oleh aplikasi dari risiko yang berada di luar kendalinya, misalnya perangkat yang telah sepenuhnya dikompromikan atau akses fisik oleh pihak yang memiliki hak setara. Klaim keamanan MUST sesuai dengan perlindungan yang benar-benar diterapkan.
+
+Semua data yang berasal dari file eksternal, proses lain, IPC, plugin, jaringan, atau konfigurasi yang dapat diubah pengguna MUST diperlakukan sebagai input yang tidak tepercaya.
+
+### 9.2 Least Privilege dan Hak Akses
+
+Aplikasi MUST berjalan dengan hak akses minimum yang diperlukan untuk fungsi yang sedang dijalankan. Hak administrator, root, elevated token, atau akses sistem luas MUST NOT diwajibkan untuk operasi biasa jika operasi tersebut dapat dilakukan dengan hak pengguna standar.
+
+Jika operasi tertentu memerlukan hak tambahan, aplikasi SHOULD meminta otorisasi hanya untuk operasi tersebut melalui mekanisme resmi OS. Aplikasi MUST menjelaskan tujuan akses dan menangani penolakan tanpa mencoba melewati keputusan pengguna atau kebijakan sistem.
+
+Komponen, helper process, service, dan plugin SHOULD memiliki hak akses yang dibatasi sesuai tugasnya. Aplikasi MUST NOT memberikan hak istimewa yang sama kepada seluruh komponen hanya demi kemudahan implementasi.
+
+### 9.3 Perlindungan Data dan Rahasia
+
+Data sensitif MUST dilindungi sesuai tingkat risiko selama penyimpanan, pemrosesan, pemindahan, dan penghapusan. Rahasia seperti password, token, private key, dan credential MUST NOT disimpan dalam source code, binary, log, crash report, atau konfigurasi publik.
+
+Jika OS menyediakan penyimpanan rahasia yang sesuai, aplikasi SHOULD menggunakannya, misalnya Windows Credential Manager/DPAPI, macOS Keychain, atau layanan secret yang tersedia pada lingkungan Linux. Implementasi MUST memeriksa ketersediaan dan perilaku layanan tersebut; tidak semua lingkungan Linux menyediakan backend secret yang sama.
+
+Jika aplikasi menerapkan enkripsi sendiri, algoritma, parameter, pengelolaan kunci, autentikasi, dan format data MUST ditentukan melalui rancangan keamanan yang dapat ditinjau. Aplikasi MUST NOT membuat algoritma kriptografi sendiri atau menganggap encoding sebagai enkripsi.
+
+Kunci enkripsi MUST dipisahkan dari data yang dilindunginya sejauh arsitektur memungkinkan. Kunci dan plaintext sensitif SHOULD memiliki masa hidup minimum di memori. Aplikasi SHOULD menghindari salinan data rahasia yang tidak diperlukan, dengan memahami bahwa penghapusan memori secara aman tidak selalu dapat dijamin oleh runtime, sistem operasi, atau perangkat keras.
+
+### 9.4 IPC dan Komunikasi Antarproses
+
+Jika aplikasi menggunakan inter-process communication (IPC), setiap endpoint MUST memiliki aturan autentikasi, otorisasi, validasi pesan, dan batas ukuran data yang jelas.
+
+Aplikasi MUST memverifikasi identitas atau hak akses pihak yang dapat menghubungi endpoint lokal apabila mekanisme platform mendukungnya. Nama pipe, socket, port lokal, atau identifier proses tidak boleh dianggap sebagai bukti autentikasi dengan sendirinya.
+
+IPC SHOULD hanya mengekspos operasi yang diperlukan. Pesan MUST divalidasi terhadap skema dan state operasi yang diizinkan. Aplikasi MUST menangani koneksi terputus, pesan berulang, urutan pesan yang tidak valid, dan permintaan yang kedaluwarsa.
+
+### 9.5 Izin, Consent, dan Sandbox
+
+Aplikasi MUST mengikuti permission model, entitlement, sandbox, dan kebijakan privasi platform yang digunakan. Aplikasi MUST NOT mencoba menghindari prompt izin, sandbox, atau pembatasan OS.
+
+Permintaan izin SHOULD dilakukan ketika fitur terkait digunakan dan konteksnya dapat dijelaskan. Jika izin ditolak atau dicabut, aplikasi MUST menonaktifkan kemampuan yang bergantung pada izin tersebut dan memberikan penjelasan yang sesuai.
+
+**Windows:** implementasi SHOULD memanfaatkan capability dan permission model yang relevan dengan jenis aplikasi serta API yang digunakan. Jangan mengasumsikan aplikasi desktop klasik dan aplikasi yang berjalan dalam konteks terisolasi memiliki model izin yang identik.
+
+**macOS:** aplikasi yang didistribusikan dengan sandbox atau entitlement MUST mendeklarasikan akses yang diperlukan dan menggunakan mekanisme akses yang ditetapkan platform. Akses file yang diberikan pengguna atau security-scoped resource harus dikelola sesuai masa hidup dan ketentuan API.
+
+**Linux:** aplikasi SHOULD mematuhi batas akses dari sandbox atau portal yang digunakan, misalnya XDG Desktop Portal. Ketersediaan portal dan backend dapat berbeda antar-desktop environment; aplikasi MUST menyediakan penanganan kegagalan yang jelas.
+
+### 9.6 Penyimpanan, Transfer, dan Penghapusan Data
+
+Data lokal MUST ditempatkan pada lokasi yang sesuai dengan sensitivitasnya dan permission OS. File sementara, cache, backup, database, dan log yang memuat data sensitif MUST mendapat perlindungan yang sepadan dengan data asal.
+
+Jika data dikirim melalui jaringan, aplikasi MUST menggunakan protokol dan konfigurasi keamanan yang sesuai, memvalidasi identitas endpoint, dan menghindari pengiriman data yang tidak diperlukan. Validasi sertifikat atau mekanisme autentikasi MUST NOT dinonaktifkan untuk mengatasi masalah koneksi.
+
+Fitur ekspor, backup, sinkronisasi, atau berbagi data SHOULD menjelaskan data yang akan dipindahkan dan tujuan pemindahannya. Penghapusan data MUST mengikuti kebijakan retensi yang terdokumentasi. Aplikasi MUST NOT menjanjikan secure deletion apabila media penyimpanan atau filesystem tidak memberikan jaminan tersebut.
+
+### 9.7 Logging, Telemetry, dan Crash Data
+
+Log dan diagnostik MUST tidak memuat password, token, private key, isi dokumen privat, atau data pribadi yang tidak diperlukan. Data yang berpotensi sensitif SHOULD disamarkan, dipotong, atau dikecualikan sebelum dicatat.
+
+Telemetry atau pelaporan crash ke pihak eksternal bersifat conditional. Jika digunakan, aplikasi MUST menjelaskan tujuan, kategori data, penerima, dan kontrol pengguna yang tersedia. Pengumpulan data yang tidak diperlukan untuk fungsi atau keamanan produk SHOULD dihindari.
+
+Crash dump dapat memuat isi memori proses. Aplikasi SHOULD membatasi akses dan retensinya serta tidak mengunggahnya secara otomatis tanpa dasar dan transparansi yang sesuai.
+
+### 9.8 Pembaruan Keamanan dan Komponen Pihak Ketiga
+
+Aplikasi MUST memiliki jalur untuk menangani kerentanan pada kode, native dependency, runtime, dan komponen yang dikemas. Komponen yang tidak lagi menerima pembaruan keamanan SHOULD diganti atau diisolasi dengan mitigasi yang dapat dijelaskan.
+
+Pemeriksaan integritas artefak, penandatanganan, dan verifikasi sumber distribusi SHOULD digunakan sesuai kemampuan platform. Detail proses dependency management dan supply-chain checks yang bersifat umum mengikuti Coding and Git Guidelines; bagian ini menekankan dampak keamanan khusus aplikasi desktop.
+
+### 9.9 Peninjauan Keamanan
+
+Perubahan yang menyentuh autentikasi, otorisasi, penyimpanan rahasia, IPC, akses file, jaringan, permission, atau mekanisme update SHOULD mendapat peninjauan keamanan sebelum dirilis.
+
+Temuan keamanan MUST dicatat dengan tingkat dampak, cakupan versi, mitigasi, dan status perbaikannya. Aplikasi MUST NOT mengklaim telah aman hanya karena tidak ditemukan masalah dalam satu jenis pengujian.
 
 ## 10. Performance and Resource Management
 
-*Bagian ini akan dikembangkan.*
+Performa aplikasi desktop dipengaruhi oleh respons UI, proses latar belakang, akses penyimpanan, penggunaan CPU/GPU, memori, dan karakteristik perangkat. Pengelolaan performa harus didasarkan pada pengukuran di lingkungan yang mewakili target dukungan.
+
+### 10.1 Sasaran dan Anggaran Performa
+
+Proyek SHOULD menetapkan sasaran performa untuk alur yang penting, misalnya waktu startup, waktu respons interaksi, pemuatan dokumen, pencarian, ekspor, atau pemulihan sesi.
+
+Sasaran SHOULD dinyatakan dengan kondisi pengukuran yang jelas, termasuk kelas perangkat, ukuran data, versi build, dan metode pengukuran. Angka dari satu mesin pengembang MUST NOT dianggap mewakili seluruh konfigurasi yang didukung.
+
+Jika performa merupakan persyaratan produk, proyek SHOULD menetapkan anggaran untuk waktu respons, penggunaan memori, CPU, GPU, disk, dan aktivitas background yang relevan.
+
+### 10.2 Responsivitas UI
+
+Operasi yang berpotensi memblokir event loop atau UI thread MUST dijalankan di luar jalur interaksi utama melalui mekanisme asynchronous atau worker yang sesuai.
+
+Aplikasi SHOULD memecah pekerjaan panjang menjadi unit yang dapat dijadwalkan, dibatalkan, atau dilaporkan progresnya. Pengiriman hasil ke UI MUST memperhatikan masa hidup jendela dan state aplikasi; hasil dari pekerjaan yang telah dibatalkan atau tidak lagi relevan MUST NOT diterapkan.
+
+Aplikasi MUST menghindari busy-waiting, polling berfrekuensi tinggi tanpa kebutuhan, dan operasi sinkron yang dapat menahan interaksi dalam waktu tidak wajar.
+
+### 10.3 CPU, GPU, dan Aktivitas Background
+
+Pekerjaan background MUST memiliki alasan, prioritas, dan kondisi penghentian yang jelas. Aplikasi SHOULD mengurangi frekuensi atau menghentikan pekerjaan yang tidak penting ketika tidak aktif, berada pada daya baterai, atau tidak sedang digunakan, sejauh kebijakan produk dan OS memungkinkan.
+
+Penggunaan GPU SHOULD sebanding dengan kebutuhan fitur. Aplikasi MUST NOT mengasumsikan akselerasi GPU selalu tersedia atau selalu lebih efisien daripada pemrosesan CPU.
+
+Aplikasi SHOULD mempertimbangkan pembatasan daya, thermal throttling, dan variasi kemampuan perangkat. Pekerjaan yang dapat ditunda SHOULD tidak mengganggu operasi foreground yang lebih penting.
+
+### 10.4 Memori dan Siklus Hidup Resource
+
+Resource seperti buffer, image, cache, handle, koneksi, thread, dan objek native MUST memiliki aturan kepemilikan serta pelepasan yang jelas. Resource yang tidak lagi diperlukan SHOULD segera dilepaskan atau dikembalikan ke pool yang memiliki batas.
+
+Cache MUST memiliki kebijakan ukuran, masa berlaku, dan invalidasi. Cache yang dapat tumbuh tanpa batas MUST NOT digunakan. Jika alokasi gagal atau tekanan memori terdeteksi, aplikasi SHOULD mengurangi cache atau menurunkan kualitas pekerjaan non-esensial sebelum fungsi inti terganggu.
+
+Aplikasi MUST menangani data besar secara bertahap atau streaming jika memuat seluruh data ke memori tidak diperlukan. Ukuran input, hasil, dan buffer SHOULD dibatasi sesuai kebutuhan produk.
+
+### 10.5 I/O dan Akses Penyimpanan
+
+Operasi file, database, dan jaringan yang dapat berlangsung lama SHOULD dilakukan secara asynchronous atau di luar UI thread. Aplikasi SHOULD menggabungkan operasi kecil jika overhead I/O menjadi bottleneck, tetapi MUST tetap menjaga konsistensi dan ketahanan data.
+
+Aplikasi MUST menghindari penulisan berulang yang tidak diperlukan, terutama pada media dengan karakteristik performa atau daya tahan terbatas. Penggunaan batching, buffering, dan caching harus mempertimbangkan risiko kehilangan data ketika proses berhenti.
+
+Performa storage SHOULD diuji pada perangkat dan filesystem yang termasuk target, bukan hanya pada SSD lokal pengembang.
+
+### 10.6 Startup, Shutdown, dan Pemulihan
+
+Startup SHOULD memuat komponen minimum yang diperlukan untuk menyediakan fungsi inti. Pekerjaan tambahan dapat ditunda jika tidak mengubah status kesiapan yang dijanjikan kepada pengguna.
+
+Shutdown MUST tidak menunggu pekerjaan non-esensial tanpa batas. Pekerjaan penting harus memiliki batas waktu dan strategi penyelesaian, pembatalan, atau pemulihan yang sesuai.
+
+Pemulihan setelah crash atau sesi terputus SHOULD meminimalkan pekerjaan ulang yang tidak diperlukan tanpa mengorbankan integritas data. Strategi tersebut harus mempertimbangkan biaya CPU, I/O, dan ukuran state yang disimpan.
+
+### 10.7 Profiling dan Pengukuran
+
+Optimasi SHOULD didasarkan pada profiling atau pengukuran yang dapat diulang. Proyek SHOULD membedakan pengukuran debug dan release karena instrumentation, optimasi compiler, serta konfigurasi runtime dapat mengubah hasil.
+
+Pengukuran performa SHOULD mencatat:
+- Versi aplikasi dan konfigurasi build.
+- OS, arsitektur, dan kelas perangkat.
+- Kondisi awal, ukuran data, dan langkah pengujian.
+- Metrik yang diamati dan alat yang digunakan.
+- Variasi hasil serta batasan pengukuran.
+
+Aplikasi MUST NOT mengklaim peningkatan performa berdasarkan kesan subjektif saja apabila klaim tersebut digunakan untuk membenarkan perubahan teknis yang berdampak luas.
+
+### 10.8 Benchmark dan Regresi Performa
+
+Jika performa merupakan bagian penting dari kualitas produk, proyek SHOULD memiliki benchmark atau tes performa untuk jalur kritis. Benchmark MUST memiliki input dan kondisi yang cukup konsisten agar hasil antarversi dapat dibandingkan.
+
+Ambang regresi SHOULD mempertimbangkan variasi alami antar-runner dan perangkat. Tes performa yang tidak stabil MUST ditandai dan dianalisis, bukan digunakan sebagai satu-satunya dasar untuk memblokir rilis tanpa investigasi.
+
+### 10.9 Degradasi yang Terkendali
+
+Ketika resource terbatas atau kemampuan perangkat tidak tersedia, aplikasi SHOULD mempertahankan fungsi inti dengan mengurangi pekerjaan atau fitur non-esensial secara aman.
+
+Aplikasi MUST memberikan kegagalan yang dapat dipahami ketika operasi tidak dapat diselesaikan karena keterbatasan resource. Aplikasi MUST NOT membuang atau merusak data untuk mempertahankan tampilan responsif.
+
+Fallback performa tidak boleh menurunkan kontrol keamanan, validasi, atau integritas data.
 
 ## 11. Accessibility and Internationalization
 
-*Bagian ini akan dikembangkan.*
+Aplikasi desktop harus dapat digunakan melalui teknologi bantu dan konfigurasi aksesibilitas sistem operasi. Aplikasi juga harus menangani bahasa, format regional, dan teks Unicode tanpa mengasumsikan satu locale atau arah penulisan.
+
+### 11.1 Integrasi Accessibility API
+
+Komponen antarmuka MUST mengekspos informasi semantik melalui accessibility API yang didukung toolkit dan platform. Informasi tersebut SHOULD mencakup role, name, value, state, hubungan antar elemen, dan aksi yang tersedia sesuai jenis kontrol.
+
+Kontrol khusus atau custom-drawn MUST menyediakan representasi aksesibilitas yang setara apabila kontrol tersebut menyampaikan informasi atau menerima input. Elemen dekoratif SHOULD dikecualikan dari accessibility tree jika tidak memberi informasi atau fungsi.
+
+Implementasi MUST tidak mengandalkan tampilan visual saja untuk menyampaikan status, instruksi, atau hasil operasi.
+
+### 11.2 Keyboard, Fokus, dan Teknologi Bantu
+
+Fungsi inti SHOULD dapat diakses melalui keyboard tanpa memerlukan pointer. Urutan fokus MUST logis dan dapat diprediksi, dan indikator fokus MUST tetap tersedia sesuai kemampuan toolkit.
+
+Aplikasi SHOULD diuji dengan screen reader yang relevan pada platform target. Perubahan state penting, validasi, progres, dan hasil operasi SHOULD diumumkan melalui mekanisme aksesibilitas yang sesuai tanpa menghasilkan pengumuman berlebihan.
+
+Custom control MUST mendukung operasi dan state aksesibilitas yang setara dengan kontrol native yang digantikannya. Aplikasi MUST NOT menghapus atau menyembunyikan fokus secara visual maupun semantik sehingga pengguna keyboard kehilangan konteks.
+
+### 11.3 Tampilan dan Preferensi Aksesibilitas OS
+
+Aplikasi SHOULD menghormati preferensi sistem yang relevan, termasuk high contrast atau increased contrast, ukuran teks, scaling, reduced motion, dan tema terang/gelap apabila didukung toolkit.
+
+Informasi penting MUST tidak disampaikan hanya melalui warna, animasi, suara, atau posisi. Jika animasi tidak esensial, aplikasi SHOULD mengurangi atau menonaktifkannya ketika preferensi reduced motion aktif.
+
+Teks dan kontrol MUST tetap dapat digunakan pada tingkat scaling yang didukung. Aplikasi SHOULD menguji layout pada beberapa skala tampilan dan ukuran teks, termasuk kondisi ketika label atau konten menjadi lebih panjang.
+
+### 11.4 Semantik dan Struktur Konten
+
+Judul, label, instruksi, tabel, daftar, dan status MUST memiliki struktur semantik yang sesuai. Label aksesibilitas SHOULD menjelaskan tujuan kontrol secara ringkas dan tidak boleh bergantung pada placeholder yang hilang ketika pengguna mulai mengetik.
+
+Kontrol yang berhubungan SHOULD memiliki relasi semantik yang dapat dikenali teknologi bantu. Pesan error dan validasi SHOULD dikaitkan dengan input terkait dan tersedia melalui mekanisme aksesibilitas.
+
+### 11.5 Unicode dan Pemrosesan Teks
+
+Aplikasi MUST mendukung Unicode untuk konten teks yang disimpan, diproses, atau ditampilkan, kecuali format interoperabilitas tertentu menetapkan batas yang terdokumentasi.
+
+Implementasi MUST mempertimbangkan bahwa satu karakter yang terlihat dapat terdiri dari beberapa code point atau grapheme cluster. Operasi pemotongan, penghitungan panjang, selection, cursor movement, dan validasi teks SHOULD menggunakan abstraksi teks yang sesuai, bukan mengasumsikan satu byte atau satu code unit sama dengan satu karakter.
+
+Aplikasi SHOULD menangani normalization dan case folding sesuai kebutuhan pencarian atau perbandingan, tanpa mengubah data asli secara diam-diam.
+
+### 11.6 Locale dan Format Regional
+
+Format tanggal, waktu, angka, mata uang, dan satuan SHOULD mengikuti locale pengguna atau preferensi aplikasi yang dinyatakan secara eksplisit. Aplikasi MUST NOT mengasumsikan format regional tertentu untuk parsing data eksternal atau protokol.
+
+Data yang disimpan untuk pertukaran atau pemrosesan MUST menggunakan format yang stabil dan terdokumentasi, bukan representasi tampilan yang bergantung pada locale. Zona waktu dan ambiguitas waktu lokal MUST ditangani secara eksplisit jika relevan.
+
+Jika pengguna dapat mengubah locale saat aplikasi berjalan, aplikasi SHOULD memperbarui teks dan format yang bergantung pada locale tanpa merusak data atau state yang sedang diedit.
+
+### 11.7 Terjemahan dan Resource Bahasa
+
+Teks yang ditampilkan kepada pengguna SHOULD dipisahkan dari logika program agar dapat diterjemahkan dan dipelihara. String yang dapat diterjemahkan MUST memiliki konteks yang cukup agar maknanya tidak ambigu.
+
+Implementasi MUST memperhitungkan pluralization, gender atau bentuk gramatikal jika relevan, placeholder, dan urutan kata yang dapat berubah antarbahasa. Teks yang digabung melalui konkatenasi fragmen SHOULD dihindari jika struktur kalimat dapat berbeda menurut bahasa.
+
+Jika resource terjemahan tidak tersedia, aplikasi MUST memiliki fallback yang ditentukan dan tidak menampilkan identifier internal sebagai teks pengguna tanpa alasan.
+
+### 11.8 Right-to-Left dan Teks Campuran
+
+Jika bahasa right-to-left (RTL) termasuk dalam target, aplikasi MUST mendukung arah teks dan layout yang sesuai. Implementasi SHOULD menggunakan mekanisme bidirectional text dari toolkit atau platform, bukan membalik string secara manual.
+
+Konten campuran RTL dan left-to-right MUST diuji untuk memastikan tanda baca, angka, path, identifier, dan teks teknis tetap terbaca. Arah layout dan arah teks tidak selalu identik dan harus ditangani sesuai konteks.
+
+### 11.9 Pengujian Aksesibilitas dan Lokalisasi
+
+Pengujian SHOULD mencakup keyboard-only, screen reader, scaling, high contrast, reduced motion, serta locale dan bahasa yang menjadi target produk.
+
+Proyek SHOULD menguji string panjang, teks dengan aksen dan combining marks, karakter non-Latin, emoji jika didukung, input IME, serta RTL bila relevan.
+
+Pemeriksaan otomatis dapat membantu menemukan masalah semantik atau kontras, tetapi MUST NOT dianggap menggantikan pengujian manual dengan teknologi bantu pada platform yang didukung. Temuan aksesibilitas dan lokalisasi SHOULD dicatat sebagai masalah kualitas yang dapat ditindaklanjuti.
 
 ## 12. Operating System Integration
 
-*Bagian ini akan dikembangkan.*
+Integrasi OS memungkinkan aplikasi menjadi bagian dari lingkungan desktop tanpa mengambil alih kendali sistem atau mengganggu aplikasi lain. Fitur integrasi harus bersifat eksplisit, dapat diprediksi, dan sesuai dengan kemampuan platform.
+
+### 12.1 Prinsip Integrasi Sistem
+
+Aplikasi SHOULD menggunakan mekanisme resmi OS atau toolkit yang didukung untuk integrasi sistem. Implementasi MUST memeriksa ketersediaan fitur dan menangani kegagalan atau penolakan dari OS.
+
+Integrasi MUST dibatasi pada kebutuhan produk. Aplikasi MUST NOT mengubah pengaturan sistem, mendaftarkan komponen startup, atau mengambil alih asosiasi file tanpa alasan fitur yang jelas dan mekanisme persetujuan yang sesuai.
+
+Perilaku khusus platform SHOULD diisolasi pada adapter atau modul integrasi dan didokumentasikan bersama batas kompatibilitasnya.
+
+### 12.2 Menu Aplikasi dan Menu Kontekstual
+
+Jika platform menyediakan menu aplikasi atau menu sistem, aplikasi SHOULD mengikuti model menu dan shortcut yang lazim pada platform tersebut.
+
+**Windows:** integrasi dapat mencakup menu jendela, system menu, dan menu konteks shell apabila fitur produk memerlukannya.
+
+**macOS:** aplikasi SHOULD mengikuti model menu bar aplikasi dan menu standar yang disediakan AppKit atau toolkit.
+
+**Linux:** aplikasi SHOULD mengikuti kemampuan toolkit dan desktop environment; menu global atau integrasi shell tertentu tidak boleh diasumsikan tersedia pada semua lingkungan.
+
+Menu kontekstual yang ditambahkan ke shell MUST dibatasi pada jenis file atau objek yang relevan dan MUST NOT mengubah file tanpa tindakan pengguna.
+
+### 12.3 Notifikasi Desktop
+
+Jika notifikasi digunakan, aplikasi MUST mengirimkannya melalui mekanisme platform yang didukung dan menghormati pengaturan notifikasi pengguna.
+
+Notifikasi SHOULD berisi informasi minimum yang diperlukan. Data sensitif MUST NOT ditampilkan pada notifikasi kecuali pengguna secara eksplisit mengaktifkan perilaku tersebut dan platform menyediakan kontrol yang sesuai.
+
+Aplikasi MUST menangani kondisi notifikasi dinonaktifkan, ditunda, atau tidak tersedia. Notifikasi MUST NOT menjadi satu-satunya cara menyampaikan informasi yang penting untuk menyelesaikan operasi.
+
+### 12.4 System Tray, Menu Bar, dan Dock
+
+Fitur tray, status area, menu bar, atau dock integration bersifat conditional dan hanya boleh digunakan jika sesuai dengan fungsi produk serta dukungan platform.
+
+Aplikasi MUST menyediakan jalur yang jelas untuk membuka kembali jendela atau mengakhiri proses jika aplikasi tetap berjalan setelah jendela ditutup. Ikon dan aksi sistem SHOULD memiliki label atau semantik aksesibilitas yang memadai.
+
+Aplikasi MUST NOT mengasumsikan system tray tersedia atau terlihat pada semua desktop environment Linux. Pada macOS, integrasi menu bar atau status item harus mengikuti model aplikasi dan API platform. Pada Windows, aplikasi SHOULD mempertimbangkan perilaku notification area dan kebijakan visibilitas ikon.
+
+### 12.5 Asosiasi File dan Protokol
+
+Jika aplikasi mendaftarkan file association atau custom URI scheme, pendaftaran MUST dilakukan melalui mekanisme instalasi atau registrasi OS yang didukung.
+
+Aplikasi MUST memvalidasi path, URI, argumen, dan data yang diterima dari shell sebelum memprosesnya. File atau protokol yang dibuka melalui asosiasi MUST diperlakukan sebagai input eksternal yang tidak tepercaya.
+
+Aplikasi SHOULD mendukung pembukaan dokumen pada instance yang sudah berjalan jika kebijakan instance mengizinkannya. Perilaku tersebut harus mengikuti aturan IPC dan lifecycle pada bagian terkait.
+
+Pendaftaran asosiasi MUST dapat diperbarui atau dilepas secara benar ketika instalasi diubah atau aplikasi dihapus, sesuai kemampuan package manager dan OS.
+
+### 12.6 Launch at Login dan Background Service
+
+Peluncuran otomatis saat login atau pemasangan background service hanya boleh digunakan jika merupakan kebutuhan produk yang jelas. Fitur tersebut MUST transparan dan menyediakan cara yang didukung untuk menonaktifkannya.
+
+Aplikasi MUST NOT memasang service dengan hak istimewa atau membuat mekanisme persistensi tersembunyi. Jika service diperlukan, proyek MUST menjelaskan tujuan, hak akses, masa hidup, komunikasi, dan prosedur uninstall-nya.
+
+**Windows:** gunakan mekanisme startup atau service yang didukung dan jangan mengasumsikan aplikasi memiliki hak untuk memasang service.
+
+**macOS:** gunakan mekanisme login item atau service yang direkomendasikan untuk versi macOS yang didukung dan patuhi persyaratan signing serta entitlement.
+
+**Linux:** integrasi autostart SHOULD mengikuti spesifikasi desktop yang relevan. Service tingkat sistem dan user service harus dibedakan; aplikasi tidak boleh memasang service sistem secara diam-diam.
+
+### 12.7 Power, Session, dan Peristiwa Sistem
+
+Jika aplikasi melakukan pekerjaan panjang atau mengelola data penting, aplikasi SHOULD mempertimbangkan peristiwa suspend, resume, lock, logout, shutdown, dan perubahan daya yang tersedia pada platform.
+
+Aplikasi MUST tidak mengasumsikan bahwa proses akan selalu mendapat kesempatan menyelesaikan pekerjaan sebelum sistem shutdown atau suspend. Operasi penting harus memiliki strategi persistence dan pemulihan yang sesuai.
+
+Permintaan untuk mencegah sleep atau mempertahankan aktivitas sistem MUST dibatasi pada durasi dan kebutuhan yang jelas. Aplikasi MUST melepaskan permintaan tersebut ketika tidak lagi diperlukan.
+
+### 12.8 Integrasi Shell dan File Manager
+
+Integrasi dengan file manager dapat mencakup context menu, thumbnail, preview, ikon file, atau tindakan khusus. Fitur tersebut SHOULD hanya ditambahkan apabila meningkatkan alur kerja yang memang didukung produk.
+
+Komponen shell extension atau helper yang berjalan terpisah MUST memiliki batas proses, versi, dan kompatibilitas yang jelas. Kegagalan komponen tambahan MUST NOT membuat fungsi inti aplikasi tidak dapat digunakan kecuali integrasi tersebut memang merupakan prasyarat fungsi inti.
+
+### 12.9 Clipboard, Browser, dan Aplikasi Eksternal
+
+Jika aplikasi membuka browser, menjalankan aplikasi eksternal, atau mengirim data ke aplikasi lain, tujuan dan data yang dikirim MUST ditentukan secara eksplisit. Aplikasi SHOULD menggunakan API pembukaan URL atau dokumen yang disediakan OS, bukan membangun perintah shell dari input pengguna.
+
+Aplikasi MUST mencegah command injection dan penyalahgunaan URI handler. Input pengguna MUST NOT digabungkan ke command line tanpa pemisahan argumen dan validasi yang sesuai.
+
+Aturan validasi clipboard dan drag-and-drop tetap mengikuti bagian Input Handling and Interaction; bagian ini hanya mengatur integrasi dengan aplikasi atau handler eksternal.
+
+### 12.10 Kegagalan Integrasi dan Fallback
+
+Kegagalan integrasi OS MUST ditangani tanpa membuat aplikasi crash atau masuk ke state yang tidak konsisten. Aplikasi SHOULD menyediakan fallback yang aman apabila fitur bersifat tambahan.
+
+Fallback MUST NOT melewati permission, sandbox, atau kontrol keamanan OS. Jika tidak ada alternatif yang aman, aplikasi MUST menyatakan fitur tidak tersedia dan menjelaskan dampaknya terhadap operasi yang diminta.
+
+Perbedaan perilaku dan batas dukungan Windows, macOS, dan Linux SHOULD dicatat dalam dokumentasi teknis serta diuji pada lingkungan yang dinyatakan didukung.
 
 ## 13. Packaging, Distribution, and Installation
 
@@ -779,3 +1084,11 @@ Jika format dapat digunakan lintas platform, implementasi MUST menghindari keter
 - Microsoft Learn, [Windows App SDK documentation](https://learn.microsoft.com/en-us/windows/apps/windows-app-sdk/).
 - Apple Developer, [AppKit](https://developer.apple.com/documentation/appkit).
 - freedesktop.org, [Desktop Entry Specification](https://specifications.freedesktop.org/desktop-entry/latest/).
+- Microsoft Learn, [Windows app security](https://learn.microsoft.com/en-us/windows/apps/security/).
+- Microsoft Learn, [UI Automation overview](https://learn.microsoft.com/en-us/dotnet/framework/ui-automation/ui-automation-overview).
+- Apple Developer, [Keychain Services](https://developer.apple.com/documentation/security/keychain_services).
+- Apple Developer, [Accessibility](https://developer.apple.com/accessibility/).
+- freedesktop.org, [XDG Desktop Portal](https://flatpak.github.io/xdg-desktop-portal/).
+- freedesktop.org, [XDG Base Directory Specification](https://specifications.freedesktop.org/basedir-spec/latest/).
+- Unicode Consortium, [Unicode Standard Annex #29: Unicode Text Segmentation](https://www.unicode.org/reports/tr29/).
+- Unicode Consortium, [Common Locale Data Repository (CLDR)](https://cldr.unicode.org/).
