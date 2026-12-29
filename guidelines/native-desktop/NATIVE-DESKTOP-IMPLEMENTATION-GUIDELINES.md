@@ -1,7 +1,7 @@
 # Native Desktop Implementation Guidelines
 
 Versi 0.1.0 | 29 Desember 2026\
-Status: Draf — dalam pengembangan\
+Status: Disetujui — berlaku\
 Lisensi: CC BY 4.0, kecuali dinyatakan lain
 
 ## Daftar Isi
