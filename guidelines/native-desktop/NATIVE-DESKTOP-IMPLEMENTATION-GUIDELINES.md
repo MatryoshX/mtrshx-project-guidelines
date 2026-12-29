@@ -396,19 +396,349 @@ Arsitektur MUST cukup jelas untuk mendukung perubahan dan pengujian, tetapi SHOU
 
 ## 5. Application Lifecycle and State Management
 
-*Bagian ini akan dikembangkan.*
+Aplikasi desktop harus mengelola masa hidup proses, jendela, layanan, dan data sebagai rangkaian keadaan yang terkoordinasi. Aplikasi tidak boleh mengasumsikan bahwa proses selalu berjalan tanpa gangguan atau bahwa pengguna selalu menutup aplikasi melalui satu jalur normal.
+
+### 5.1 Model Siklus Hidup Aplikasi
+
+Proyek MUST mendefinisikan keadaan utama siklus hidup aplikasi dan transisi yang diizinkan. Model dapat berbeda menurut framework dan OS, tetapi sekurang-kurangnya harus membedakan:
+
+- **Starting:** proses dimulai dan dependensi awal sedang disiapkan.
+- **Ready/Running:** aplikasi siap menerima pekerjaan dan interaksi.
+- **Suspending/Background:** aplikasi atau sebagian fiturnya tidak aktif di foreground, jika konsep ini berlaku pada platform.
+- **Shutting down:** aplikasi sedang menyelesaikan atau membatalkan pekerjaan dan melepaskan resource.
+- **Terminated/Failed:** proses telah berakhir, baik secara normal maupun karena kegagalan.
+
+Transisi keadaan MUST memiliki pemilik dan aturan yang jelas. Aplikasi MUST NOT menerima operasi yang membutuhkan layanan wajib sebelum inisialisasi layanan tersebut selesai.
+
+### 5.2 Startup dan Inisialisasi
+
+Urutan startup SHOULD memisahkan pekerjaan minimum yang diperlukan untuk menampilkan jendela utama dari pekerjaan tambahan yang dapat dilakukan setelah aplikasi siap.
+
+Startup MUST:
+
+- Memvalidasi konfigurasi dan dependensi wajib sebelum digunakan.
+- Menangani kegagalan inisialisasi tanpa meninggalkan state setengah siap.
+- Menghindari pemblokiran UI thread oleh operasi I/O atau pekerjaan berat.
+- Menyediakan pesan atau diagnostik yang dapat ditindaklanjuti ketika startup gagal.
+- Memastikan resource yang telah dibuat dibersihkan jika tahap berikutnya gagal.
+
+Pekerjaan startup yang tidak wajib SHOULD ditunda atau dijalankan secara asynchronous. Aplikasi MUST NOT melaporkan status siap jika fungsi inti belum dapat dijalankan dengan aman.
+
+### 5.3 Shutdown dan Terminasi
+
+Aplikasi MUST memiliki prosedur shutdown yang terdefinisi untuk menutup layanan, menyelesaikan atau membatalkan pekerjaan, menyimpan state yang memang harus dipertahankan, dan melepaskan resource.
+
+Prosedur shutdown SHOULD:
+
+- Mencegah pekerjaan baru dimulai setelah shutdown dimulai.
+- Membatalkan pekerjaan yang aman untuk dibatalkan.
+- Memberi kesempatan terbatas pada operasi penting untuk menyelesaikan atau melakukan rollback.
+- Menutup koneksi, handle, file, dan resource native sesuai ownership.
+- Menghindari deadlock atau penantian tanpa batas.
+
+Aplikasi MUST NOT mengandalkan callback shutdown sebagai satu-satunya mekanisme menjaga integritas data. Sistem operasi dapat menghentikan proses secara paksa, mengalami crash, atau kehilangan daya. Data penting harus dilindungi melalui strategi persistence yang tahan terhadap penghentian tak terduga.
+
+### 5.4 Perilaku saat Aplikasi Tidak Aktif
+
+Aplikasi SHOULD membedakan antara jendela yang tidak aktif, aplikasi yang berada di background, dan proses yang benar-benar dihentikan. Ketiganya tidak selalu memiliki arti yang sama pada setiap OS.
+
+Ketika aplikasi kehilangan fokus atau berpindah ke background, aplikasi MUST mempertahankan konsistensi state. Pekerjaan yang boleh tetap berjalan harus ditentukan berdasarkan kebutuhan produk, kebijakan platform, penggunaan resource, dan ekspektasi pengguna.
+
+Aplikasi MUST NOT menganggap bahwa timer, callback, atau pekerjaan background akan selalu berjalan tepat waktu ketika aplikasi tidak aktif. Mekanisme yang sensitif terhadap waktu harus memeriksa ulang kondisi aktual saat kembali aktif.
+
+### 5.5 Pemulihan State dan Sesi
+
+Aplikasi MAY menyediakan pemulihan sesi, misalnya memulihkan dokumen, tab, jendela, atau konteks kerja sebelumnya. Jika disediakan, data sesi MUST dibedakan dari data domain utama dan harus memiliki versi atau mekanisme validasi.
+
+Pemulihan sesi SHOULD:
+
+- Memvalidasi data sebelum digunakan.
+- Menangani file atau resource yang sudah tidak tersedia.
+- Menghindari pemulihan state yang tidak aman atau kedaluwarsa.
+- Menyediakan jalur pemulihan yang tidak menghalangi startup apabila data sesi rusak.
+- Menghormati pilihan pengguna untuk memulai sesi baru apabila relevan.
+
+Aplikasi MUST NOT menyimpan rahasia atau data sensitif ke dalam state sesi tanpa perlindungan yang sesuai. Pemulihan sesi tidak boleh dianggap sebagai pengganti mekanisme backup atau penyimpanan data utama.
+
+### 5.6 State yang Konsisten
+
+State aplikasi MUST memiliki definisi, pemilik, dan aturan transisi yang dapat ditelusuri. Perubahan state yang saling terkait SHOULD dilakukan secara atomik atau melalui mekanisme yang menjaga konsistensi.
+
+Aplikasi SHOULD membedakan:
+
+- State sementara untuk presentasi.
+- State proses yang hidup selama use case berjalan.
+- State sesi yang dapat dipulihkan.
+- Data persisten yang menjadi sumber kebenaran.
+- State layanan atau koneksi yang bergantung pada lingkungan.
+
+Jika state disimpan pada beberapa lokasi, proyek MUST menetapkan sumber kebenaran dan aturan sinkronisasinya. Konflik atau kegagalan sinkronisasi MUST ditangani secara eksplisit, bukan diselesaikan dengan memilih nilai secara diam-diam.
+
+### 5.7 Single Instance dan Multiple Instance
+
+Kebijakan jumlah instance MUST ditentukan berdasarkan kebutuhan produk. Aplikasi MAY mengizinkan beberapa proses, membatasi satu instance, atau menggunakan model campuran berdasarkan jenis dokumen atau operasi.
+
+Jika aplikasi menerapkan single-instance behavior, implementasi MUST menangani kondisi ketika instance utama belum siap, sedang shutdown, atau tidak dapat dihubungi. Permintaan dari instance kedua MUST ditransfer melalui mekanisme IPC yang tervalidasi dan tidak boleh membuka akses tidak sah ke data atau kemampuan aplikasi.
+
+Jika multiple instance didukung, aplikasi SHOULD mempertimbangkan konflik akses ke data bersama, file lock, sinkronisasi, dan kemungkinan dua proses mengubah data yang sama.
+
+### 5.8 Crash Recovery dan Operasi yang Terputus
+
+Aplikasi yang mengelola data penting SHOULD memiliki strategi pemulihan setelah crash atau penghentian tidak terduga. Strategi dapat mencakup transaksi, journal, temporary file, checkpoint, atau mekanisme lain yang sesuai dengan jenis data.
+
+Operasi yang dapat terputus MUST memiliki hasil yang dapat ditentukan setelah aplikasi dijalankan kembali: selesai, belum dimulai, dapat diulang, atau memerlukan pemulihan. Operasi yang diulang SHOULD bersifat idempotent apabila memungkinkan.
+
+Aplikasi MUST NOT menganggap file sementara atau penanda operasi sebagai bukti bahwa perubahan data utama telah berhasil disimpan. Status keberhasilan harus ditetapkan setelah mekanisme persistence mengonfirmasi hasilnya.
 
 ## 6. Window Management and Multi-Window Support
 
-*Bagian ini akan dikembangkan.*
+Jendela merupakan resource platform yang memiliki ukuran, posisi, state, ownership, dan siklus hidup. Implementasi harus mengikuti kemampuan toolkit dan OS, serta tidak mengasumsikan bahwa seluruh platform memiliki perilaku windowing yang identik.
+
+### 6.1 Kepemilikan dan Siklus Hidup Jendela
+
+Setiap jendela MUST memiliki pemilik atau pengelola yang jelas. Aplikasi harus menentukan siapa yang membuat, menampilkan, menyembunyikan, menutup, dan melepaskan resource jendela.
+
+Siklus hidup jendela MUST dikelola terpisah dari siklus hidup proses aplikasi. Menutup jendela utama tidak selalu berarti proses harus berakhir; perilaku tersebut harus ditentukan oleh kebijakan produk dan konvensi platform.
+
+Jendela yang telah ditutup MUST NOT tetap menerima event atau mengakses state yang telah dihancurkan. Callback dan pekerjaan asinkron yang terkait jendela harus dibatalkan atau dilepaskan dengan aman.
+
+### 6.2 Jendela Utama, Dialog, dan Jendela Turunan
+
+Aplikasi SHOULD menetapkan peran jendela secara eksplisit, misalnya jendela utama, dialog modal, dialog non-modal, utility window, atau jendela dokumen.
+
+Hubungan parent-child atau owner-owned MUST digunakan sesuai semantik toolkit dan OS. Dialog yang memerlukan respons pengguna SHOULD memiliki hubungan ownership yang benar agar urutan fokus, minimisasi, dan penutupan berjalan sesuai platform.
+
+Aplikasi MUST NOT membuat dialog yang kehilangan owner atau tetap menghalangi interaksi tanpa alasan yang jelas. Dialog modal hanya boleh digunakan ketika tugas memang memerlukan penyelesaian atau pembatalan sebelum interaksi lain dilanjutkan.
+
+### 6.3 Ukuran, Posisi, dan Batas Tampilan
+
+Ukuran awal dan minimum jendela SHOULD mempertimbangkan konten, skala tampilan, dan kemampuan layar yang didukung. Aplikasi MUST NOT mengasumsikan satu resolusi, ukuran layar, atau faktor scaling berlaku untuk semua pengguna.
+
+Jika posisi dan ukuran jendela disimpan, nilai tersebut MUST divalidasi saat dipulihkan. Jendela harus tetap dapat dijangkau meskipun konfigurasi monitor berubah, monitor eksternal dilepas, atau skala tampilan berbeda.
+
+Aplikasi SHOULD menggunakan mekanisme platform atau toolkit untuk mengelola koordinat layar, DPI scaling, dan area kerja. Implementasi MUST NOT mencampur koordinat fisik dan koordinat logis tanpa konversi yang sesuai.
+
+### 6.4 Multi-Monitor dan Perubahan Display
+
+Jika multi-monitor didukung, aplikasi MUST menangani perubahan konfigurasi display selama aplikasi berjalan. Perubahan dapat mencakup penambahan atau pelepasan monitor, perubahan resolusi, orientasi, skala, dan monitor utama.
+
+Aplikasi SHOULD:
+
+- Memulihkan jendela ke display yang tersedia jika display sebelumnya tidak lagi terhubung.
+- Memastikan jendela utama dan dialog tetap dapat ditemukan.
+- Menghindari ukuran atau posisi yang membuat kontrol penting berada di luar area yang dapat dijangkau.
+- Memperbarui layout ketika skala atau resolusi berubah.
+
+Pengujian multi-monitor SHOULD mencakup perpindahan jendela antar-display dengan skala berbeda apabila konfigurasi tersebut termasuk target dukungan.
+
+### 6.5 Fokus, Aktivasi, dan Z-Order
+
+Aplikasi MUST menghormati model fokus dan aktivasi yang ditetapkan OS. Aplikasi SHOULD NOT mengambil fokus secara paksa tanpa tindakan pengguna atau alasan operasional yang sah.
+
+Permintaan untuk membawa jendela ke depan harus mempertimbangkan kebijakan platform. Jika OS menolak aktivasi, aplikasi SHOULD memberikan indikasi yang sesuai, misalnya notifikasi atau penanda pada taskbar/dock jika tersedia.
+
+Urutan z-order, always-on-top, dan perilaku aktivasi khusus SHOULD digunakan hanya jika diperlukan oleh fungsi produk dan tidak mengganggu aplikasi lain.
+
+### 6.6 Persistensi State Jendela
+
+Aplikasi MAY menyimpan ukuran, posisi, state maximized, atau susunan jendela untuk sesi berikutnya. Data tersebut MUST diperlakukan sebagai preferensi yang dapat berubah, bukan sebagai konfigurasi yang selalu valid.
+
+Saat memulihkan state jendela, aplikasi MUST memeriksa apakah display dan area kerja masih tersedia. Data yang rusak atau tidak kompatibel MUST diabaikan secara aman dan diganti dengan default yang dapat digunakan.
+
+State jendela SHOULD tidak menyimpan data sensitif. Jika jendela menampilkan dokumen atau konteks privat, pemulihan harus tunduk pada aturan autentikasi dan privasi produk.
+
+### 6.7 Kebijakan Multi-Window
+
+Jika aplikasi mendukung banyak jendela, proyek MUST mendefinisikan apakah setiap jendela memiliki state independen, berbagi state tertentu, atau merepresentasikan dokumen yang berbeda.
+
+Implementasi SHOULD menentukan:
+
+- Cara membuat dan menutup jendela.
+- Perilaku ketika jendela utama ditutup.
+- Cara mengelola dialog dan jendela milik jendela lain.
+- Batas jumlah jendela jika diperlukan.
+- Cara menghindari duplikasi operasi atau konflik data antarjendela.
+- Cara mengembalikan fokus setelah jendela ditutup.
+
+Aplikasi MUST NOT menggunakan variabel global tunggal untuk state jendela apabila beberapa jendela dapat memiliki konteks yang berbeda. State bersama harus dibatasi pada data yang memang dimaksudkan untuk dibagikan.
+
+### 6.8 Konvensi Platform
+
+Implementasi SHOULD mengikuti konvensi jendela masing-masing platform sejauh didukung toolkit:
+
+- **Windows:** pertimbangkan perilaku title bar, system menu, taskbar, snapping, DPI, dan pengelolaan jendela native.
+- **macOS:** pertimbangkan hubungan aplikasi dan jendela, menu bar, window tabbing bila relevan, serta perilaku close/minimize/quit.
+- **Linux:** pertimbangkan variasi window manager, compositor, Wayland/X11, dekorasi jendela, dan keterbatasan kontrol aplikasi atas perilaku window manager.
+
+Aplikasi MUST NOT mengandalkan perilaku window manager atau compositor yang tidak dijamin oleh protokol atau lingkungan yang didukung.
 
 ## 7. Input Handling and Interaction
 
-*Bagian ini akan dikembangkan.*
+Aplikasi desktop harus menangani input melalui model event yang konsisten dan sesuai dengan kemampuan perangkat serta platform. Bagian ini mengatur aspek implementasi input; prinsip desain visual dan pola pengalaman pengguna tetap mengacu pada UI/UX Design Guidelines.
+
+### 7.1 Model Input dan Event
+
+Aplikasi SHOULD memisahkan penerimaan input dari pemrosesan aturan domain. Event dari keyboard, pointer, touch, pen, atau perangkat lain harus diterjemahkan menjadi tindakan aplikasi melalui boundary yang dapat diuji.
+
+Implementasi MUST mempertimbangkan urutan event, propagasi, konsumsi event, dan kemungkinan event berulang. Handler MUST NOT menjalankan operasi berat atau blocking pada thread UI.
+
+Input yang tidak dikenal atau tidak didukung MUST ditangani dengan aman. Aplikasi MUST NOT menganggap event selalu datang dalam urutan ideal atau bahwa setiap event awal pasti diikuti event penyelesaian.
+
+### 7.2 Keyboard dan Shortcut
+
+Aplikasi desktop SHOULD mendukung navigasi dan operasi melalui keyboard untuk fungsi inti. Shortcut MUST tidak mengganggu shortcut sistem atau mengambil alih kombinasi yang dicadangkan OS tanpa alasan dan mekanisme yang sah.
+
+Shortcut SHOULD mengikuti konvensi platform, termasuk perbedaan modifier key dan menu accelerator. Implementasi MUST mempertimbangkan layout keyboard, input method editor (IME), dead key, dan karakter yang dihasilkan melalui komposisi.
+
+Aplikasi MUST NOT memproses input teks hanya berdasarkan asumsi bahwa satu tombol fisik selalu menghasilkan satu karakter. Untuk input teks, gunakan mekanisme text input toolkit atau OS yang menangani komposisi dan metode input.
+
+### 7.3 Pointer, Mouse, dan Touchpad
+
+Implementasi pointer MUST memperhitungkan perbedaan perangkat, tombol, wheel, gesture, dan precision input. Aplikasi SHOULD mendukung operasi inti tanpa mensyaratkan gesture yang hanya tersedia pada perangkat tertentu.
+
+Koordinat pointer MUST ditafsirkan dalam sistem koordinat yang digunakan toolkit dan dikonversi secara benar jika berinteraksi dengan API native yang menggunakan sistem koordinat berbeda.
+
+Aplikasi SHOULD menangani perubahan pointer capture, drag, hover, dan pembatalan gesture. Operasi drag MUST memiliki jalur pembatalan yang aman ketika tombol dilepas di luar target, jendela kehilangan fokus, atau perangkat terputus.
+
+### 7.4 Touchscreen dan Pen
+
+Jika touchscreen atau pen termasuk dalam target dukungan, aplikasi SHOULD menangani input tersebut sebagai sumber input yang dapat berbeda dari mouse. Implementasi MUST memperhitungkan multi-touch, pressure, tilt, pointer identity, dan palm rejection hanya sejauh kemampuan perangkat dan API yang digunakan.
+
+Fitur yang memerlukan kemampuan perangkat tertentu MUST memeriksa ketersediaan kemampuan tersebut. Aplikasi MUST NOT mengasumsikan semua desktop memiliki touchscreen atau digitizer.
+
+### 7.5 Input Method dan Teks
+
+Input teks MUST menggunakan mekanisme yang mendukung Unicode dan proses komposisi IME. Aplikasi SHOULD mendukung input untuk bahasa dan metode pengetikan yang relevan dengan target pengguna.
+
+Validasi input MUST dilakukan terhadap nilai teks yang telah dikomposisikan, bukan hanya terhadap event tombol individual. Pembatasan karakter, panjang, atau format MUST dijelaskan dan tidak boleh merusak proses input IME.
+
+Aplikasi SHOULD mempertahankan posisi caret, selection, dan komposisi ketika fokus berpindah secara sah atau konten diperbarui.
+
+### 7.6 Clipboard dan Drag-and-Drop
+
+Jika clipboard atau drag-and-drop didukung, aplikasi MUST memvalidasi format dan isi data yang diterima. Data dari aplikasi lain harus diperlakukan sebagai input eksternal yang tidak tepercaya.
+
+Aplikasi SHOULD mendukung format standar yang sesuai dan tidak mengasumsikan aplikasi sumber atau target menggunakan format internal yang sama. Operasi paste, copy, cut, dan drop MUST memiliki hasil yang jelas ketika format tidak didukung atau data tidak valid.
+
+Aplikasi MUST NOT mengeksekusi konten clipboard atau file yang dijatuhkan secara otomatis tanpa tindakan dan perlindungan yang sesuai.
+
+### 7.7 Perangkat Input Eksternal dan Perubahan Koneksi
+
+Aplikasi MAY mendukung perangkat input khusus seperti controller, scanner, atau perangkat assistive. Jika didukung, implementasi MUST menangani perangkat yang terhubung atau terputus saat aplikasi berjalan.
+
+State perangkat MUST diperbarui ketika koneksi berubah. Aplikasi MUST NOT terus menggunakan handle atau identifier perangkat yang telah invalid.
+
+### 7.8 Validasi dan Keamanan Input
+
+Semua input yang berasal dari pengguna, perangkat, clipboard, drag-and-drop, atau proses lain MUST divalidasi sebelum memengaruhi operasi sensitif atau data persisten.
+
+Validasi SHOULD dilakukan pada boundary penerimaan dan diulang pada lapisan yang menegakkan aturan domain jika diperlukan. Validasi tampilan saja tidak cukup untuk melindungi integritas data.
+
+Aplikasi MUST membatasi ukuran dan kompleksitas input yang dapat menyebabkan konsumsi resource berlebihan. Kegagalan parsing atau validasi MUST ditangani tanpa crash dan tanpa meninggalkan state parsial yang tidak konsisten.
+
+### 7.9 Konsistensi Interaksi dan Konvensi Platform
+
+Input handling SHOULD mengikuti perilaku standar toolkit dan OS, termasuk focus traversal, menu shortcut, context menu, selection, dan operasi teks.
+
+Implementasi khusus platform MAY diperlukan apabila konvensi atau kemampuan input berbeda. Perbedaan tersebut SHOULD diisolasi pada adapter atau komponen terkait dan diuji pada platform yang menggunakannya.
+
+Detail mengenai hierarki visual, feedback, affordance, dan pola interaksi pengguna tetap menjadi tanggung jawab UI/UX Design Guidelines.
 
 ## 8. File System and Data Management
 
-*Bagian ini akan dikembangkan.*
+Aplikasi desktop sering berinteraksi langsung dengan file, direktori, media eksternal, dan penyimpanan lokal. Akses tersebut harus mengikuti aturan platform, menghormati izin pengguna, dan menjaga integritas data ketika operasi gagal atau terputus.
+
+### 8.1 Lokasi Penyimpanan dan Direktori Aplikasi
+
+Aplikasi MUST menggunakan lokasi penyimpanan yang sesuai dengan tujuan data dan konvensi OS. Lokasi data pengguna, konfigurasi, cache, log, temporary file, dan resource aplikasi harus dibedakan.
+
+Implementasi MUST NOT mengasumsikan bahwa direktori kerja saat proses dimulai adalah direktori instalasi atau lokasi data pengguna. Path aplikasi harus diperoleh melalui mekanisme yang sesuai dengan platform atau runtime.
+
+Pertimbangan platform meliputi:
+
+- **Windows:** gunakan lokasi profil pengguna dan direktori aplikasi yang sesuai; jangan mengasumsikan aplikasi selalu dipasang pada drive atau direktori tertentu.
+- **macOS:** ikuti pemisahan bundle aplikasi, Application Support, Preferences, Caches, dan direktori pengguna yang sesuai.
+- **Linux:** pertimbangkan XDG Base Directory Specification untuk konfigurasi, data, cache, dan state pengguna, serta perbedaan lokasi yang disediakan paket atau sandbox.
+
+Data yang dibuat oleh aplikasi SHOULD tidak disimpan di dalam direktori instalasi apabila direktori tersebut dapat bersifat read-only, dikelola package manager, atau diganti saat update.
+
+### 8.2 Path dan Identitas File
+
+Aplikasi MUST memperlakukan path sebagai nilai yang bergantung pada platform. Separator, casing, encoding, panjang path, symlink, mount point, dan aturan nama file dapat berbeda.
+
+Implementasi MUST menggunakan API path dan file system yang sesuai, bukan membangun path dengan konkatenasi string yang mengasumsikan separator tertentu.
+
+Aplikasi SHOULD menghindari asumsi bahwa path yang berbeda secara tekstual selalu menunjuk ke file berbeda, atau bahwa casing path selalu signifikan. Perbandingan identitas file harus menggunakan mekanisme yang sesuai dengan platform dan kebutuhan operasi.
+
+### 8.3 Izin dan Akses File
+
+Aplikasi MUST menghormati permission dan access control sistem operasi. Operasi yang membutuhkan akses di luar izin proses harus menggunakan mekanisme otorisasi resmi dan transparan.
+
+Aplikasi MUST NOT meminta hak administrator atau elevated privilege secara default apabila operasi dapat dilakukan dengan hak pengguna biasa. Jika akses ditolak, aplikasi MUST menjelaskan operasi yang gagal dan tindakan yang dapat dilakukan pengguna tanpa menyarankan penurunan keamanan sistem.
+
+Aplikasi SHOULD meminta akses sedekat mungkin dengan waktu penggunaan dan hanya untuk sumber daya yang diperlukan. Izin yang diberikan untuk satu operasi tidak boleh diasumsikan berlaku untuk semua lokasi atau operasi lain.
+
+### 8.4 Operasi File yang Aman
+
+Operasi yang membuat atau mengubah file penting SHOULD dirancang untuk mengurangi risiko kehilangan atau korupsi data. Jika memungkinkan, gunakan pola tulis ke temporary file pada filesystem yang sama, flush sesuai kebutuhan, lalu lakukan penggantian secara atomik menggunakan kemampuan platform.
+
+Aplikasi MUST:
+
+- Memeriksa hasil setiap operasi file.
+- Menangani file yang hilang, berubah, terkunci, atau tidak dapat diakses.
+- Menghindari overwrite tanpa kebijakan yang jelas.
+- Membersihkan temporary file yang tidak lagi diperlukan.
+- Memastikan operasi lintas volume tidak diasumsikan atomik.
+
+Aplikasi MUST NOT menganggap rename atau move selalu atomik pada semua filesystem dan kondisi. Jika jaminan atomisitas tidak tersedia, implementasi harus menyediakan strategi pemulihan yang sesuai.
+
+### 8.5 Konkurensi dan File Locking
+
+Jika beberapa proses atau instance dapat mengakses data yang sama, aplikasi MUST menetapkan kebijakan konkurensi. Mekanisme dapat berupa file lock, lock pada database, transaksi, optimistic concurrency, atau koordinasi lain yang sesuai.
+
+Aplikasi MUST NOT mengandalkan pemeriksaan keberadaan file sebagai satu-satunya perlindungan dari race condition. Keberadaan file dapat berubah di antara pemeriksaan dan operasi.
+
+Jika lock tidak dapat diperoleh, aplikasi SHOULD menjelaskan bahwa data sedang digunakan dan tidak boleh melanjutkan operasi yang dapat merusak integritas data.
+
+### 8.6 Database dan Penyimpanan Terstruktur
+
+Jika aplikasi menggunakan database lokal, proyek MUST menetapkan kebijakan transaksi, integritas, migrasi skema, backup, dan pemulihan.
+
+Perubahan data yang saling terkait SHOULD dilakukan dalam transaksi. Aplikasi MUST menangani kegagalan transaksi dan tidak boleh melaporkan keberhasilan sebelum commit dikonfirmasi.
+
+Migrasi skema MUST memiliki versi dan jalur kegagalan yang jelas. Sebelum migrasi yang berisiko atau tidak dapat dibalik, aplikasi SHOULD menyediakan mekanisme backup atau pemulihan yang sesuai dengan nilai data.
+
+### 8.7 Temporary File, Cache, dan Log
+
+Temporary file, cache, dan log MUST ditempatkan pada lokasi yang sesuai dengan fungsi dan kebijakan OS. Aplikasi SHOULD menetapkan batas ukuran, kebijakan retensi, dan kondisi pembersihan.
+
+Temporary file yang memuat data sensitif MUST dilindungi setara dengan data sumber dan dibersihkan setelah tidak diperlukan. Penghapusan biasa tidak boleh diklaim sebagai secure erasure kecuali mekanisme yang digunakan benar-benar memberikan jaminan tersebut pada media dan filesystem terkait.
+
+Log MUST tidak menyimpan kredensial, token, private key, atau konten sensitif. Cache MUST dapat dibangun ulang atau memiliki prosedur invalidasi yang aman jika datanya tidak lagi valid.
+
+### 8.8 Removable Storage dan Media Eksternal
+
+Jika aplikasi mendukung removable storage atau media eksternal, aplikasi MUST menangani media yang dilepas, mount point yang berubah, kegagalan koneksi, dan kapasitas yang tidak mencukupi.
+
+Aplikasi SHOULD memeriksa ulang keberadaan serta kemampuan akses media sebelum operasi penting. Aplikasi MUST NOT menganggap path tetap valid sepanjang sesi atau menganggap operasi tulis berhasil hanya karena telah dimulai.
+
+Untuk operasi tulis yang penting, aplikasi SHOULD memverifikasi hasil sesuai kebutuhan integritas produk sebelum menyatakan operasi selesai.
+
+### 8.9 Backup, Restore, dan Retensi Data
+
+Jika data pengguna penting, aplikasi SHOULD menyediakan atau mendokumentasikan strategi backup dan restore yang sesuai. Backup MUST memiliki definisi cakupan, format, kompatibilitas versi, dan perlindungan keamanan.
+
+Restore MUST memvalidasi backup sebelum mengganti data aktif. Aplikasi SHOULD menghindari overwrite data aktif tanpa konfirmasi atau mekanisme pemulihan yang memadai.
+
+Kebijakan retensi dan penghapusan data MUST jelas. Penghapusan data aplikasi, cache, log, dan konfigurasi harus dibedakan dari uninstall aplikasi apabila OS atau package manager tidak menghapus data pengguna secara otomatis.
+
+### 8.10 Portabilitas Data dan Kompatibilitas Format
+
+Format data yang disimpan untuk jangka panjang SHOULD didokumentasikan dan memiliki versi apabila perubahan format dapat memengaruhi kompatibilitas.
+
+Aplikasi MUST memvalidasi data yang dibaca, termasuk data yang dibuat oleh versi aplikasi sebelumnya atau berasal dari sumber eksternal. Data yang tidak dikenal atau tidak kompatibel MUST ditangani secara aman tanpa merusak sumber asli.
+
+Jika format dapat digunakan lintas platform, implementasi MUST menghindari ketergantungan implisit pada endianess, encoding lokal, separator path, atau representasi tipe data khusus satu runtime.
 
 ## 9. Security and Privacy
 
