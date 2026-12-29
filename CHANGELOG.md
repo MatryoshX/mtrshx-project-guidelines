@@ -7,6 +7,8 @@ independen di masing-masing dokumen.
 
 ## [Unreleased]
 
+- Menambahkan Native Desktop Implementation Guidelines versi 0.1.0 sebagai baseline awal yang telah disetujui, mencakup 16 section untuk Windows, macOS, dan Linux.
+
 - Menetapkan Repository Governance Guidelines versi 1.0 sebagai pedoman yang berlaku.
 - Coding and Git Guidelines versi 1.3: tanggal CHANGELOG diisi setelah verifikasi, dan alur asisten yang
   terhubung ke GitHub.

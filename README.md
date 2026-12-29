@@ -14,6 +14,7 @@ dapat memilih tingkat penerapan dan mencatat penyimpangan yang beralasan.
 | `guidelines/repository-management/` | Aturan pengelolaan dan tata kelola repository ini |
 | `guidelines/software-development/` | Pedoman pengembangan perangkat lunak dan Git |
 | `guidelines/ui-ux-design/` | Prinsip universal dan standar desain UI/UX |
+| `guidelines/native-desktop/` | Pedoman implementasi teknis aplikasi desktop native lintas platform |
 
 ## Mulai menggunakan
 
@@ -22,8 +23,9 @@ dapat memilih tingkat penerapan dan mencatat penyimpangan yang beralasan.
 2. Baca [Coding and Git Guidelines](guidelines/software-development/CODING-AND-GIT-GUIDELINES.md).
 3. Untuk perancangan antarmuka, gunakan [UI/UX Design Guidelines](guidelines/ui-ux-design/UI-UX-DESIGN-GUIDELINES.md)
    sebagai acuan prinsip universal.
-4. Pilih tingkat penerapan yang sesuai dengan risiko dan ukuran proyek.
-5. Catat keputusan atau penyimpangan khusus proyek di dokumen acuan proyek itu sendiri.
+4. Untuk implementasi aplikasi desktop native, gunakan [Native Desktop Implementation Guidelines](guidelines/native-desktop/NATIVE-DESKTOP-IMPLEMENTATION-GUIDELINES.md) sebagai acuan teknis lintas platform (Windows, macOS, dan Linux). Dokumen ini masih dalam pengembangan.
+5. Pilih tingkat penerapan yang sesuai dengan risiko dan ukuran proyek.
+6. Catat keputusan atau penyimpangan khusus proyek di dokumen acuan proyek itu sendiri.
 
 ## Versi dan rilis
 
