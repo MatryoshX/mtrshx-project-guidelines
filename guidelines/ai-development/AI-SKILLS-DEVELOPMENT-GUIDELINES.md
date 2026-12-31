@@ -470,7 +470,7 @@ Nama file dan direktori MUST menjelaskan fungsinya. Hindari nama generik seperti
 
 Referensi harus menggunakan path relatif yang valid dari direktori Skill. Hindari referensi ke lokasi mesin pengembang, direktori home, drive tertentu, atau path absolut yang tidak dijamin tersedia pada lingkungan pengguna.
 
-Jika platform mensyaratkan entry point atau manifest tambahan, persyaratan tersebut harus dipisahkan dan didokumentasikan sebagai ketentuan platform, bukan dinyatakan sebagai bagian universal dari format Skill.
+Jika platform mensyaratkan entry point atau manifest tambahan, persyaratan tersebut harus dipisahkan dan didokumentasikan sebagai ketentuan platform, bukan dinyatakan sebagai bagian universal dari format Skill. Untuk format Agent Skills, referensi file dari `SKILL.md` SHOULD menggunakan path relatif dari root Skill dan menghindari rantai referensi yang terlalu dalam. Spesifikasi merekomendasikan agar `SKILL.md` utama tetap ringkas (di bawah 500 baris) dengan materi rinci dipindahkan ke referensi yang relevan.
 
 ### 5.6 Penempatan dan pengelompokan sumber daya
 
@@ -541,7 +541,7 @@ Contoh tersebut hanya menunjukkan bentuk dasar. Isi deskripsi harus disesuaikan 
 
 Dalam Agent Skills Specification, `name` merupakan field wajib dan harus mengikuti batasan format spesifikasi. Secara umum, nama menggunakan huruf kecil, angka, dan tanda hubung; panjangnya dibatasi hingga 64 karakter, tidak boleh diawali atau diakhiri tanda hubung, serta tidak boleh menggunakan tanda hubung berurutan.
 
-Nilai `name` SHOULD sama dengan nama direktori Skill agar identitasnya mudah ditelusuri. Pengembang MUST memeriksa ketentuan spesifikasi versi yang digunakan karena validasi format dapat berubah.
+Nilai `name` MUST sama dengan nama direktori Skill sesuai Agent Skills Specification. Pengembang MUST memeriksa ketentuan spesifikasi versi yang digunakan karena validasi format dapat berubah.
 
 Nama harus singkat, stabil, dan menggambarkan kapabilitas utama. Hindari nama yang terlalu umum, promosi berlebihan, klaim kualitas yang tidak dapat dibuktikan, atau nama yang menyerupai Skill lain sehingga membingungkan.
 
@@ -561,9 +561,9 @@ Dalam Agent Skills Specification, panjang `description` dibatasi hingga 1.024 ka
 
 ### 6.5 Metadata opsional
 
-Field tambahan MAY digunakan jika didukung oleh format dan platform sasaran. Agent Skills Specification mendefinisikan metadata opsional tertentu, tetapi dukungan dan perilaku field tambahan dapat berbeda antar-implementasi.
+Agent Skills Specification mendefinisikan field opsional `license`, `compatibility`, `metadata`, dan `allowed-tools`. Field `metadata` digunakan sebagai peta pasangan key-value untuk informasi tambahan; `allowed-tools` merupakan field eksperimental dan dukungannya dapat berbeda antar-implementasi.
 
-Contoh metadata opsional yang dapat relevan mencakup informasi lisensi, kompatibilitas lingkungan, dependensi metadata, atau identifier tambahan yang ditetapkan implementasi. Pengembang MUST NOT menganggap field khusus provider sebagai field universal.
+Field opsional hanya SHOULD disertakan ketika memiliki manfaat yang jelas. Batasan formatnya harus mengikuti spesifikasi yang digunakan, termasuk batas panjang `compatibility` jika field tersebut dipakai. Pengembang MUST NOT menganggap field khusus provider sebagai field universal atau mengasumsikan semua runtime menerapkan field opsional dengan cara yang sama.
 
 Metadata tambahan SHOULD memenuhi prinsip berikut:
 
