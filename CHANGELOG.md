@@ -7,6 +7,8 @@ independen di masing-masing dokumen.
 
 ## [Unreleased]
 
+- Menyelesaikan AI Skills Development Guidelines versi 0.5.0 (section 13–16): kompatibilitas dan portabilitas, versioning dan pemeliharaan, distribusi dan deployment, serta dokumentasi dan tata kelola.
+
 - Mengembangkan AI Skills Development Guidelines menjadi versi 0.4.0 dengan penyelesaian Batch 3 (section 9–12), mencakup workflow, integrasi tools, keamanan dan keselamatan, serta pengujian dan validasi.
 - Mengembangkan AI Skills Development Guidelines menjadi versi 0.3.0 dengan penyelesaian Batch 2 (section 5–8), mencakup struktur direktori dan file, metadata, instruksi, serta knowledge dan referensi.
 - Mengembangkan AI Skills Development Guidelines menjadi versi 0.2.0 dengan penyelesaian Batch 1 (section 1–4), termasuk arsitektur Skill.
