@@ -1,6 +1,6 @@
 # AI Skills Development Guidelines
 
-Versi 0.1.0 | 31 Desember 2026\
+Versi 0.2.0 | 31 Desember 2026\
 Status: Draf — dalam pengembangan\
 Lisensi: CC BY 4.0, kecuali dinyatakan lain
 
@@ -265,7 +265,144 @@ Jangan menyatakan Skill universal, aman, atau kompatibel secara luas tanpa bukti
 
 ## 4. Arsitektur Skill
 
-Bagian ini akan dikembangkan pada batch berikutnya.
+### 4.1 Tujuan arsitektur
+
+Arsitektur Skill menjelaskan bagaimana kapabilitas, instruksi, referensi, dependensi, dan integrasi disusun untuk memenuhi tujuan Skill. Bagian ini membahas struktur logis dan hubungan antarkomponen; aturan penempatan fisik file dibahas pada Section 5.
+
+Pengembang MUST merancang arsitektur berdasarkan kebutuhan tugas, risiko, pola penggunaan, dan batas kemampuan runtime. Struktur yang lebih kompleks tidak otomatis lebih baik. Skill SHOULD menggunakan arsitektur paling sederhana yang tetap memenuhi kebutuhan fungsional, keamanan, dan pemeliharaan.
+
+### 4.2 Model arsitektur konseptual
+
+Sebuah Skill dapat dipahami melalui lapisan tanggung jawab berikut:
+
+| Lapisan | Tanggung jawab | Pertanyaan desain |
+|---|---|---|
+| Discovery | Membantu sistem mengenali relevansi Skill. | Dalam kondisi apa Skill layak dipilih? |
+| Instruction | Mengarahkan cara tugas dilakukan. | Apa yang harus dilakukan, dalam urutan atau kondisi apa? |
+| Knowledge | Menyediakan informasi dan referensi pendukung. | Informasi apa yang diperlukan untuk mengambil keputusan? |
+| Execution | Menggunakan tools atau script yang tersedia untuk melakukan pekerjaan. | Tindakan apa yang dapat dilakukan oleh runtime? |
+| Validation | Memeriksa hasil dan menentukan apakah tujuan tercapai. | Bukti apa yang menunjukkan hasil memenuhi kriteria? |
+
+Lapisan tersebut merupakan model konseptual, bukan kewajiban untuk membuat satu file atau komponen terpisah bagi setiap lapisan. Satu komponen dapat menjalankan lebih dari satu tanggung jawab apabila pemisahan tidak memberikan manfaat yang berarti.
+
+### 4.3 Batas tanggung jawab dan ruang lingkup
+
+Setiap Skill MUST memiliki batas tanggung jawab yang dapat dikenali. Desain harus menjelaskan:
+
+- Jenis tugas yang ditangani.
+- Jenis tugas yang tidak ditangani.
+- Input dan prasyarat yang dibutuhkan.
+- Hasil atau keluaran yang diharapkan.
+- Informasi, tools, dan dependensi eksternal yang diperlukan.
+- Keputusan atau tindakan yang tetap menjadi tanggung jawab pengguna.
+
+Skill SHOULD tidak mengambil alih tanggung jawab yang tidak berkaitan dengan tujuan utamanya. Jika sebuah permintaan melampaui cakupan, Skill harus mengarahkan sistem untuk menjelaskan batasan, meminta klarifikasi, atau menyerahkan pekerjaan kepada kapabilitas lain yang sesuai.
+
+Batas tanggung jawab juga harus mencegah dua Skill dalam satu kumpulan memiliki instruksi yang saling bertentangan atau mengklaim otoritas yang sama tanpa aturan koordinasi.
+
+### 4.4 Skill mandiri dan Skill komposit
+
+Berdasarkan komposisinya, Skill dapat dirancang sebagai Skill mandiri atau bagian dari susunan beberapa Skill.
+
+**Skill mandiri (standalone)** menangani tujuan yang relatif lengkap tanpa mensyaratkan Skill lain. Skill mandiri tetap dapat menggunakan referensi, tools, atau layanan eksternal; istilah mandiri tidak berarti bebas dari seluruh dependensi runtime.
+
+**Skill komposit (composite)** menggabungkan beberapa kapabilitas atau mengatur penggunaan Skill lain untuk menyelesaikan tugas yang lebih luas. Komposisi dapat dilakukan melalui:
+
+- Pemanggilan atau pemilihan Skill lain oleh platform yang mendukung mekanisme tersebut.
+- Instruksi koordinasi yang menjelaskan kapan kapabilitas lain perlu digunakan.
+- Penggunaan referensi atau tools bersama tanpa menganggapnya sebagai Skill terpisah.
+- Pembagian workflow menjadi tahap-tahap dengan tanggung jawab yang berbeda.
+
+Format Agent Skills tidak dengan sendirinya menetapkan mekanisme universal untuk memanggil satu Skill dari Skill lain. Karena itu, desain komposit MUST mendokumentasikan mekanisme orkestrasi yang benar-benar tersedia pada platform sasaran dan MUST NOT mengasumsikan bahwa semua runtime mendukung pemanggilan Skill secara langsung.
+
+### 4.5 Pola komposisi
+
+Pola berikut dapat digunakan ketika beberapa kapabilitas perlu bekerja bersama:
+
+| Pola | Deskripsi | Penggunaan yang sesuai |
+|---|---|---|
+| Sequential | Kapabilitas digunakan secara berurutan; keluaran tahap sebelumnya menjadi input tahap berikutnya. | Analisis, implementasi, lalu verifikasi. |
+| Conditional | Kapabilitas dipilih berdasarkan kondisi atau hasil pemeriksaan. | Memilih prosedur berdasarkan jenis tugas atau platform. |
+| Parallel | Beberapa bagian pekerjaan independen dilakukan secara terpisah. | Pemeriksaan beberapa aspek yang tidak saling bergantung. |
+| Delegated | Sebagian tugas diserahkan kepada Skill atau komponen lain yang memiliki tanggung jawab khusus. | Tugas luas yang dapat dibagi menjadi domain terpisah. |
+| Shared capability | Beberapa Skill menggunakan referensi, aturan, atau tools bersama. | Standar bersama yang dikelola pada satu sumber. |
+
+Pola komposisi harus dipilih berdasarkan ketergantungan tugas dan kemampuan runtime. Parallel atau delegated execution hanya boleh digunakan jika platform mendukungnya dan hasilnya dapat dikoordinasikan serta diverifikasi.
+
+Pengembang SHOULD menghindari rantai delegasi yang terlalu dalam, siklus dependensi, dan pemanggilan berulang yang tidak memiliki kondisi berhenti yang jelas.
+
+### 4.6 Kontrak input dan output
+
+Arsitektur Skill SHOULD menetapkan kontrak input dan output yang cukup jelas untuk mendukung pelaksanaan serta validasi.
+
+Kontrak input dapat mencakup:
+
+- Tujuan atau permintaan pengguna.
+- Konteks proyek atau lingkungan.
+- File, data, atau referensi yang tersedia.
+- Preferensi dan batasan yang relevan.
+- Izin atau konfirmasi yang telah diberikan.
+- Prasyarat yang harus dipenuhi sebelum tindakan dimulai.
+
+Kontrak output dapat mencakup:
+
+- Bentuk hasil yang diharapkan.
+- Tingkat detail atau format keluaran.
+- Artefak yang harus dibuat atau diperbarui.
+- Ringkasan tindakan yang benar-benar dilakukan.
+- Hasil pemeriksaan dan bukti verifikasi.
+- Keterbatasan, asumsi, atau pekerjaan yang belum selesai.
+
+Skill MUST NOT mengarang input yang tidak tersedia atau menyatakan output telah dibuat, disimpan, dikirim, maupun diverifikasi apabila tindakan tersebut tidak benar-benar dilakukan. Jika informasi penting tidak tersedia, instruksi harus menentukan apakah sistem dapat melanjutkan dengan asumsi yang dinyatakan, perlu meminta klarifikasi, atau harus berhenti.
+
+### 4.7 Alur konteks dan pengelolaan state
+
+Arsitektur harus menjelaskan informasi apa yang dibutuhkan pada setiap tahap dan bagaimana informasi tersebut diteruskan. Hanya konteks yang relevan untuk tahap berikutnya yang SHOULD diteruskan, dengan tetap mempertahankan keputusan, batasan, dan bukti penting.
+
+Skill MUST NOT mengasumsikan bahwa state atau memori persisten tersedia di semua platform. Jika tugas memerlukan kesinambungan lintas interaksi atau sesi, ketergantungan tersebut harus dinyatakan dan mekanisme penyimpanannya harus disediakan oleh platform atau sistem eksternal yang berwenang.
+
+Informasi sensitif hanya boleh diteruskan jika benar-benar diperlukan dan diizinkan. Hindari memasukkan kredensial, token, atau data rahasia ke dalam ringkasan konteks, log, contoh, maupun keluaran yang tidak memerlukannya.
+
+### 4.8 Pemisahan inti portabel dan adapter platform
+
+Untuk mempertahankan pendekatan Universal-first, arsitektur SHOULD memisahkan:
+
+- **Core:** tujuan, prinsip, instruksi, aturan keputusan, dan kriteria hasil yang tidak bergantung pada provider tertentu.
+- **Platform adapter:** konfigurasi, lokasi instalasi, tool identifier, mekanisme invocation, atau fitur khusus platform.
+- **External dependencies:** tools, layanan, data, dan komponen yang disediakan di luar Skill.
+
+Pemisahan tersebut dapat diwujudkan melalui dokumentasi, varian implementasi, atau struktur file yang sesuai. Tidak ada satu susunan direktori universal yang diwajibkan oleh bagian ini.
+
+Jika platform adapter mengubah perilaku inti atau mengurangi kontrol keamanan, perubahan tersebut harus dinilai sebagai perbedaan perilaku, bukan sekadar detail instalasi. Kompatibilitas harus diuji pada kombinasi model, platform, dan dependensi yang dinyatakan.
+
+### 4.9 Pengelolaan dependensi dan coupling
+
+Dependensi harus dibatasi pada komponen yang diperlukan untuk memenuhi tujuan Skill. Untuk setiap dependensi penting, pengembang SHOULD mencatat:
+
+- Nama dan fungsi dependensi.
+- Platform atau lingkungan yang diperlukan.
+- Versi atau rentang versi jika relevan.
+- Izin dan akses yang dibutuhkan.
+- Dampak jika dependensi tidak tersedia.
+- Alternatif atau fallback, jika ada.
+
+Skill SHOULD menghindari coupling yang tidak perlu terhadap struktur direktori proyek, nama akun, lokasi mesin, identifier internal, atau layanan tertentu. Nilai yang berbeda antar-lingkungan sebaiknya dikonfigurasi secara eksplisit dan tidak ditanam sebagai asumsi tersembunyi.
+
+Dependensi antar-Skill MUST membentuk hubungan yang dapat ditelusuri dan MUST NOT membentuk siklus yang menyebabkan pemanggilan berulang tanpa akhir. Jika dependensi tidak tersedia, Skill harus memiliki perilaku gagal yang jelas dan tidak boleh mengklaim tugas berhasil.
+
+### 4.10 Kriteria pemilihan arsitektur
+
+Sebelum menetapkan arsitektur, pengembang SHOULD mengevaluasi:
+
+1. Apakah tujuan dapat dipenuhi oleh satu Skill dengan tanggung jawab yang jelas?
+2. Apakah pemisahan kapabilitas mengurangi kompleksitas atau justru menambah koordinasi?
+3. Apakah dependensi benar-benar diperlukan dan tersedia pada runtime sasaran?
+4. Apakah input, output, dan batas kewenangan dapat dijelaskan?
+5. Apakah alur konteks dan state sesuai dengan kemampuan platform?
+6. Apakah komponen dapat diuji secara terpisah dan sebagai satu kesatuan?
+7. Apakah desain tetap dapat dipelihara ketika instruksi, referensi, atau platform berubah?
+
+Keputusan arsitektur yang berdampak pada kompatibilitas, keamanan, atau pemeliharaan SHOULD dicatat bersama alasan dan konsekuensinya. Detail struktur direktori, metadata, penulisan instruksi, dan integrasi tools mengikuti persyaratan pada Section 5, 6, 7, dan 10.
 
 ## 5. Organisasi Direktori dan File
 
@@ -328,4 +465,5 @@ Bagian ini akan dikembangkan pada batch berikutnya.
 
 ## Riwayat Dokumen
 
+- 0.2.0 — 31 Desember 2026: menyelesaikan Batch 1 dengan penambahan arsitektur Skill.
 - 0.1.0 — 31 Desember 2026: membuat draf awal, menetapkan cakupan Universal-first, terminologi, fundamental AI Skills, dan prinsip perancangan.
