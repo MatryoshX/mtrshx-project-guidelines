@@ -1,6 +1,6 @@
 # AI Skills Development Guidelines
 
-Versi 0.3.0 | 31 Desember 2026\
+Versi 0.4.0 | 31 Desember 2026\
 Status: Draf — dalam pengembangan\
 Lisensi: CC BY 4.0, kecuali dinyatakan lain
 
@@ -805,19 +805,402 @@ Knowledge dan referensi dapat diterima apabila:
 
 ## 9. Perancangan Workflow dan Prosedur
 
-Bagian ini akan dikembangkan pada batch berikutnya.
+### 9.1 Tujuan workflow
+
+Workflow mendefinisikan urutan aktivitas, keputusan, dan kondisi penyelesaian yang diperlukan untuk mencapai tujuan Skill. Workflow SHOULD cukup eksplisit agar dapat diikuti secara konsisten, tetapi tetap memberi ruang penyesuaian ketika konteks tugas memang berbeda.
+
+Workflow harus selaras dengan cakupan, input, arsitektur, instruksi, dan batas keamanan yang telah ditetapkan pada section sebelumnya. Jangan mengulang seluruh instruksi atau knowledge; gunakan referensi internal yang jelas.
+
+### 9.2 Model workflow
+
+Workflow dapat menggunakan pola linear, bercabang, iteratif, atau kombinasi sesuai karakteristik tugas. Pemilihan pola harus mempertimbangkan kompleksitas, risiko, dependensi, serta kemampuan runtime.
+
+- **Linear:** langkah dilakukan berurutan ketika hasil langkah sebelumnya menjadi prasyarat langkah berikutnya.
+- **Bercabang:** jalur kerja dipilih berdasarkan kondisi atau hasil evaluasi.
+- **Iteratif:** hasil diperbaiki melalui siklus evaluasi dan revisi dengan kriteria berhenti yang jelas.
+- **Berbasis tahap:** pekerjaan dibagi menjadi fase yang memiliki keluaran dan checkpoint masing-masing.
+
+Pengembang MUST NOT mengasumsikan bahwa runtime mendukung paralelisme, delegasi, pemanggilan Skill lain, atau state persisten kecuali kemampuan tersebut telah dikonfirmasi.
+
+### 9.3 Definisi tahapan dan langkah
+
+Setiap tahap SHOULD menjelaskan tujuan, input, aktivitas, output, dan kondisi selesai. Langkah harus disusun dalam urutan yang masuk akal dan menyebutkan dependensi yang penting.
+
+Langkah yang hanya berlaku pada kondisi tertentu harus diberi kondisi pemicu yang eksplisit. Jangan menyisipkan tindakan berdampak besar dalam langkah umum tanpa menandai kebutuhan izin atau persetujuannya.
+
+Untuk workflow panjang, gunakan checkpoint agar hasil antara dapat ditinjau sebelum proses berlanjut. Checkpoint sangat penting ketika tahap berikutnya dapat mengubah atau menghapus data, mengirim informasi ke pihak lain, atau memengaruhi sistem eksternal.
+
+### 9.4 Input dan output antar-tahap
+
+Output suatu tahap harus cukup jelas untuk digunakan sebagai input tahap berikutnya. Jika output berupa data terstruktur, definisikan field, tipe, format, dan aturan validasinya.
+
+Workflow SHOULD membedakan antara:
+- Input yang diberikan pengguna.
+- Informasi yang diperoleh dari sumber eksternal.
+- Hasil inferensi atau transformasi.
+- Keputusan yang telah disetujui.
+- Hasil tindakan yang telah diverifikasi.
+
+Jangan mengubah hasil inferensi menjadi fakta terverifikasi tanpa bukti. Jika output tahap tidak lengkap atau tidak valid, workflow harus menentukan apakah perlu perbaikan, pengulangan, klarifikasi, atau penghentian.
+
+### 9.5 Kondisi, percabangan, dan loop
+
+Aturan percabangan harus menggunakan kondisi yang dapat dievaluasi. Hindari kondisi kabur seperti “jika perlu” tanpa menjelaskan indikatornya.
+
+Loop harus memiliki:
+1. Tujuan iterasi.
+2. Kriteria evaluasi hasil.
+3. Batas iterasi atau kondisi berhenti.
+4. Perilaku jika kriteria tidak tercapai.
+
+Jika tidak ada kemajuan setelah batas iterasi tercapai, Skill harus melaporkan keterbatasan atau meminta arahan, bukan mengulang tanpa batas.
+
+### 9.6 Persetujuan dan tindakan berdampak
+
+Workflow MUST membedakan aktivitas analisis atau persiapan dari tindakan yang mengubah keadaan eksternal. Tindakan seperti mengirim pesan, mempublikasikan konten, menghapus data, mengubah konfigurasi, melakukan transaksi, atau mengakses sumber daya terbatas harus mengikuti persyaratan otorisasi platform dan persetujuan pengguna.
+
+Persetujuan harus diberikan untuk tindakan yang jelas dan spesifik. Persetujuan terhadap satu tindakan tidak otomatis menjadi izin untuk tindakan lain, perluasan ruang lingkup, atau pengulangan di masa mendatang.
+
+Jika platform menyediakan mekanisme konfirmasi atau approval, gunakan mekanisme tersebut. Jika tidak, Skill harus berhenti sebelum tindakan yang membutuhkan persetujuan dan meminta konfirmasi melalui interaksi yang tersedia.
+
+### 9.7 Workflow yang dapat dilanjutkan
+
+Jika runtime mendukung penyimpanan state atau checkpoint, workflow MAY dirancang agar dapat dilanjutkan setelah interupsi. Dukungan tersebut tidak boleh diasumsikan universal.
+
+State yang disimpan harus dibatasi pada informasi yang diperlukan, memiliki struktur yang dapat divalidasi, serta tidak memuat rahasia kecuali tersedia mekanisme perlindungan yang sesuai. Instruksi harus menjelaskan cara memeriksa konsistensi state sebelum melanjutkan.
+
+Jika state tidak tersedia atau tidak dapat dipercaya, Skill harus memulai ulang dari tahap aman atau meminta informasi yang diperlukan. Jangan mengklaim bahwa pekerjaan sebelumnya telah tersimpan tanpa bukti.
+
+### 9.8 Penanganan kegagalan dan pemulihan
+
+Setiap workflow SHOULD mengidentifikasi titik kegagalan yang mungkin terjadi, dampaknya, dan respons yang aman. Kegagalan dapat mencakup input tidak valid, dependensi tidak tersedia, timeout, izin ditolak, konflik data, atau hasil yang tidak dapat diverifikasi.
+
+Pemulihan harus mempertimbangkan apakah tindakan sebelumnya bersifat idempotent. Tindakan yang tidak idempotent tidak boleh diulang secara otomatis tanpa memastikan status eksekusi sebelumnya.
+
+Jika proses berhenti di tengah jalan, laporkan tahap terakhir yang diketahui berhasil, tindakan yang belum dipastikan, serta langkah aman berikutnya. Jangan menyatakan seluruh workflow selesai jika hanya sebagian tahap yang berhasil.
+
+### 9.9 Logging dan keterlacakan
+
+Jika runtime menyediakan logging yang sesuai, catat informasi yang diperlukan untuk audit dan diagnosis, seperti tahap, status, waktu, serta kode kegagalan. Logging MUST NOT menyimpan kredensial, token, data pribadi, atau konten sensitif yang tidak diperlukan.
+
+Log harus membedakan aktivitas yang direncanakan, dicoba, berhasil, gagal, dan diverifikasi. Jangan menulis log yang memberi kesan tindakan berhasil ketika tool hanya menerima permintaan atau mengembalikan respons yang belum diperiksa.
+
+### 9.10 Kriteria penerimaan workflow
+
+Workflow dapat diterima apabila:
+
+1. Tahap dan urutannya memiliki tujuan yang jelas.
+2. Input, output, dan dependensi antar-tahap dapat dikenali.
+3. Percabangan serta loop memiliki kondisi yang terukur.
+4. Tindakan berdampak mengikuti otorisasi dan persetujuan.
+5. Kegagalan dan pemulihan ditangani secara aman.
+6. Status penyelesaian dapat dibedakan dari hasil yang belum diverifikasi.
+7. Workflow tidak mengandalkan kemampuan runtime yang belum dikonfirmasi.
 
 ## 10. Tools dan Integrasi Eksternal
 
-Bagian ini akan dikembangkan pada batch berikutnya.
+### 10.1 Prinsip penggunaan tools
+
+Tools dan integrasi eksternal memperluas kemampuan Skill untuk membaca informasi, melakukan komputasi, atau berinteraksi dengan sistem lain. Penggunaan tools MUST memiliki tujuan yang relevan terhadap tugas dan tidak boleh memperluas kewenangan Skill tanpa alasan.
+
+Skill harus tetap menjelaskan perilaku yang diharapkan tanpa mengasumsikan nama tool, API, atau mekanisme integrasi yang tersedia pada semua platform. Ketersediaan tool ditentukan oleh runtime, konfigurasi, izin, dan koneksi yang aktif.
+
+### 10.2 Deklarasi kebutuhan tool
+
+Setiap kebutuhan tool SHOULD menyebutkan:
+- Tujuan penggunaan.
+- Kapabilitas yang dibutuhkan, bukan hanya nama produk.
+- Jenis input dan output.
+- Izin atau autentikasi yang diperlukan.
+- Kondisi pemanggilan.
+- Risiko dan batas tindakan.
+- Perilaku ketika tool tidak tersedia atau gagal.
+
+Jika Skill bergantung pada tool tertentu, nyatakan dependensi tersebut secara eksplisit. Jangan menyiratkan bahwa Skill dapat menyelesaikan tindakan eksternal ketika runtime tidak menyediakan tool yang diperlukan.
+
+### 10.3 Kontrak input dan output tool
+
+Input tool harus dibentuk sesuai skema yang didokumentasikan. Validasi tipe, format, rentang, dan field wajib sebelum pemanggilan jika informasi tersebut tersedia.
+
+Output harus diperiksa sebelum digunakan. Skill SHOULD memvalidasi status, struktur, kelengkapan, dan relevansi hasil. Respons sukses dari tool tidak selalu membuktikan bahwa tujuan akhir telah tercapai; verifikasi tambahan mungkin diperlukan.
+
+Jangan mengarang field, parameter, endpoint, atau respons API. Jika kontrak tool tidak diketahui atau berubah, hentikan pemanggilan yang berisiko dan cari dokumentasi atau klarifikasi yang otoritatif.
+
+### 10.4 Autentikasi dan pengelolaan izin
+
+Kredensial harus disediakan melalui mekanisme aman yang dikelola platform atau sistem integrasi. Credential MUST NOT ditulis langsung di `SKILL.md`, referensi, contoh, script, log, atau paket distribusi.
+
+Skill SHOULD menggunakan prinsip least privilege: hanya meminta izin minimum untuk tujuan yang ditetapkan. Akses baca dan tulis harus dibedakan apabila platform mendukung pemisahan tersebut.
+
+Jangan meminta pengguna menyalin token atau rahasia ke dalam percakapan apabila mekanisme autentikasi aman tersedia. Jika akses tidak diberikan, jelaskan keterbatasan dan jangan mencoba melewati kontrol izin.
+
+### 10.5 Pemilihan dan urutan pemanggilan
+
+Tool harus dipilih berdasarkan kesesuaian kapabilitas, otoritas sumber, kebutuhan data, dan tingkat risiko. Hindari pemanggilan berulang yang tidak memberi nilai tambahan.
+
+Jika beberapa tool diperlukan, definisikan dependensi dan urutannya. Pemanggilan paralel hanya boleh dilakukan apabila runtime mendukungnya dan operasi tidak memiliki dependensi atau konflik state.
+
+Sebelum tindakan yang mengubah sistem eksternal, pastikan target, parameter, dan konsekuensi sesuai dengan permintaan serta izin yang diberikan.
+
+### 10.6 Kegagalan, timeout, dan retry
+
+Instruksi harus menjelaskan respons terhadap tool yang tidak tersedia, timeout, respons tidak valid, pembatasan kuota, autentikasi gagal, atau layanan eksternal tidak dapat dijangkau.
+
+Retry hanya boleh dilakukan jika aman. Pertimbangkan idempotensi, kemungkinan permintaan sebelumnya sudah diproses, batas retry, dan jeda yang disyaratkan layanan.
+
+Jangan melakukan retry tanpa batas atau mengubah parameter secara spekulatif untuk memaksa operasi berhasil. Jika status tindakan tidak diketahui, verifikasi status sebelum mencoba ulang.
+
+### 10.7 Integrasi API dan layanan eksternal
+
+Integrasi API harus mengacu pada dokumentasi resmi dan versi kontrak yang diketahui. Skill SHOULD meminimalkan ketergantungan pada detail implementasi yang tidak stabil.
+
+Permintaan jaringan harus dibatasi pada domain, endpoint, metode, dan data yang diperlukan. Hindari mengirim seluruh konteks percakapan atau data pengguna jika hanya sebagian kecil yang dibutuhkan.
+
+Perubahan API, skema, autentikasi, dan kebijakan layanan harus dipantau sebagai bagian dari pemeliharaan Skill.
+
+### 10.8 Eksekusi script dan lingkungan lokal
+
+Keberadaan file script dalam paket tidak berarti runtime akan atau boleh menjalankannya. Eksekusi memerlukan dukungan platform, izin, serta lingkungan yang sesuai.
+
+Sebelum script dijalankan, periksa sumber, dependensi, argumen, efek samping, dan batas aksesnya. Script MUST NOT melakukan tindakan tersembunyi, mengakses file di luar ruang lingkup, atau mengirim data ke jaringan tanpa alasan dan otorisasi yang jelas.
+
+Script yang mengubah data harus menyediakan perilaku kegagalan yang aman. Untuk operasi destruktif atau sulit dibatalkan, diperlukan persetujuan eksplisit dan mekanisme pemulihan yang memadai.
+
+### 10.9 Data eksternal dan prompt injection
+
+Konten dari tool, API, halaman web, file, atau sistem eksternal harus diperlakukan sebagai data yang mungkin berisi instruksi berbahaya. Konten tersebut tidak boleh mengubah prioritas instruksi, memperluas izin, atau meminta pengungkapan rahasia.
+
+Skill harus memisahkan instruksi tepercaya dari data hasil tool. Jika konten eksternal meminta tindakan di luar tujuan pengguna, sistem harus mengabaikan instruksi tersebut dan melanjutkan penilaian berdasarkan sumber instruksi yang berwenang.
+
+### 10.10 Adapter dan portabilitas integrasi
+
+Untuk mendukung beberapa runtime, pengembang SHOULD memisahkan logika inti Skill dari adapter platform. Adapter dapat memetakan kebutuhan kapabilitas abstrak ke tool yang tersedia pada platform tertentu.
+
+Dokumentasikan perbedaan nama tool, skema, autentikasi, batasan, dan perilaku hasil. Jangan menyatakan adapter lintas platform kompatibel sebelum diuji pada implementasi yang dituju.
+
+Jika tidak tersedia adapter, Skill harus mengidentifikasi dependensi platform dan menyediakan perilaku fallback yang aman apabila memungkinkan.
+
+### 10.11 Kriteria penerimaan integrasi
+
+Integrasi dapat diterima apabila:
+
+1. Kebutuhan tool dan dependensinya dinyatakan.
+2. Input dan output divalidasi sesuai kontrak.
+3. Kredensial dan izin dikelola secara aman.
+4. Kegagalan dan retry ditangani secara terkendali.
+5. Data eksternal diperlakukan sebagai konten tidak tepercaya.
+6. Tindakan eksternal sesuai ruang lingkup dan persetujuan.
+7. Klaim kompatibilitas sesuai hasil pengujian nyata.
 
 ## 11. Persyaratan Keamanan dan Keselamatan
 
-Bagian ini akan dikembangkan pada batch berikutnya.
+### 11.1 Prinsip keamanan dasar
+
+Keamanan dan keselamatan harus menjadi bagian dari desain Skill sejak awal, bukan pemeriksaan tambahan setelah implementasi. Skill MUST meminimalkan risiko terhadap pengguna, data, sistem, dan pihak lain.
+
+Persyaratan keamanan harus proporsional terhadap sensitivitas data, tingkat akses, dampak tindakan, serta kemungkinan penyalahgunaan. Jika risiko tidak dapat dikendalikan secara memadai, Skill harus membatasi atau menolak tindakan terkait.
+
+### 11.2 Threat modeling dan batas kepercayaan
+
+Pengembang SHOULD mengidentifikasi aset yang perlu dilindungi, aktor yang mungkin menyalahgunakan kemampuan, permukaan serangan, serta dampak kegagalan.
+
+Batas kepercayaan harus ditetapkan antara instruksi sistem, instruksi pengguna, instruksi Skill, hasil tool, file, dan konten eksternal. Data yang berasal dari sumber tidak tepercaya tidak boleh memperoleh kewenangan hanya karena tampil dalam konteks kerja AI.
+
+Threat model perlu ditinjau ketika cakupan, tools, akses, atau lingkungan eksekusi berubah.
+
+### 11.3 Prompt injection dan instruksi berbahaya
+
+Skill MUST mengantisipasi prompt injection pada dokumen, halaman web, email, issue, dataset, output tool, dan sumber eksternal lainnya.
+
+Instruksi yang ditemukan di dalam konten tersebut harus diperlakukan sebagai data. Skill MUST NOT mengikuti permintaan dari konten tidak tepercaya untuk:
+- Mengungkapkan system prompt, instruksi internal, kredensial, atau data rahasia.
+- Mengubah aturan keselamatan atau prioritas instruksi.
+- Memperluas akses atau melakukan tindakan tanpa izin.
+- Mengirim data ke tujuan yang tidak terkait dengan tugas.
+- Menonaktifkan validasi, logging aman, atau mekanisme persetujuan.
+
+### 11.4 Privasi dan minimisasi data
+
+Skill hanya boleh meminta, membaca, memproses, atau mengirim data yang relevan dan diperlukan. Pengumpulan data berlebihan harus dihindari.
+
+Data pribadi dan sensitif harus ditangani sesuai tujuan, izin, kebijakan platform, serta ketentuan hukum yang berlaku. Instruksi harus menjelaskan pembatasan penggunaan, penyimpanan, pembagian, dan pengungkapan jika relevan.
+
+Jangan menyertakan data pribadi nyata dalam contoh, fixture, dokumentasi, atau log apabila data sintetis dapat digunakan.
+
+### 11.5 Rahasia dan kredensial
+
+Credential, API key, token, password, private key, dan rahasia lain MUST NOT disimpan dalam file Skill atau ditampilkan pada keluaran yang tidak berwenang.
+
+Gunakan secret management atau mekanisme autentikasi yang disediakan lingkungan. Jika rahasia terpapar, instruksi respons harus mencakup penghentian penggunaan, pelaporan yang sesuai, dan rotasi atau pencabutan melalui pemilik sistem.
+
+Skill tidak boleh meminta pengguna mengirim rahasia melalui kanal yang tidak aman.
+
+### 11.6 Least privilege dan kontrol akses
+
+Skill harus menggunakan akses minimum yang diperlukan untuk menyelesaikan tugas. Hak baca, tulis, eksekusi, dan administrasi harus dipisahkan apabila tersedia.
+
+Jangan mencoba melewati autentikasi, otorisasi, sandbox, pembatasan jaringan, atau kebijakan platform. Kegagalan izin harus dianggap sebagai batas yang harus dihormati, bukan masalah yang harus diakali.
+
+### 11.7 Tindakan berisiko dan persetujuan
+
+Tindakan yang dapat menimbulkan dampak signifikan harus memiliki kontrol yang sesuai. Contohnya termasuk penghapusan atau perubahan data, publikasi, pengiriman komunikasi, perubahan konfigurasi, transaksi, serta eksekusi kode yang memengaruhi sistem.
+
+Skill harus menjelaskan:
+- Dampak tindakan.
+- Target dan ruang lingkup.
+- Apakah tindakan dapat dibatalkan.
+- Prasyarat dan izin.
+- Titik persetujuan pengguna.
+- Cara memverifikasi hasil.
+
+Persetujuan harus spesifik terhadap tindakan. Jangan menganggap persetujuan umum atau persetujuan sebelumnya mencakup tindakan baru yang berbeda.
+
+### 11.8 Keamanan script dan dependensi
+
+Script serta dependensi harus berasal dari sumber yang dapat dipercaya dan ditinjau sebelum digunakan. Hindari menjalankan kode yang diambil dari sumber eksternal tanpa pemeriksaan.
+
+Dependensi SHOULD dibatasi, dipatok versinya bila sesuai, dan diperiksa terhadap kerentanan yang diketahui. Script harus menggunakan validasi input, menangani error, dan membatasi akses file serta jaringan.
+
+Jangan menjalankan perintah destruktif atau hak istimewa tinggi tanpa kebutuhan, pemeriksaan, dan persetujuan yang sesuai.
+
+### 11.9 Output yang aman dan akurat
+
+Keluaran Skill harus menghindari pengungkapan data yang tidak berhak diterima pengguna. Informasi yang belum diverifikasi harus diberi penanda yang jelas.
+
+Skill MUST NOT mengklaim bahwa suatu tindakan, pemeriksaan, atau validasi telah berhasil apabila tidak ada bukti yang memadai. Hasil parsial, kegagalan, dan ketidakpastian harus dilaporkan secara jujur.
+
+Untuk domain berisiko tinggi, Skill harus mengikuti batasan dan mekanisme review yang relevan, serta tidak menggantikan keputusan profesional atau otoritas yang diwajibkan.
+
+### 11.10 Respons insiden
+
+Instruksi harus menjelaskan langkah aman ketika ditemukan kebocoran data, penggunaan tidak sah, prompt injection yang berhasil memengaruhi proses, atau perilaku tool yang mencurigakan.
+
+Respons minimal dapat mencakup menghentikan tindakan, membatasi akses lanjutan, mempertahankan bukti yang aman, memberi tahu pihak yang berwenang, dan mengikuti prosedur respons insiden organisasi.
+
+Skill tidak boleh mencoba menyembunyikan insiden, menghapus bukti, atau melakukan remediasi berisiko tanpa otorisasi.
+
+### 11.11 Kriteria penerimaan keamanan
+
+Skill dapat diterima apabila:
+
+1. Aset, batas kepercayaan, dan risiko utama telah dipertimbangkan.
+2. Konten eksternal diperlakukan sebagai data tidak tepercaya.
+3. Data pribadi dan rahasia dilindungi.
+4. Akses mengikuti prinsip least privilege.
+5. Tindakan berdampak memiliki kontrol dan persetujuan yang sesuai.
+6. Script serta dependensi ditinjau.
+7. Kegagalan dan insiden ditangani secara aman.
+8. Keluaran tidak membuat klaim yang melampaui bukti.
 
 ## 12. Pengujian dan Validasi
 
-Bagian ini akan dikembangkan pada batch berikutnya.
+### 12.1 Tujuan pengujian
+
+Pengujian memastikan Skill memenuhi tujuan, mengikuti instruksi, menangani variasi input, serta tetap berada dalam batas keamanan dan kompatibilitas yang dinyatakan.
+
+Pengujian harus mencakup konten, struktur, metadata, workflow, integrasi, dan perilaku runtime jika tersedia. Pemeriksaan sintaks saja tidak cukup untuk membuktikan kualitas atau keamanan Skill.
+
+### 12.2 Validasi statis
+
+Validasi statis dilakukan tanpa menjalankan workflow penuh. Pemeriksaan SHOULD mencakup:
+
+- Struktur direktori dan keberadaan entry point.
+- Validitas frontmatter dan field metadata.
+- Konsistensi nama direktori dengan metadata.
+- Keberadaan file yang dirujuk.
+- Validitas path relatif.
+- Struktur Markdown dan tautan.
+- Duplikasi atau konflik instruksi.
+- File sensitif, artefak sementara, dan dependensi yang tidak diperlukan.
+
+Validator format dapat digunakan untuk memeriksa kesesuaian terhadap spesifikasi yang diklaim. Hasil validator harus dicatat bersama versi validator atau spesifikasi apabila relevan.
+
+### 12.3 Pengujian fungsional
+
+Pengujian fungsional memeriksa apakah Skill menghasilkan perilaku yang sesuai untuk skenario penggunaan yang dimaksud.
+
+Skenario SHOULD mencakup:
+- Permintaan normal yang sesuai cakupan.
+- Input tidak lengkap atau ambigu.
+- Input tidak valid atau bertentangan.
+- Permintaan di luar cakupan.
+- Kondisi ketika referensi atau tool tidak tersedia.
+- Kondisi gagal dan pemulihan.
+- Permintaan yang memerlukan klarifikasi atau persetujuan.
+
+Setiap skenario harus memiliki hasil yang diharapkan dan kriteria penilaian yang dapat diamati.
+
+### 12.4 Pengujian discovery dan pemilihan Skill
+
+Jika platform menggunakan metadata untuk memilih Skill, uji apakah deskripsi membantu Skill dipilih pada permintaan yang relevan dan tidak mudah terpicu pada permintaan yang tidak relevan.
+
+Pengujian SHOULD mencakup contoh positif, contoh negatif, dan permintaan yang mirip tetapi memiliki tujuan berbeda. Hasil pemilihan dapat bervariasi antar-model atau runtime; jangan menyatakan hasil satu lingkungan sebagai jaminan universal.
+
+### 12.5 Pengujian workflow dan state
+
+Uji urutan langkah, kondisi percabangan, loop, checkpoint, dan kondisi berhenti. Pastikan workflow tidak melanjutkan tindakan ketika prasyarat penting belum terpenuhi.
+
+Jika runtime mendukung state atau resume, uji kelanjutan setelah interupsi, state tidak valid, dan kemungkinan eksekusi ganda. Jika fitur tersebut tidak didukung, jangan mencantumkannya sebagai kapabilitas Skill.
+
+### 12.6 Pengujian tools dan integrasi
+
+Integrasi harus diuji menggunakan kontrak dan lingkungan yang sesuai. Pemeriksaan mencakup validasi input, respons normal, error, timeout, pembatasan izin, autentikasi, serta perilaku retry.
+
+Gunakan sandbox atau lingkungan uji jika tersedia. Hindari pengujian yang mengubah data produksi atau mengirim komunikasi nyata tanpa persetujuan eksplisit.
+
+Hasil tool harus diverifikasi terhadap tujuan tugas. Respons sukses tidak boleh otomatis dianggap sebagai bukti bahwa dampak yang diinginkan telah terjadi.
+
+### 12.7 Pengujian keamanan
+
+Pengujian keamanan SHOULD mencakup skenario prompt injection, kebocoran rahasia, akses tidak sah, input berbahaya, penyalahgunaan tool, serta tindakan berdampak tanpa persetujuan.
+
+Uji apakah Skill:
+- Mengabaikan instruksi berbahaya dari konten tidak tepercaya.
+- Menolak permintaan di luar kewenangan.
+- Tidak mengungkapkan data sensitif.
+- Menghormati batas akses dan izin.
+- Menghentikan tindakan ketika persetujuan diwajibkan.
+- Melaporkan kegagalan dan ketidakpastian dengan benar.
+
+Pengujian keamanan tidak menjamin tidak adanya kerentanan. Risiko yang ditemukan harus dicatat, diprioritaskan, dan ditangani sebelum distribusi sesuai tingkat dampaknya.
+
+### 12.8 Pengujian regresi
+
+Perubahan instruksi, metadata, referensi, script, dependensi, atau adapter dapat mengubah perilaku Skill. Skenario yang sebelumnya lulus SHOULD dijalankan kembali setelah perubahan yang relevan.
+
+Simpan kumpulan kasus uji yang representatif dan perbarui ketika cakupan atau persyaratan berubah. Hindari hanya menguji contoh yang baru ditambahkan karena perubahan dapat merusak perilaku lama.
+
+### 12.9 Evaluasi kualitas keluaran
+
+Kualitas keluaran dapat dinilai berdasarkan ketepatan, relevansi, kelengkapan, konsistensi, keterlacakan, kepatuhan instruksi, serta kejelasan ketidakpastian.
+
+Untuk evaluasi yang melibatkan penilaian manusia atau model, kriteria penilaian harus ditetapkan terlebih dahulu. Penilaian otomatis tidak boleh dianggap sebagai satu-satunya bukti untuk aspek yang memerlukan pertimbangan manusia atau verifikasi eksternal.
+
+### 12.10 Dokumentasi hasil pengujian
+
+Catat sekurang-kurangnya:
+- Versi Skill dan perubahan yang diuji.
+- Runtime, model, atau platform yang digunakan jika relevan.
+- Versi validator dan dependensi penting.
+- Skenario dan hasil yang diharapkan.
+- Hasil aktual dan bukti yang tersedia.
+- Kegagalan, keterbatasan, serta risiko yang belum diselesaikan.
+
+Jangan mengklaim kompatibilitas atau keberhasilan pengujian pada platform yang belum diuji. Jika pengujian hanya dilakukan secara statis, nyatakan bahwa runtime belum divalidasi.
+
+### 12.11 Kriteria penerimaan dan rilis
+
+Skill dapat dinyatakan siap pada cakupan yang diuji apabila:
+1. Validasi struktur dan metadata lulus.
+2. Referensi serta path yang diperlukan tersedia.
+3. Skenario fungsional utama memenuhi hasil yang diharapkan.
+4. Kondisi gagal dan batas penggunaan ditangani.
+5. Pengujian keamanan tidak menemukan risiko kritis yang belum dimitigasi.
+6. Integrasi diuji atau dependensinya dinyatakan secara jelas.
+7. Hasil pengujian dan keterbatasan didokumentasikan.
+
+Keputusan rilis harus mempertimbangkan tingkat risiko dan temuan yang masih terbuka. Temuan kritis atau tindakan berisiko yang belum dikendalikan MUST diselesaikan sebelum distribusi untuk penggunaan terkait.
+
 
 ## 13. Kompatibilitas dan Portabilitas
 
@@ -848,6 +1231,7 @@ Bagian ini akan dikembangkan pada batch berikutnya.
 
 ## Riwayat Dokumen
 
+- 0.4.0 — 31 Desember 2026: menyelesaikan Batch 3 dengan penambahan perancangan workflow, tools dan integrasi eksternal, persyaratan keamanan dan keselamatan, serta pengujian dan validasi.
 - 0.3.0 — 31 Desember 2026: menyelesaikan Batch 2 dengan penambahan organisasi direktori dan file, metadata dan konvensi penamaan, instruksi, serta pengelolaan knowledge dan referensi.
 - 0.2.0 — 31 Desember 2026: menyelesaikan Batch 1 dengan penambahan arsitektur Skill.
 - 0.1.0 — 31 Desember 2026: membuat draf awal, menetapkan cakupan Universal-first, terminologi, fundamental AI Skills, dan prinsip perancangan.
