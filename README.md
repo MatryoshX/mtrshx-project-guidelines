@@ -64,10 +64,10 @@ panduan atribusi.
 
 Format atribusi yang disarankan ketika menggunakan kembali suatu dokumen:
 
-> **Judul:** [judul dokumen], versi [versi].\\
-> **Pencipta/atribusi:** MatryoshX.\\
-> **Sumber:** [tautan ke dokumen asli].\\
-> **Lisensi:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).\\
+> **Judul:** [judul dokumen], versi [versi].\
+> **Pencipta/atribusi:** MatryoshX.\
+> **Sumber:** [tautan ke dokumen asli].\
+> **Lisensi:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).\
 > **Perubahan:** [tidak ada perubahan / jelaskan perubahan yang dilakukan].
 
 Jika dokumen diterjemahkan, diringkas, diadaptasi, atau digabungkan dengan materi
