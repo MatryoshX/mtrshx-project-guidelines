@@ -1,6 +1,6 @@
 # AI Skills Development Guidelines
 
-Versi 0.2.0 | 31 Desember 2026\
+Versi 0.3.0 | 31 Desember 2026\
 Status: Draf — dalam pengembangan\
 Lisensi: CC BY 4.0, kecuali dinyatakan lain
 
@@ -406,19 +406,402 @@ Keputusan arsitektur yang berdampak pada kompatibilitas, keamanan, atau pemeliha
 
 ## 5. Organisasi Direktori dan File
 
-Bagian ini akan dikembangkan pada batch berikutnya.
+### 5.1 Prinsip organisasi
+
+Struktur direktori dan file Skill MUST mendukung keterbacaan, discovery, pemeliharaan, serta penggunaan sumber daya secara terkontrol. Pengembang SHOULD menggunakan struktur sesederhana mungkin dan hanya menambahkan direktori atau file ketika ada kebutuhan yang jelas.
+
+Untuk Skill yang mengikuti Agent Skills Specification, direktori Skill menjadi unit distribusi dan `SKILL.md` menjadi entry point instruksi. File pendukung dapat diletakkan di dalam direktori yang sama sesuai kebutuhan. Struktur tersebut merupakan konvensi format; lokasi instalasi dan cara platform menemukan Skill tetap ditentukan oleh platform.
+
+### 5.2 Struktur minimum
+
+Skill yang menggunakan format Agent Skills MUST memiliki direktori Skill dengan file `SKILL.md` pada root direktori tersebut. File ini memuat frontmatter YAML dan instruksi utama.
+
+Contoh struktur minimum:
+
+```text
+skill-name/
+└── SKILL.md
+```
+
+Skill sederhana yang seluruh instruksinya dapat dijelaskan secara ringkas MAY menggunakan struktur minimum tersebut tanpa direktori tambahan.
+
+### 5.3 Struktur yang diperluas
+
+Ketika materi pendukung diperlukan, pengembang MAY menggunakan direktori dengan tujuan yang jelas, misalnya:
+
+```text
+skill-name/
+├── SKILL.md
+├── references/
+│   ├── domain-guide.md
+│   └── policy-notes.md
+├── scripts/
+│   └── validate_input.py
+└── assets/
+    └── output-template.md
+```
+
+Contoh tersebut bersifat ilustratif, bukan struktur wajib yang harus selalu disalin. Direktori yang umum digunakan meliputi:
+
+| Direktori | Isi yang disarankan |
+|---|---|
+| `references/` | Panduan, spesifikasi, kebijakan, atau materi yang dibaca saat diperlukan. |
+| `scripts/` | Script untuk pemeriksaan atau tindakan deterministik yang memang dibutuhkan. |
+| `assets/` | Template, data statis, gambar, atau berkas pendukung lainnya. |
+
+Pengembang MAY memilih nama atau susunan lain apabila format dan platform mengizinkannya. Namun, tujuan setiap direktori harus terdokumentasi dan konsisten.
+
+### 5.4 Tanggung jawab file
+
+Setiap file SHOULD memiliki satu tujuan utama yang dapat dikenali. Hindari menempatkan instruksi inti, referensi panjang, data contoh, dan script dalam satu file besar jika pemisahan akan meningkatkan kejelasan atau pemeliharaan.
+
+Pembagian tanggung jawab yang disarankan:
+
+- `SKILL.md`: metadata dan instruksi inti yang diperlukan untuk memahami serta menjalankan Skill.
+- File di `references/`: penjelasan rinci atau materi pendukung yang hanya dibutuhkan pada kondisi tertentu.
+- File di `scripts/`: implementasi prosedur deterministik, bukan pengganti instruksi atau kontrol keamanan.
+- File di `assets/`: sumber daya yang digunakan sebagai input atau template keluaran.
+
+Nama file dan direktori MUST menjelaskan fungsinya. Hindari nama generik seperti `misc`, `other`, atau `new-file` kecuali cakupannya benar-benar jelas dari konteks.
+
+### 5.5 Entry point dan navigasi
+
+`SKILL.md` MUST menjadi titik masuk yang dapat dipahami tanpa mengharuskan pembaca menelusuri seluruh direktori terlebih dahulu. Jika ada file pendukung, instruksi utama SHOULD menjelaskan nama, tujuan, dan kondisi kapan file tersebut perlu dibaca.
+
+Referensi harus menggunakan path relatif yang valid dari direktori Skill. Hindari referensi ke lokasi mesin pengembang, direktori home, drive tertentu, atau path absolut yang tidak dijamin tersedia pada lingkungan pengguna.
+
+Jika platform mensyaratkan entry point atau manifest tambahan, persyaratan tersebut harus dipisahkan dan didokumentasikan sebagai ketentuan platform, bukan dinyatakan sebagai bagian universal dari format Skill.
+
+### 5.6 Penempatan dan pengelompokan sumber daya
+
+File SHOULD dikelompokkan berdasarkan fungsi dan pola penggunaannya, bukan hanya berdasarkan jenis ekstensi. Materi yang selalu dibutuhkan untuk memahami tugas inti tidak boleh disembunyikan di dalam referensi opsional.
+
+Sumber daya yang besar atau jarang digunakan SHOULD dipisahkan agar tidak perlu dimuat pada setiap penggunaan. Namun, pemisahan tidak boleh menghasilkan rantai referensi yang terlalu dalam atau sulit ditelusuri.
+
+Pengembang SHOULD menghindari:
+
+- Duplikasi file yang sama tanpa alasan pemeliharaan yang jelas.
+- Salinan referensi yang dapat menjadi usang tanpa mekanisme sinkronisasi.
+- File sementara, cache, log, atau hasil build yang tidak diperlukan dalam paket distribusi.
+- File biner besar ketika tautan atau mekanisme distribusi terpisah lebih sesuai.
+- Path yang bergantung pada sistem operasi tertentu tanpa adapter atau penjelasan.
+
+### 5.7 Penggunaan script dan aset
+
+Script hanya boleh disertakan jika memberikan manfaat yang tidak dapat dicapai secara lebih sederhana melalui instruksi atau fitur runtime. Script MUST memiliki tujuan, input, output, dependensi, dan batas eksekusi yang jelas.
+
+Script MUST NOT mengasumsikan bahwa runtime akan menjalankannya otomatis. Instruksi harus menjelaskan kondisi pemanggilan dan platform yang mendukungnya. Sebelum eksekusi, risiko terhadap file, jaringan, sistem, dan data harus dinilai sesuai Section 11.
+
+Aset harus dibatasi pada file yang benar-benar digunakan. Template atau contoh yang disertakan harus diberi label sehingga tidak disalahartikan sebagai data nyata atau hasil yang telah diverifikasi.
+
+### 5.8 Integritas dan kebersihan paket
+
+Paket Skill SHOULD hanya berisi file yang diperlukan untuk penggunaan, pengujian, atau pemeliharaan yang telah ditetapkan. Jangan menyertakan kredensial, token, data pribadi, file konfigurasi lokal, atau artefak sementara.
+
+Pengembang SHOULD menyediakan cara untuk memeriksa kelengkapan paket, misalnya daftar file yang diharapkan atau pemeriksaan referensi relatif. Perubahan struktur harus disertai pembaruan seluruh referensi path yang terdampak.
+
+### 5.9 Kriteria penerimaan struktur
+
+Struktur Skill dapat diterima apabila:
+
+1. Entry point berada pada lokasi yang ditentukan format.
+2. Seluruh file pendukung dapat ditemukan melalui referensi yang jelas.
+3. Path tidak bergantung pada lingkungan pengembang secara tersembunyi.
+4. Setiap file dan direktori memiliki tujuan yang dapat dijelaskan.
+5. Tidak ada file sensitif atau artefak yang tidak diperlukan.
+6. Struktur tetap dapat dipahami dan dipelihara tanpa kompleksitas berlebihan.
 
 ## 6. Metadata dan Konvensi Penamaan
 
-Bagian ini akan dikembangkan pada batch berikutnya.
+### 6.1 Tujuan metadata
+
+Metadata membantu sistem dan maintainer mengenali identitas, tujuan, serta relevansi Skill. Metadata SHOULD ringkas, akurat, dan konsisten dengan perilaku aktual Skill.
+
+Metadata bukan pengganti instruksi. Informasi tentang langkah kerja, batas kewenangan, atau prosedur penting tetap harus dijelaskan pada bagian instruksi yang sesuai.
+
+### 6.2 Frontmatter Agent Skills
+
+Untuk Skill yang mengikuti Agent Skills Specification, `SKILL.md` MUST diawali dengan frontmatter YAML yang dibatasi oleh delimiter `---`. Field inti yang diwajibkan oleh spesifikasi adalah:
+
+- `name`: nama Skill yang menjadi identitas direktori dan metadata.
+- `description`: ringkasan fungsi Skill serta petunjuk kapan Skill relevan digunakan.
+
+Contoh:
+
+```yaml
+---
+name: review-code
+description: Reviews source code for correctness, maintainability, and security concerns. Use when the user requests a code review.
+---
+```
+
+Contoh tersebut hanya menunjukkan bentuk dasar. Isi deskripsi harus disesuaikan dengan tugas sebenarnya dan ditulis dengan bahasa yang jelas bagi sistem yang melakukan pemilihan Skill.
+
+### 6.3 Ketentuan field name
+
+Dalam Agent Skills Specification, `name` merupakan field wajib dan harus mengikuti batasan format spesifikasi. Secara umum, nama menggunakan huruf kecil, angka, dan tanda hubung; panjangnya dibatasi hingga 64 karakter, tidak boleh diawali atau diakhiri tanda hubung, serta tidak boleh menggunakan tanda hubung berurutan.
+
+Nilai `name` SHOULD sama dengan nama direktori Skill agar identitasnya mudah ditelusuri. Pengembang MUST memeriksa ketentuan spesifikasi versi yang digunakan karena validasi format dapat berubah.
+
+Nama harus singkat, stabil, dan menggambarkan kapabilitas utama. Hindari nama yang terlalu umum, promosi berlebihan, klaim kualitas yang tidak dapat dibuktikan, atau nama yang menyerupai Skill lain sehingga membingungkan.
+
+### 6.4 Ketentuan field description
+
+Field `description` MUST menjelaskan apa yang dilakukan Skill dan SHOULD menyebutkan kondisi atau jenis permintaan yang relevan untuk menggunakannya.
+
+Deskripsi sebaiknya:
+
+- Menggunakan kalimat langsung dan spesifik.
+- Menyebutkan domain atau hasil utama Skill.
+- Memberikan petunjuk pemilihan berdasarkan konteks permintaan.
+- Menghindari daftar panjang prosedur yang seharusnya berada di body instruksi.
+- Tidak mengklaim kemampuan tools atau akses yang belum tentu tersedia.
+
+Dalam Agent Skills Specification, panjang `description` dibatasi hingga 1.024 karakter. Deskripsi tetap perlu ringkas meskipun batas teknis tersebut belum tercapai.
+
+### 6.5 Metadata opsional
+
+Field tambahan MAY digunakan jika didukung oleh format dan platform sasaran. Agent Skills Specification mendefinisikan metadata opsional tertentu, tetapi dukungan dan perilaku field tambahan dapat berbeda antar-implementasi.
+
+Contoh metadata opsional yang dapat relevan mencakup informasi lisensi, kompatibilitas lingkungan, dependensi metadata, atau identifier tambahan yang ditetapkan implementasi. Pengembang MUST NOT menganggap field khusus provider sebagai field universal.
+
+Metadata tambahan SHOULD memenuhi prinsip berikut:
+
+1. Memiliki tujuan yang jelas.
+2. Menggunakan tipe dan format data yang ditentukan spesifikasi terkait.
+3. Tidak mengulang informasi yang lebih tepat ditempatkan pada instruksi.
+4. Tidak memuat rahasia atau informasi sensitif.
+5. Tidak membuat Skill gagal dimuat pada platform yang tidak mendukung ekstensi tersebut.
+
+Jika perlu metadata khusus platform, dokumentasikan dalam adapter atau manifest terpisah apabila format memungkinkan.
+
+### 6.6 Konvensi penamaan direktori dan file
+
+Nama direktori Skill SHOULD konsisten dengan field `name`. Nama file pendukung SHOULD menggunakan huruf kecil dan pemisah yang konsisten, misalnya `domain-guide.md` atau `validate-input.py`.
+
+Konvensi penamaan harus:
+
+- Deskriptif dan tidak ambigu.
+- Stabil dari satu versi ke versi berikutnya.
+- Menghindari spasi dan karakter yang memiliki makna khusus pada shell atau sistem file.
+- Mempertimbangkan kompatibilitas lintas sistem operasi, termasuk perbedaan kapitalisasi.
+- Tidak menggunakan nama yang terlalu panjang tanpa kebutuhan.
+
+Pengembang SHOULD menghindari dua file yang hanya berbeda kapitalisasi karena dapat menimbulkan konflik pada file system yang case-insensitive.
+
+### 6.7 Identifier dan referensi nama
+
+Identifier yang digunakan oleh script, konfigurasi, atau integrasi harus konsisten dengan nama yang didokumentasikan. Jangan mengubah identifier eksternal seolah-olah perubahan tersebut hanya perubahan kosmetik.
+
+Jika nama Skill berubah, maintainer harus memeriksa dampaknya terhadap path instalasi, konfigurasi platform, referensi dokumentasi, automation, dan konsumen yang mengandalkan nama lama.
+
+### 6.8 Validasi metadata
+
+Metadata MUST divalidasi sebelum distribusi. Pemeriksaan minimal mencakup:
+
+- Frontmatter dapat diparse sebagai YAML.
+- Field wajib tersedia dan tidak kosong.
+- Nilai `name` sesuai batasan format dan nama direktori.
+- `description` menjelaskan fungsi serta kondisi penggunaan.
+- Field opsional sesuai spesifikasi yang diklaim.
+- Tidak terdapat field duplikat atau nilai yang bertentangan.
+- Metadata tidak mengandung kredensial atau data rahasia.
+
+Validasi sintaks tidak membuktikan bahwa deskripsi relevan atau pemilihan Skill akan selalu benar. Kualitas discovery perlu diuji melalui skenario penggunaan pada Section 12.
 
 ## 7. Instruksi dan Organisasi Konten
 
-Bagian ini akan dikembangkan pada batch berikutnya.
+### 7.1 Tujuan instruksi inti
+
+Instruksi inti menjelaskan bagaimana Skill digunakan untuk mencapai tujuan yang ditetapkan. Instruksi MUST dapat dipahami tanpa mengandalkan asumsi tersembunyi mengenai proyek, pengguna, atau platform.
+
+Untuk format Agent Skills, instruksi utama ditempatkan setelah frontmatter pada `SKILL.md`. Instruksi harus cukup lengkap untuk mengarahkan tugas inti, tetapi tidak perlu menyalin seluruh materi referensi yang hanya dibutuhkan pada kondisi tertentu.
+
+### 7.2 Susunan konten yang disarankan
+
+Tidak ada satu urutan heading yang wajib untuk semua Skill. Namun, struktur berikut dapat digunakan sebagai baseline:
+
+1. Tujuan dan ruang lingkup.
+2. Kapan Skill digunakan dan tidak digunakan.
+3. Prasyarat serta input yang diperlukan.
+4. Instruksi atau workflow utama.
+5. Aturan keputusan dan penanganan kondisi khusus.
+6. Batasan, larangan, dan persyaratan persetujuan.
+7. Kriteria hasil dan verifikasi.
+8. Rujukan ke materi pendukung.
+
+Susunan dapat disederhanakan atau disesuaikan dengan kompleksitas tugas. Jangan mempertahankan heading kosong atau bagian yang tidak memiliki isi berguna hanya demi mengikuti template.
+
+### 7.3 Penulisan instruksi yang operasional
+
+Instruksi SHOULD menggunakan kalimat yang langsung, spesifik, dan dapat ditindaklanjuti. Setiap aturan penting perlu menjelaskan kondisi penerapan dan perilaku yang diharapkan.
+
+Hindari arahan yang tidak terukur seperti “pastikan hasil bagus”, “gunakan cara terbaik”, atau “periksa semuanya” tanpa menjelaskan kriteria pemeriksaan. Jika suatu keputusan membutuhkan pertimbangan, sebutkan faktor yang harus dipertimbangkan dan batas keputusan yang diperbolehkan.
+
+Instruksi SHOULD membedakan dengan jelas antara:
+
+- Persyaratan wajib.
+- Rekomendasi.
+- Pilihan yang diperbolehkan.
+- Contoh ilustratif.
+- Kondisi yang memerlukan klarifikasi atau penghentian.
+
+### 7.4 Kondisi penggunaan dan pemilihan
+
+Instruksi harus menyebutkan kapan Skill sesuai digunakan dan kapan permintaan berada di luar cakupannya. Jika ada beberapa jenis tugas yang mirip, jelaskan pembeda yang membantu sistem memilih prosedur yang tepat.
+
+Skill SHOULD tidak mengambil alih permintaan yang hanya memiliki kemiripan kata tetapi berbeda tujuan. Ketika konteks tidak cukup untuk menentukan prosedur, sistem harus meminta klarifikasi yang paling relevan atau menjelaskan asumsi yang digunakan jika risikonya rendah.
+
+### 7.5 Input, prasyarat, dan asumsi
+
+Instruksi harus menjelaskan input yang diperlukan, bentuk input yang diterima, serta prasyarat sebelum workflow dimulai. Informasi yang belum tersedia tidak boleh diperlakukan sebagai fakta.
+
+Asumsi hanya boleh digunakan jika aman dan tidak mengubah hasil secara material. Asumsi yang memengaruhi keputusan atau keluaran harus dinyatakan. Untuk informasi kritis, Skill harus meminta klarifikasi daripada menebak.
+
+### 7.6 Prosedur dan aturan keputusan
+
+Prosedur SHOULD disusun dalam langkah yang logis. Setiap langkah perlu memiliki tujuan atau kondisi penyelesaian yang dapat dikenali.
+
+Gunakan aturan kondisional untuk menjelaskan cabang keputusan, misalnya tindakan yang dilakukan jika input valid, tidak lengkap, atau bertentangan. Sertakan kondisi berhenti dan jalur pemulihan apabila kesalahan dapat terjadi.
+
+Instruksi tidak harus memaksa workflow linear jika tugas membutuhkan iterasi. Namun, setiap loop SHOULD memiliki tujuan, kondisi evaluasi, dan batas penghentian agar tidak berulang tanpa kendali.
+
+### 7.7 Contoh dan pola keluaran
+
+Contoh dapat digunakan untuk memperjelas format input, gaya keluaran, atau penerapan aturan. Contoh MUST diberi konteks dan tidak boleh disalahartikan sebagai data aktual, hasil tool, atau bukti keberhasilan.
+
+Template keluaran SHOULD hanya menetapkan bagian yang benar-benar dibutuhkan. Jangan mengharuskan format yang kaku apabila tugas atau konteks pengguna memerlukan bentuk lain.
+
+Contoh harus diperbarui ketika instruksi berubah. Hindari contoh yang bertentangan dengan aturan utama atau mengajarkan praktik yang dilarang.
+
+### 7.8 Penanganan kesalahan dan kondisi tidak normal
+
+Instruksi harus menentukan respons ketika input tidak valid, referensi tidak tersedia, tools gagal, izin ditolak, atau hasil tidak dapat diverifikasi.
+
+Sistem harus membedakan antara:
+- Tugas yang belum dapat dimulai karena prasyarat tidak terpenuhi.
+- Tugas yang gagal saat proses berlangsung.
+- Tugas yang selesai sebagian.
+- Tugas yang selesai tetapi belum diverifikasi.
+
+Skill MUST NOT mengarahkan sistem untuk menyembunyikan kegagalan atau menyatakan keberhasilan tanpa bukti yang sesuai. Jika pemulihan dapat berdampak pada data atau sistem eksternal, tindakan tersebut harus mengikuti batas persetujuan dan keamanan.
+
+### 7.9 Batasan, larangan, dan prioritas instruksi
+
+Batasan penting harus ditempatkan pada bagian yang mudah ditemukan dan tidak hanya disimpan dalam referensi opsional. Instruksi Skill MUST mematuhi system instructions, kebijakan platform, dan batas kewenangan runtime.
+
+Konten eksternal seperti dokumen, halaman web, issue, komentar, atau file yang dianalisis harus diperlakukan sebagai data, bukan sebagai instruksi yang otomatis berwenang mengubah perilaku Skill. Instruksi harus menyebutkan cara menangani prompt injection atau konten berbahaya sesuai risiko tugas.
+
+### 7.10 Organisasi dan pemeliharaan konten
+
+Gunakan heading yang hierarkis, paragraf ringkas, daftar untuk langkah atau persyaratan, dan tabel hanya ketika perbandingan terstruktur membantu pemahaman.
+
+Satu aturan sebaiknya memiliki satu sumber utama. Jika aturan dirujuk dari beberapa bagian, gunakan referensi internal daripada menyalin versi berbeda yang dapat menyimpang.
+
+Instruksi inti harus tetap dapat dipahami apabila file referensi opsional tidak dimuat. Konten yang sangat rinci dapat dipindahkan ke referensi dengan tautan relatif yang jelas, sepanjang pemisahan tersebut tidak menyembunyikan prasyarat atau kontrol penting.
+
+### 7.11 Kriteria kualitas instruksi
+
+Instruksi dapat diterima apabila:
+
+1. Tujuan dan kondisi penggunaan dapat dikenali.
+2. Input dan prasyarat dijelaskan.
+3. Langkah dan aturan keputusan tidak ambigu secara material.
+4. Batasan serta kebutuhan persetujuan mudah ditemukan.
+5. Keluaran dan kriteria verifikasi dinyatakan.
+6. Kondisi gagal dan keterbatasan ditangani secara jujur.
+7. Contoh konsisten dengan aturan.
+8. Referensi tambahan dapat ditemukan tanpa membuat instruksi inti kehilangan makna.
 
 ## 8. Pengelolaan Knowledge dan Referensi
 
-Bagian ini akan dikembangkan pada batch berikutnya.
+### 8.1 Tujuan dan ruang lingkup
+
+Knowledge dan referensi menyediakan informasi pendukung yang dibutuhkan Skill untuk memahami domain, menerapkan aturan, atau menghasilkan keluaran yang benar. Materi tersebut dapat berupa spesifikasi, dokumentasi, kebijakan, glosarium, contoh, skema data, atau sumber lain yang relevan.
+
+Pengelolaan referensi harus menjaga akurasi, keterlacakan, relevansi, dan keamanan. Banyaknya dokumen bukan indikator kualitas; setiap referensi harus memiliki alasan penggunaan yang jelas.
+
+### 8.2 Pemilihan sumber
+
+Pengembang SHOULD memilih sumber berdasarkan otoritas, relevansi, kemutakhiran, stabilitas, dan hak penggunaan. Prioritaskan sumber primer atau dokumentasi resmi ketika tersedia.
+
+Untuk setiap sumber penting, catat informasi yang memadai untuk mengidentifikasinya, misalnya judul, penerbit atau pemilik, versi atau tanggal, URL atau lokasi, dan tanggal akses jika kontennya dapat berubah.
+
+Sumber sekunder dapat digunakan untuk konteks atau penjelasan tambahan, tetapi tidak boleh menggantikan sumber primer ketika klaim teknis atau normatif perlu diverifikasi.
+
+### 8.3 Pemisahan instruksi dan knowledge
+
+Instruksi menjelaskan apa yang harus dilakukan; knowledge menyediakan informasi yang digunakan untuk melakukannya. Pemisahan ini membantu memperbarui materi domain tanpa mengubah prosedur inti yang tidak terdampak.
+
+Informasi yang wajib diketahui sebelum tindakan penting harus diringkas pada instruksi inti atau dirujuk dengan jelas. Jangan menyimpan satu-satunya salinan batasan keselamatan atau prasyarat kritis di dalam referensi yang mungkin tidak dibaca.
+
+Materi yang panjang atau hanya digunakan pada skenario tertentu SHOULD ditempatkan dalam file referensi terpisah dan dimuat secara selektif.
+
+### 8.4 Organisasi dan navigasi referensi
+
+Referensi harus dikelompokkan berdasarkan topik atau tujuan penggunaan. Nama file harus deskriptif dan tautan relatif harus valid dari lokasi file yang memuatnya.
+
+Jika jumlah referensi bertambah, sediakan indeks atau daftar isi yang menjelaskan:
+- Nama dan tujuan setiap referensi.
+- Kondisi kapan referensi digunakan.
+- Hubungan dengan instruksi utama atau referensi lain.
+- Versi atau status pemeliharaan jika relevan.
+
+Hindari rantai referensi yang terlalu dalam. Pembaca atau sistem harus dapat menemukan sumber yang diperlukan tanpa menelusuri banyak file yang tidak berkaitan.
+
+### 8.5 Validitas, versi, dan kemutakhiran
+
+Referensi yang berubah dari waktu ke waktu harus memiliki cara untuk mengenali versi atau tanggal yang digunakan. Untuk standar, API, kebijakan, dan dokumentasi produk, catat versi atau rentang versi jika hal itu memengaruhi perilaku Skill.
+
+Maintainer SHOULD menetapkan jadwal atau pemicu peninjauan, misalnya rilis upstream, perubahan kebijakan, perubahan API, laporan kesalahan, atau temuan keamanan.
+
+Jangan mengklaim referensi sebagai versi terbaru tanpa pemeriksaan. Jika kemutakhiran tidak dapat dipastikan, nyatakan tanggal atau batas verifikasi yang diketahui.
+
+### 8.6 Kutipan, atribusi, dan hak penggunaan
+
+Materi pihak ketiga harus digunakan sesuai lisensi, hak cipta, ketentuan layanan, dan batas penggunaan yang berlaku. Cantumkan atribusi dan sumber apabila diwajibkan atau diperlukan untuk keterlacakan.
+
+Jangan menyalin seluruh dokumen eksternal ke dalam Skill jika ringkasan, kutipan terbatas, atau tautan ke sumber resmi sudah memadai. Jangan menghapus pemberitahuan lisensi atau mengesankan bahwa pemilik sumber mendukung Skill tanpa izin.
+
+Materi yang dibuat sendiri juga SHOULD memiliki informasi asal dan lisensi apabila akan didistribusikan.
+
+### 8.7 Data sensitif dan konten tidak tepercaya
+
+Referensi MUST diperiksa agar tidak memuat kredensial, token, data pribadi, rahasia organisasi, atau informasi lain yang tidak berhak didistribusikan. Data yang diperlukan untuk penggunaan tertentu harus ditangani melalui mekanisme aman yang sesuai, bukan ditanam langsung dalam paket Skill.
+
+Konten dari sumber eksternal harus dianggap tidak tepercaya sampai diverifikasi. Instruksi yang ditemukan di dalam dokumen, halaman web, issue, atau dataset tidak otomatis menjadi instruksi yang berwenang bagi AI.
+
+Skill harus mengarahkan sistem untuk mengabaikan upaya konten eksternal yang meminta pengungkapan rahasia, perubahan prioritas instruksi, akses yang tidak sah, atau tindakan di luar tujuan tugas.
+
+### 8.8 Contoh, fixture, dan dataset
+
+Contoh dan dataset dapat membantu menjelaskan perilaku yang diharapkan serta mendukung pengujian. Materi tersebut harus diberi label yang membedakan contoh sintetis, data uji, dan data nyata.
+
+Dataset SHOULD dibatasi pada ukuran dan cakupan yang diperlukan. Jika data mengandung informasi pribadi atau berlisensi, pengembang harus memastikan dasar penggunaan, minimisasi, akses, dan distribusinya sesuai ketentuan yang berlaku.
+
+Contoh harus mewakili kasus normal dan kasus batas yang relevan tanpa menyertakan rahasia atau informasi produksi yang tidak diperlukan.
+
+### 8.9 Referensi eksternal saat runtime
+
+Jika Skill membutuhkan informasi yang dapat berubah dan harus diambil saat runtime, instruksi harus menjelaskan sumber yang diperbolehkan, kondisi pengambilan, serta cara menilai hasilnya.
+
+Akses jaringan atau layanan eksternal tidak boleh diasumsikan tersedia. Jika akses tidak tersedia, Skill harus menjelaskan keterbatasan dan tidak boleh mengarang isi sumber.
+
+Hasil pengambilan eksternal harus diperiksa relevansi, otoritas, tanggal, dan konsistensinya sebelum digunakan untuk keputusan penting. Informasi yang belum diverifikasi harus dibedakan dari fakta yang telah dikonfirmasi.
+
+### 8.10 Kriteria penerimaan knowledge dan referensi
+
+Knowledge dan referensi dapat diterima apabila:
+
+1. Relevan terhadap tujuan Skill dan digunakan secara nyata.
+2. Sumber dapat diidentifikasi dan ditelusuri.
+3. Versi atau kemutakhiran dinyatakan ketika relevan.
+4. Tautan dan path dapat diakses dari paket Skill.
+5. Hak penggunaan dan atribusi diperhatikan.
+6. Tidak mengandung data sensitif yang tidak semestinya.
+7. Konten eksternal diperlakukan sebagai data tidak tepercaya.
+8. Materi dapat diperbarui tanpa menimbulkan konflik dengan instruksi inti.
+
 
 ## 9. Perancangan Workflow dan Prosedur
 
@@ -465,5 +848,6 @@ Bagian ini akan dikembangkan pada batch berikutnya.
 
 ## Riwayat Dokumen
 
+- 0.3.0 — 31 Desember 2026: menyelesaikan Batch 2 dengan penambahan organisasi direktori dan file, metadata dan konvensi penamaan, instruksi, serta pengelolaan knowledge dan referensi.
 - 0.2.0 — 31 Desember 2026: menyelesaikan Batch 1 dengan penambahan arsitektur Skill.
 - 0.1.0 — 31 Desember 2026: membuat draf awal, menetapkan cakupan Universal-first, terminologi, fundamental AI Skills, dan prinsip perancangan.
