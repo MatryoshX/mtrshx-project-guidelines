@@ -7,6 +7,7 @@ independen di masing-masing dokumen.
 
 ## [Unreleased]
 
+- Mengembangkan AI Skills Development Guidelines menjadi versi 0.3.0 dengan penyelesaian Batch 2 (section 5–8), mencakup struktur direktori dan file, metadata, instruksi, serta knowledge dan referensi.
 - Mengembangkan AI Skills Development Guidelines menjadi versi 0.2.0 dengan penyelesaian Batch 1 (section 1–4), termasuk arsitektur Skill.
 - Menambahkan Native Desktop Implementation Guidelines versi 0.1.0 sebagai baseline awal yang telah disetujui, mencakup 16 section untuk Windows, macOS, dan Linux.
 
