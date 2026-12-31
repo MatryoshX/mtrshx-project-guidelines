@@ -15,6 +15,7 @@ dapat memilih tingkat penerapan dan mencatat penyimpangan yang beralasan.
 | `guidelines/software-development/` | Pedoman pengembangan perangkat lunak dan Git |
 | `guidelines/ui-ux-design/` | Prinsip universal dan standar desain UI/UX |
 | `guidelines/native-desktop/` | Pedoman implementasi teknis aplikasi desktop native lintas platform |
+| `guidelines/ai-development/` | Pedoman pengembangan AI Skills dan workflow berbantuan AI |
 
 ## Mulai menggunakan
 
@@ -24,8 +25,9 @@ dapat memilih tingkat penerapan dan mencatat penyimpangan yang beralasan.
 3. Untuk perancangan antarmuka, gunakan [UI/UX Design Guidelines](guidelines/ui-ux-design/UI-UX-DESIGN-GUIDELINES.md)
    sebagai acuan prinsip universal.
 4. Untuk implementasi aplikasi desktop native, gunakan [Native Desktop Implementation Guidelines](guidelines/native-desktop/NATIVE-DESKTOP-IMPLEMENTATION-GUIDELINES.md) sebagai acuan teknis lintas platform (Windows, macOS, dan Linux). Dokumen ini masih dalam pengembangan.
-5. Pilih tingkat penerapan yang sesuai dengan risiko dan ukuran proyek.
-6. Catat keputusan atau penyimpangan khusus proyek di dokumen acuan proyek itu sendiri.
+5. Untuk merancang dan mengembangkan AI Skills, gunakan [AI Skills Development Guidelines](guidelines/ai-development/AI-SKILLS-DEVELOPMENT-GUIDELINES.md). Dokumen ini masih dalam pengembangan.
+6. Pilih tingkat penerapan yang sesuai dengan risiko dan ukuran proyek.
+7. Catat keputusan atau penyimpangan khusus proyek di dokumen acuan proyek itu sendiri.
 
 ## Versi dan rilis
 
@@ -89,4 +91,5 @@ Perubahan substantif pada pedoman harus memperbarui versi dokumen dan dicatat di
 Repository ini telah diinisialisasi dan rilis publik pertamanya telah
 diterbitkan. Pedoman tata kelola dan pengembangan perangkat lunak tersedia.
 UI/UX Design Guidelines versi 0.1.0 telah tersedia di branch `main` sebagai
-acuan prinsip desain universal.
+acuan prinsip desain universal. Native Desktop Implementation Guidelines dan
+AI Skills Development Guidelines sedang dalam pengembangan.
