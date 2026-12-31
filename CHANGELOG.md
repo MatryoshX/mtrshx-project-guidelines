@@ -7,6 +7,7 @@ independen di masing-masing dokumen.
 
 ## [Unreleased]
 
+- Menambahkan draf AI Skills Development Guidelines versi 0.1.0 dengan pendekatan Universal-first dan cakupan 16 section.
 - Menambahkan Native Desktop Implementation Guidelines versi 0.1.0 sebagai baseline awal yang telah disetujui, mencakup 16 section untuk Windows, macOS, dan Linux.
 
 - Menetapkan Repository Governance Guidelines versi 1.0 sebagai pedoman yang berlaku.
