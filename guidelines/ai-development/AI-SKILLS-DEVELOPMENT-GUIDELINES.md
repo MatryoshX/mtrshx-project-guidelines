@@ -1,6 +1,6 @@
 # AI Skills Development Guidelines
 
-Versi 0.4.0 | 31 Desember 2026\
+Versi 0.5.0 | 31 Desember 2026\
 Status: Draf — dalam pengembangan\
 Lisensi: CC BY 4.0, kecuali dinyatakan lain
 
@@ -1204,19 +1204,400 @@ Keputusan rilis harus mempertimbangkan tingkat risiko dan temuan yang masih terb
 
 ## 13. Kompatibilitas dan Portabilitas
 
-Bagian ini akan dikembangkan pada batch berikutnya.
+### 13.1 Tujuan kompatibilitas
+
+Kompatibilitas menjelaskan sejauh mana Skill dapat ditemukan, dimuat, dipahami, dan digunakan pada kombinasi platform, model, serta runtime tertentu. Portabilitas menjelaskan kemudahan memindahkan Skill antarlingkungan tanpa perubahan atau dengan adaptasi yang terbatas.
+
+Pengembang MUST membedakan kompatibilitas format, kompatibilitas instruksi, dan kompatibilitas eksekusi. Kesesuaian struktur file terhadap suatu spesifikasi tidak membuktikan bahwa platform dapat menemukan Skill, menjalankan script, menyediakan tools, atau mempertahankan state.
+
+### 13.2 Lapisan kompatibilitas
+
+Evaluasi kompatibilitas SHOULD mempertimbangkan lapisan berikut:
+
+| Lapisan | Aspek yang diperiksa |
+|---|---|
+| Format dan struktur | Struktur direktori, nama file, frontmatter, serta field metadata sesuai spesifikasi yang dinyatakan. |
+| Discovery dan loading | Kemampuan platform menemukan, memuat, dan mengaktifkan Skill. |
+| Interpretasi instruksi | Kemampuan model dan runtime memahami instruksi, referensi, serta aturan penggunaan. |
+| Tools dan integrasi | Ketersediaan nama tool, kontrak input/output, autentikasi, dan izin yang diperlukan. |
+| Eksekusi | Dukungan terhadap script, bahasa, dependensi, filesystem, jaringan, dan lingkungan eksekusi. |
+| State dan workflow | Dukungan terhadap konteks lintas langkah, resume, delegasi, atau eksekusi paralel apabila diperlukan. |
+| Keamanan | Kesesuaian mekanisme izin, persetujuan, isolasi, dan penanganan data dengan persyaratan Skill. |
+
+Skill MUST menyatakan lapisan yang telah divalidasi dan tidak boleh menyimpulkan kompatibilitas penuh hanya dari keberhasilan validasi format.
+
+### 13.3 Standar dan spesifikasi format
+
+Jika menggunakan Agent Skills Specification, pengembang SHOULD mencatat versi atau tanggal acuan spesifikasi yang digunakan dan memvalidasi struktur terhadap ketentuan yang relevan.
+
+Ketika spesifikasi berubah, maintainer harus menilai apakah perubahan tersebut memengaruhi metadata, struktur, validasi, atau perilaku Skill. Dukungan terhadap ekstensi atau field khusus provider harus dipisahkan dari metadata inti apabila memungkinkan.
+
+Klaim “sesuai spesifikasi” harus dibatasi pada versi dan aspek yang benar-benar diperiksa. Jangan menganggap spesifikasi format sebagai standar universal untuk seluruh platform AI.
+
+### 13.4 Matriks kompatibilitas
+
+Skill yang ditujukan untuk lebih dari satu lingkungan SHOULD memiliki matriks kompatibilitas. Informasi minimal dapat mencakup:
+
+- Nama platform atau runtime dan versi yang diuji.
+- Model atau keluarga model apabila relevan.
+- Versi spesifikasi atau validator.
+- Status discovery dan loading.
+- Status dukungan tools, script, dan dependensi.
+- Batasan yang ditemukan dan workaround yang tersedia.
+- Tanggal pengujian atau versi Skill yang diuji.
+
+Gunakan status yang konsisten, misalnya **Terverifikasi**, **Terverifikasi dengan batasan**, **Belum diuji**, atau **Tidak didukung**. Status tersebut harus didasarkan pada bukti dan tidak boleh menyiratkan pengujian yang tidak dilakukan.
+
+### 13.5 Pemisahan inti portabel dan adapter platform
+
+Instruksi, knowledge, serta workflow inti SHOULD tetap independen dari provider selama memungkinkan. Konfigurasi, wrapper, atau adapter khusus platform dapat digunakan untuk menghubungkan inti tersebut dengan mekanisme runtime tertentu.
+
+Adapter harus memiliki tanggung jawab dan batas yang jelas. Perubahan pada adapter tidak boleh diam-diam mengubah kebijakan keamanan atau tujuan inti Skill.
+
+Jika pemisahan fisik tidak praktis, gunakan penanda dan dokumentasi yang jelas untuk membedakan bagian universal dari bagian khusus platform.
+
+### 13.6 Pengelolaan dependensi dan fitur khusus
+
+Dependensi eksternal harus dinyatakan bersama versi atau rentang versi yang didukung, sumber, prasyarat, dan dampaknya jika tidak tersedia.
+
+Fitur khusus platform hanya boleh digunakan jika kebutuhan dan manfaatnya jelas. Dokumentasikan:
+- Platform dan versi yang memerlukan fitur tersebut.
+- Perilaku atau kapabilitas yang bergantung padanya.
+- Konfigurasi dan izin yang diperlukan.
+- Alternatif atau fallback jika tersedia.
+- Dampak ketika fitur tidak tersedia.
+
+Skill MUST NOT mengklaim bahwa fallback setara dengan fitur utama apabila terdapat perbedaan hasil, keamanan, atau tingkat keandalan.
+
+### 13.7 Portabilitas path, data, dan eksekusi
+
+Path file SHOULD menggunakan referensi relatif terhadap direktori Skill apabila sesuai. Hindari ketergantungan pada lokasi absolut, nama pengguna, struktur direktori mesin pengembang, atau konfigurasi lokal yang tidak terdokumentasi.
+
+Format data, encoding, newline, dan asumsi sistem operasi harus dinyatakan jika memengaruhi pemrosesan. Script lintas platform harus diuji pada sistem operasi yang diklaim didukung; jangan mengasumsikan perilaku shell, permission, atau utilitas sistem identik.
+
+Konten inti sebaiknya dapat dibaca tanpa menjalankan script. Apabila eksekusi script wajib, persyaratan runtime dan kegagalan akibat ketidaktersediaannya harus dijelaskan.
+
+### 13.8 Strategi fallback dan degradasi kemampuan
+
+Jika sebagian kapabilitas tidak tersedia, Skill SHOULD menentukan apakah tugas dapat dilanjutkan dengan kemampuan yang tersisa, perlu meminta input pengguna, atau harus dihentikan.
+
+Fallback harus:
+- Menjaga persyaratan keamanan dan privasi.
+- Menjelaskan perubahan kualitas atau cakupan hasil.
+- Tidak menyamarkan kegagalan integrasi sebagai keberhasilan.
+- Tidak mengganti tindakan eksternal dengan simulasi tanpa menyatakannya.
+- Meminta persetujuan baru apabila fallback mengubah dampak atau risiko tindakan.
+
+Jika tidak ada jalur aman yang memenuhi tujuan, Skill harus berhenti dan menjelaskan keterbatasannya.
+
+### 13.9 Pengujian lintas platform dan lintas runtime
+
+Pengujian lintas lingkungan harus menggunakan skenario representatif yang sama sejauh memungkinkan. Perbedaan hasil, interpretasi instruksi, ketersediaan tool, dan perilaku error perlu dicatat.
+
+Pengujian SHOULD memprioritaskan platform yang secara eksplisit dinyatakan sebagai target dukungan. Pengujian pada satu platform tidak dapat digunakan sebagai bukti dukungan pada platform lain.
+
+Setiap perubahan yang memengaruhi format, metadata, adapter, dependensi, atau kontrak tool harus memicu penilaian ulang terhadap matriks kompatibilitas.
+
+### 13.10 Kriteria penerimaan kompatibilitas
+
+Skill dapat menyatakan tingkat kompatibilitasnya apabila:
+1. Format dan struktur telah diperiksa terhadap spesifikasi yang disebutkan.
+2. Mekanisme discovery dan loading telah diuji atau dinyatakan belum diverifikasi.
+3. Dependensi serta kebutuhan runtime didokumentasikan.
+4. Fitur khusus platform dan batasannya dapat dikenali.
+5. Fallback tidak melewati kontrol keamanan.
+6. Klaim dukungan dibatasi pada lingkungan yang memiliki bukti pengujian.
+7. Matriks kompatibilitas diperbarui untuk versi Skill yang dirilis.
 
 ## 14. Versioning dan Pemeliharaan
 
-Bagian ini akan dikembangkan pada batch berikutnya.
+### 14.1 Tujuan versioning
+
+Versioning menyediakan identitas yang stabil untuk setiap rilis Skill dan membantu pengguna memahami perubahan, kompatibilitas, serta risiko pembaruan.
+
+Setiap Skill yang didistribusikan SHOULD memiliki nomor versi. Versi harus dapat ditelusuri ke konten, dependensi, dan catatan perubahan yang membentuk rilis tersebut.
+
+### 14.2 Skema versi
+
+Pengembang SHOULD menggunakan Semantic Versioning (SemVer) untuk versi Skill yang memiliki kontrak perilaku atau kompatibilitas yang dapat diidentifikasi, dengan format `MAJOR.MINOR.PATCH`.
+
+Pedoman umum:
+- **MAJOR** dinaikkan ketika terjadi perubahan tidak kompatibel pada kontrak, metadata wajib, perilaku utama, atau persyaratan penggunaan.
+- **MINOR** dinaikkan ketika kapabilitas baru ditambahkan dengan tetap menjaga kompatibilitas yang dinyatakan.
+- **PATCH** dinaikkan untuk perbaikan yang tidak mengubah kontrak publik atau cakupan secara tidak kompatibel.
+
+Versi pra-rilis dan metadata build MAY digunakan sesuai SemVer. Jika skema lain dipilih, alasan dan aturan pemetaannya harus didokumentasikan. Nomor versi tidak boleh digunakan untuk menyiratkan tingkat kematangan atau jaminan kualitas yang tidak didukung bukti.
+
+### 14.3 Identitas versi dan konsistensi artefak
+
+Versi yang diumumkan harus konsisten pada metadata distribusi, dokumentasi, dan catatan rilis. Jika format metadata tidak menyediakan field versi standar, informasi versi dapat ditempatkan pada manifest atau metadata distribusi terpisah.
+
+Setiap rilis SHOULD dapat ditelusuri ke revision control commit atau identitas artefak yang tidak ambigu. Paket yang sama tidak boleh diterbitkan ulang dengan nomor versi yang sama tetapi isi berbeda.
+
+### 14.4 Kebijakan perubahan dan kompatibilitas
+
+Sebelum mengubah Skill, maintainer harus menilai dampak terhadap:
+- Tujuan dan cakupan.
+- Instruksi serta perilaku yang diharapkan.
+- Metadata dan discovery.
+- Kontrak input/output.
+- Tools, API, dan dependensi.
+- Persyaratan keamanan, izin, dan persetujuan.
+- Platform yang didukung dan hasil pengujian.
+
+Perubahan yang mempersempit dukungan, mengubah tindakan eksternal, atau meningkatkan izin yang dibutuhkan harus dijelaskan secara eksplisit meskipun perubahan tersebut tidak mengubah struktur file.
+
+### 14.5 Changelog dan catatan rilis
+
+Setiap rilis SHOULD memiliki catatan perubahan yang menjelaskan perubahan bermakna bagi pengguna dan maintainer.
+
+Catatan perubahan sebaiknya mengelompokkan:
+- Added — kapabilitas atau dukungan baru.
+- Changed — perubahan perilaku atau instruksi.
+- Fixed — perbaikan kesalahan.
+- Deprecated — fitur yang masih tersedia tetapi direncanakan untuk dihentikan.
+- Removed — fitur atau dukungan yang dihapus.
+- Security — perubahan atau perbaikan keamanan.
+
+Catatan rilis harus menyebutkan perubahan yang memerlukan konfigurasi, izin, dependensi, atau tindakan migrasi. Hindari hanya mencatat perubahan internal yang tidak membantu pengguna memahami dampaknya.
+
+### 14.6 Deprecation dan penghapusan
+
+Fitur, metadata, integrasi, atau platform yang akan dihentikan SHOULD diumumkan sebelum dihapus apabila kondisi keamanan dan operasional memungkinkan.
+
+Pengumuman deprecation harus menjelaskan alasan, versi yang terdampak, alternatif, serta perkiraan masa dukungan jika dapat ditentukan. Fitur yang memiliki kerentanan serius dapat dihentikan lebih cepat; alasan dan mitigasinya harus dicatat.
+
+Jangan mempertahankan fitur yang tidak aman semata-mata demi kompatibilitas mundur.
+
+### 14.7 Pemeliharaan referensi dan dependensi
+
+Maintainer harus meninjau referensi, tautan, API, tools, dan dependensi secara berkala atau ketika ada pemberitahuan perubahan dari penyedia.
+
+Pemeriksaan harus mencakup validitas sumber, perubahan lisensi, versi yang tidak didukung, kerentanan, dan kesesuaian konten dengan instruksi. Referensi usang harus diperbarui, diganti, atau diberi penanda bahwa informasi tersebut tidak lagi berlaku.
+
+Dependensi yang tidak lagi diperlukan SHOULD dihapus untuk mengurangi permukaan risiko dan beban pemeliharaan.
+
+### 14.8 Proses pemeliharaan dan tanggung jawab
+
+Setiap Skill yang dipelihara bersama SHOULD memiliki maintainer atau pihak yang bertanggung jawab atas review dan rilis. Tanggung jawab dapat mencakup triase isu, peninjauan perubahan, validasi, penerbitan rilis, dan komunikasi insiden.
+
+Perubahan substantif harus melalui review yang sesuai tingkat risikonya. Perubahan pada instruksi keamanan, akses data, atau tindakan eksternal memerlukan pemeriksaan lebih ketat dibanding koreksi editorial.
+
+### 14.9 Dukungan, rollback, dan pemulihan
+
+Kebijakan dukungan harus menjelaskan versi yang masih dipelihara dan cara melaporkan masalah. Untuk rilis yang berdampak pada workflow penting, maintainer SHOULD menyediakan cara kembali ke versi sebelumnya yang diketahui baik.
+
+Rollback harus mempertimbangkan perubahan dependensi, format data, izin, dan konfigurasi. Mengembalikan file Skill saja tidak cukup apabila perubahan sebelumnya telah menimbulkan dampak eksternal atau perubahan state.
+
+### 14.10 Kriteria penerimaan pemeliharaan
+
+Rilis dapat diterima apabila:
+1. Versi mengikuti skema yang terdokumentasi.
+2. Perubahan dan dampak kompatibilitas tercatat.
+3. Referensi serta dependensi penting ditinjau.
+4. Pengujian yang relevan telah dijalankan dan hasilnya dicatat.
+5. Perubahan keamanan telah melalui review yang sesuai.
+6. Pengguna mengetahui prasyarat dan tindakan pembaruan.
+7. Rilis dapat ditelusuri ke revision atau artefak yang tepat.
 
 ## 15. Distribusi dan Deployment
 
-Bagian ini akan dikembangkan pada batch berikutnya.
+### 15.1 Tujuan distribusi
+
+Distribusi menyediakan Skill kepada pengguna atau sistem sasaran dalam bentuk yang dapat ditemukan, diperiksa, dipasang, dan diperbarui. Deployment mencakup proses menempatkan Skill pada lingkungan penggunaan dan memastikan konfigurasi serta dependensinya tersedia.
+
+Metode distribusi harus dipilih berdasarkan target pengguna, platform, sensitivitas konten, kebutuhan integrasi, dan kemampuan pemeliharaan.
+
+### 15.2 Bentuk paket distribusi
+
+Skill dapat didistribusikan sebagai:
+- Direktori Skill dengan struktur yang dipertahankan.
+- Arsip seperti ZIP atau format paket lain.
+- Repository version control.
+- Katalog atau registry yang dikelola organisasi atau penyedia platform.
+- Paket internal yang dipasang melalui mekanisme deployment organisasi.
+
+Bentuk paket tidak boleh menghilangkan file yang diperlukan, mengubah path relatif, atau memasukkan file rahasia dan artefak lokal yang tidak dimaksudkan untuk distribusi.
+
+### 15.3 Struktur dan integritas paket
+
+Paket harus mempertahankan direktori Skill, entry point, metadata, referensi, script, serta aset yang diperlukan. Pengembang harus memeriksa bahwa tautan relatif tetap valid setelah paket diekstrak atau dipasang.
+
+Paket SHOULD memiliki manifest yang mencatat nama Skill, versi, daftar file, dependensi, dan informasi integritas yang relevan. Hash dapat digunakan untuk mendeteksi perubahan atau kerusakan artefak.
+
+Sebelum distribusi, periksa file tersembunyi, kredensial, data pribadi, log, cache, file sementara, dan materi pihak ketiga yang tidak memiliki izin redistribusi.
+
+### 15.4 Pemilihan kanal distribusi
+
+Kanal distribusi harus sesuai dengan tingkat akses dan kebutuhan pengguna:
+- Repository publik untuk Skill yang memang boleh diakses dan digunakan ulang secara terbuka.
+- Registry privat atau repository internal untuk Skill yang dibatasi pada organisasi.
+- Distribusi langsung untuk evaluasi terbatas atau penggunaan yang dikelola secara khusus.
+- Katalog platform untuk Skill yang perlu ditemukan melalui mekanisme platform tersebut.
+
+Dokumentasikan lokasi sumber resmi, pemilik atau maintainer, versi yang direkomendasikan, dan cara memverifikasi keaslian paket.
+
+### 15.5 Instalasi dan konfigurasi
+
+Petunjuk instalasi harus menyebutkan prasyarat, lokasi pemasangan, langkah konfigurasi, izin, dependensi, serta cara memeriksa bahwa Skill dapat ditemukan oleh platform.
+
+Jangan mengasumsikan satu lokasi instalasi atau mekanisme aktivasi berlaku untuk semua platform. Instruksi harus dibedakan berdasarkan platform dan versi yang didukung.
+
+Konfigurasi sensitif harus diberikan melalui mekanisme rahasia yang sesuai, bukan disimpan dalam file Skill atau paket distribusi. Pengguna harus diberi tahu jika instalasi memerlukan akses jaringan, eksekusi script, atau izin tambahan.
+
+### 15.6 Keamanan rantai distribusi
+
+Sumber paket dan proses penerbitan harus dilindungi dari perubahan tidak sah. Akses tulis ke repository, registry, atau kanal distribusi harus dibatasi berdasarkan kebutuhan.
+
+Jika tersedia, gunakan release tag, checksum, tanda tangan digital, provenance, atau mekanisme verifikasi lain untuk membantu memastikan asal dan integritas paket.
+
+Pengguna harus dapat membedakan sumber resmi dari salinan atau modifikasi pihak ketiga. Jangan mengklaim paket telah ditandatangani atau diverifikasi apabila mekanisme tersebut tidak digunakan.
+
+### 15.7 Deployment bertahap
+
+Untuk Skill yang digunakan dalam workflow penting atau lingkungan organisasi, deployment SHOULD dilakukan secara bertahap:
+1. Validasi paket dan konfigurasi.
+2. Uji pada lingkungan nonproduksi atau kelompok terbatas.
+3. Tinjau hasil, error, izin, dan dampak operasional.
+4. Perluas penggunaan setelah kriteria penerimaan terpenuhi.
+5. Pantau masalah setelah deployment.
+
+Deployment langsung dapat dipilih untuk perubahan berisiko rendah apabila proses tersebut memiliki validasi dan mekanisme pemulihan yang memadai.
+
+### 15.8 Pembaruan dan rollback distribusi
+
+Pengguna harus mengetahui cara memeriksa versi terbaru, mendapatkan paket, dan memperbarui instalasi. Pembaruan otomatis hanya boleh dilakukan jika platform menyediakan mekanisme yang jelas dan pengguna atau organisasi telah mengizinkannya.
+
+Sebelum mengganti versi, pertimbangkan backup konfigurasi yang relevan, perubahan izin, serta kompatibilitas referensi dan dependensi. Sediakan prosedur rollback apabila pembaruan menyebabkan kegagalan, dengan memperhatikan dampak eksternal yang tidak dapat dibatalkan hanya melalui rollback file.
+
+### 15.9 Pemantauan dan dukungan pascadeployment
+
+Untuk deployment yang dikelola, pantau ketersediaan dependensi, kegagalan workflow, perubahan platform, dan laporan pengguna sesuai kebijakan privasi.
+
+Logging harus meminimalkan data pribadi dan rahasia. Catatan operasional sebaiknya berfokus pada versi Skill, status tahap, kategori error, serta informasi diagnostik yang memang diperlukan.
+
+Sediakan kanal pelaporan masalah dan prosedur untuk menghentikan distribusi atau menarik rilis yang diketahui tidak aman.
+
+### 15.10 Kriteria penerimaan distribusi dan deployment
+
+Skill siap didistribusikan apabila:
+1. Paket memuat file yang diperlukan dan tidak menyertakan data yang tidak semestinya.
+2. Struktur serta referensi tetap valid setelah instalasi.
+3. Versi dan sumber resmi dapat diidentifikasi.
+4. Prasyarat, konfigurasi, dan izin dijelaskan.
+5. Integritas dan keamanan kanal distribusi dipertimbangkan.
+6. Validasi pada lingkungan sasaran dilakukan sesuai risiko.
+7. Prosedur pembaruan, rollback, dan pelaporan masalah tersedia sesuai kebutuhan.
 
 ## 16. Dokumentasi dan Tata Kelola
 
-Bagian ini akan dikembangkan pada batch berikutnya.
+### 16.1 Tujuan dokumentasi dan tata kelola
+
+Dokumentasi membantu pengguna memahami tujuan, cara penggunaan, prasyarat, batasan, serta risiko Skill. Tata kelola menetapkan cara Skill diusulkan, ditinjau, disetujui, dirilis, dan dipelihara.
+
+Keduanya harus sebanding dengan kompleksitas dan risiko Skill. Dokumentasi yang ringkas dapat diterima untuk Skill sederhana, tetapi informasi keselamatan dan penggunaan yang diperlukan tidak boleh dihilangkan.
+
+### 16.2 Dokumentasi minimum Skill
+
+Setiap Skill yang dibagikan SHOULD menyediakan dokumentasi yang menjelaskan:
+- Nama, tujuan, dan ringkasan kapabilitas.
+- Kondisi penggunaan dan contoh permintaan yang sesuai.
+- Hal yang tidak ditangani atau berada di luar cakupan.
+- Input, prasyarat, dan dependensi.
+- Tools, izin, serta tindakan eksternal yang mungkin dilakukan.
+- Batasan, risiko, dan kebutuhan persetujuan.
+- Versi, platform yang diuji, serta cara memperoleh pembaruan.
+- Cara melaporkan masalah atau memberikan kontribusi.
+
+Informasi yang sudah tersedia secara jelas di metadata atau instruksi utama tidak perlu diduplikasi tanpa alasan. Dokumentasi harus menunjuk ke sumber yang benar dan terpelihara.
+
+### 16.3 Petunjuk penggunaan dan contoh
+
+Petunjuk penggunaan SHOULD menyediakan contoh input dan hasil yang representatif. Contoh harus mencerminkan perilaku yang benar-benar didukung, bukan menjanjikan kemampuan yang belum tersedia.
+
+Jika terdapat beberapa pola penggunaan, jelaskan kondisi pemilihannya. Contoh juga sebaiknya mencakup input tidak lengkap, permintaan di luar cakupan, atau situasi ketika Skill harus meminta klarifikasi atau menolak tindakan.
+
+Data dalam contoh harus sintetis atau telah disanitasi. Jangan memasukkan kredensial, informasi pribadi, atau data internal yang tidak boleh dipublikasikan.
+
+### 16.4 Dokumentasi batasan dan risiko
+
+Dokumentasi harus menyatakan batas kompatibilitas, ketergantungan runtime, keterbatasan model, serta kondisi yang dapat menyebabkan hasil tidak akurat atau workflow gagal.
+
+Risiko yang relevan dapat mencakup akses data, eksekusi script, pemanggilan API, perubahan sumber daya, biaya, atau komunikasi eksternal. Jelaskan kontrol yang diterapkan dan tanggung jawab yang tetap berada pada pengguna atau operator.
+
+Jangan menyembunyikan keterbatasan penting di catatan teknis yang sulit ditemukan.
+
+### 16.5 Dokumentasi teknis dan pemeliharaan
+
+Untuk Skill yang memiliki script, adapter, atau integrasi, dokumentasi teknis SHOULD mencakup:
+- Struktur komponen dan tanggung jawabnya.
+- Kontrak input/output dan konfigurasi.
+- Versi bahasa, runtime, serta dependensi.
+- Prosedur validasi dan pengujian.
+- Mekanisme error, logging, dan pemulihan.
+- Proses build atau packaging jika ada.
+
+Rahasia dan nilai konfigurasi sensitif tidak boleh ditulis dalam dokumentasi. Gunakan placeholder yang jelas dan jelaskan cara penyediaan nilai melalui mekanisme aman.
+
+### 16.6 Tata kelola dan kepemilikan
+
+Skill yang dikelola bersama SHOULD memiliki maintainer atau pemilik yang bertanggung jawab atas kualitas, keamanan, dokumentasi, dan status dukungannya.
+
+Kebijakan tata kelola dapat menetapkan:
+- Pihak yang dapat mengusulkan dan mengubah Skill.
+- Reviewer yang diperlukan berdasarkan risiko.
+- Kriteria persetujuan dan rilis.
+- Pengelolaan isu, permintaan fitur, dan laporan kerentanan.
+- Proses deprecation dan penghentian dukungan.
+- Kewenangan untuk menarik atau menonaktifkan rilis.
+
+Untuk Skill pribadi atau eksperimental, proses formal dapat disederhanakan, tetapi tanggung jawab atas perubahan dan risiko tetap harus jelas.
+
+### 16.7 Review dan persetujuan perubahan
+
+Review harus memeriksa kesesuaian perubahan dengan tujuan Skill, kualitas instruksi, keamanan, kompatibilitas, dan dokumentasi.
+
+Perubahan yang menyentuh akses data, rahasia, script, dependensi, tindakan eksternal, atau batas persetujuan MUST memperoleh review keamanan yang sesuai sebelum dirilis.
+
+Persetujuan harus diberikan oleh pihak yang memiliki kewenangan. Pengembang tidak boleh menganggap pemeriksaan otomatis sebagai pengganti review manusia ketika risiko atau kebijakan mengharuskannya.
+
+### 16.8 Lisensi, atribusi, dan penggunaan ulang
+
+Lisensi Skill dan materi pendukung harus dinyatakan dengan jelas. Pengembang harus memastikan bahwa instruksi, referensi, contoh, script, dan aset pihak ketiga boleh digunakan serta didistribusikan sesuai ketentuan sumbernya.
+
+Catat atribusi, lisensi, dan perubahan pada materi yang diadaptasi apabila diwajibkan. Lisensi repository yang menaungi Skill tidak otomatis mengubah lisensi materi pihak ketiga.
+
+Jangan menyertakan materi yang hak penggunaannya tidak dapat dipastikan ke dalam paket publik.
+
+### 16.9 Pelaporan masalah dan kerentanan
+
+Dokumentasi harus menyediakan cara melaporkan bug, perilaku yang tidak diharapkan, atau masalah kompatibilitas. Untuk temuan keamanan, sediakan kanal privat apabila publikasi detail dapat meningkatkan risiko eksploitasi.
+
+Laporan harus ditriase berdasarkan dampak, kemungkinan penyalahgunaan, cakupan versi, dan kebutuhan mitigasi. Informasi sensitif dalam laporan harus dibatasi kepada pihak yang memerlukannya.
+
+Maintainer harus mengomunikasikan mitigasi, versi terdampak, serta tindakan pengguna apabila masalah memerlukan pembaruan atau penarikan rilis.
+
+### 16.10 Dokumentasi keputusan dan perubahan
+
+Keputusan penting mengenai arsitektur, dependensi, platform yang didukung, pengecualian keamanan, dan perubahan kontrak SHOULD dicatat agar alasan perubahan dapat ditelusuri.
+
+Catatan dapat disimpan dalam changelog, issue, pull request, decision record, atau sistem pengelolaan perubahan yang digunakan proyek. Pilih satu sumber utama untuk informasi yang harus tetap konsisten.
+
+Dokumentasi harus diperbarui bersamaan dengan perubahan yang memengaruhi cara penggunaan atau pemeliharaan Skill. Dokumentasi yang bertentangan dengan perilaku aktual harus diperlakukan sebagai masalah kualitas.
+
+### 16.11 Kriteria penerimaan dokumentasi dan tata kelola
+
+Skill dapat diterima untuk penggunaan atau distribusi yang dinyatakan apabila:
+1. Tujuan, cakupan, prasyarat, dan batasan mudah ditemukan.
+2. Petunjuk dan contoh sesuai dengan kemampuan yang telah diverifikasi.
+3. Risiko, izin, dan tindakan eksternal dijelaskan.
+4. Pemilik atau mekanisme pemeliharaan dapat diidentifikasi.
+5. Proses review dan persetujuan sesuai tingkat risiko.
+6. Lisensi serta atribusi materi dapat dipertanggungjawabkan.
+7. Tersedia cara melaporkan masalah dan memperoleh pembaruan.
+8. Dokumentasi konsisten dengan versi Skill yang dirilis.
+
+---
 
 ---
 
@@ -1231,6 +1612,7 @@ Bagian ini akan dikembangkan pada batch berikutnya.
 
 ## Riwayat Dokumen
 
+- 0.5.0 — 31 Desember 2026: menyelesaikan Batch 4 dengan penambahan kompatibilitas dan portabilitas, versioning dan pemeliharaan, distribusi dan deployment, serta dokumentasi dan tata kelola.
 - 0.4.0 — 31 Desember 2026: menyelesaikan Batch 3 dengan penambahan perancangan workflow, tools dan integrasi eksternal, persyaratan keamanan dan keselamatan, serta pengujian dan validasi.
 - 0.3.0 — 31 Desember 2026: menyelesaikan Batch 2 dengan penambahan organisasi direktori dan file, metadata dan konvensi penamaan, instruksi, serta pengelolaan knowledge dan referensi.
 - 0.2.0 — 31 Desember 2026: menyelesaikan Batch 1 dengan penambahan arsitektur Skill.
