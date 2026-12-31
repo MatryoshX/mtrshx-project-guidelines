@@ -1,6 +1,6 @@
 # AI Skills Development Guidelines
 
-Versi 0.5.0 | 31 Desember 2026\
+Versi 0.1.0 | 31 Desember 2026\
 Status: Draf — dalam pengembangan\
 Lisensi: CC BY 4.0, kecuali dinyatakan lain
 
@@ -1599,8 +1599,6 @@ Skill dapat diterima untuk penggunaan atau distribusi yang dinyatakan apabila:
 
 ---
 
----
-
 ## Referensi
 
 - Bradner, S. (1997). [RFC 2119 — Key words for use in RFCs to Indicate Requirement Levels](https://www.rfc-editor.org/rfc/rfc2119.html).
@@ -1612,8 +1610,4 @@ Skill dapat diterima untuk penggunaan atau distribusi yang dinyatakan apabila:
 
 ## Riwayat Dokumen
 
-- 0.5.0 — 31 Desember 2026: menyelesaikan Batch 4 dengan penambahan kompatibilitas dan portabilitas, versioning dan pemeliharaan, distribusi dan deployment, serta dokumentasi dan tata kelola.
-- 0.4.0 — 31 Desember 2026: menyelesaikan Batch 3 dengan penambahan perancangan workflow, tools dan integrasi eksternal, persyaratan keamanan dan keselamatan, serta pengujian dan validasi.
-- 0.3.0 — 31 Desember 2026: menyelesaikan Batch 2 dengan penambahan organisasi direktori dan file, metadata dan konvensi penamaan, instruksi, serta pengelolaan knowledge dan referensi.
-- 0.2.0 — 31 Desember 2026: menyelesaikan Batch 1 dengan penambahan arsitektur Skill.
-- 0.1.0 — 31 Desember 2026: membuat draf awal, menetapkan cakupan Universal-first, terminologi, fundamental AI Skills, dan prinsip perancangan.
+- 0.1.0 — 31 Desember 2026: baseline awal AI Skills Development Guidelines setelah penyelesaian seluruh 16 section, mencakup fondasi, arsitektur, struktur, metadata, instruksi, knowledge, workflow, integrasi, keamanan, pengujian, kompatibilitas, pemeliharaan, distribusi, dokumentasi, dan tata kelola.
