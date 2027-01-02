@@ -777,19 +777,282 @@ proyek dan komunikasikan dampaknya kepada pengguna.
 
 ## 13. Changelog dan Manajemen Rilis
 
-[Konten akan disusun pada Batch 4.]
+Changelog dan catatan rilis membantu pengguna memahami perubahan yang
+terkandung dalam suatu versi. Keduanya harus menggunakan nomor versi yang
+konsisten dengan artefak yang diterbitkan, tetapi memiliki tujuan dan tingkat
+detail yang dapat berbeda.
+
+### 13.1 Changelog
+
+Changelog adalah catatan terstruktur mengenai perubahan yang terjadi sepanjang
+riwayat proyek. Changelog sebaiknya:
+- disusun berdasarkan versi atau rilis yang dapat diidentifikasi;
+- mencatat perubahan yang relevan bagi pengguna atau pemelihara;
+- membedakan kategori perubahan bila hal itu membantu pemahaman;
+- menyebutkan perubahan tidak kompatibel dan tindakan yang diperlukan;
+- menghindari klaim yang tidak didukung oleh perubahan aktual.
+
+Kategori seperti Added, Changed, Fixed, Deprecated, Removed, dan Security dapat
+digunakan bila sesuai. Proyek boleh memakai kategori lain, tetapi maknanya
+harus konsisten. Catatan internal yang sangat teknis dapat dipisahkan dari
+ringkasan yang ditujukan kepada pengguna.
+
+### 13.2 Catatan rilis
+
+Catatan rilis menjelaskan isi dan dampak satu rilis tertentu. Selain ringkasan
+perubahan, catatan rilis perlu mencantumkan bila relevan:
+- nomor versi dan tanggal penerbitan;
+- fitur atau perbaikan utama;
+- breaking changes dan perubahan perilaku penting;
+- persyaratan baru atau perubahan platform yang didukung;
+- tindakan migrasi atau konfigurasi yang diperlukan;
+- masalah yang diketahui dan batasan penting;
+- tautan ke artefak resmi dan dokumentasi terkait.
+
+Jangan hanya menyalin daftar commit mentah sebagai catatan rilis apabila
+informasi tersebut tidak menjelaskan dampaknya kepada pengguna.
+
+### 13.3 Hubungan versi dan rilis
+
+Setiap rilis resmi harus merujuk pada satu identitas versi yang jelas. Changelog,
+catatan rilis, tag sumber, metadata distribusi, dan artefak harus mengacu pada
+versi yang sama atau menjelaskan pemetaan jika formatnya berbeda.
+
+Versi yang telah diterbitkan tidak boleh digunakan kembali untuk isi yang
+berbeda. Jika rilis harus ditarik atau diganti, terbitkan koreksi yang dapat
+ditelusuri sesuai kebijakan proyek; jangan menimpa artefak secara diam-diam.
+
+### 13.4 Pemeliharaan catatan perubahan
+
+Catatan perubahan sebaiknya disiapkan selama pengembangan, bukan direkonstruksi
+hanya setelah rilis. Proyek dapat menggunakan entri changelog per perubahan,
+label pull request, metadata commit, atau mekanisme lain sebagai bahan
+penyusunan.
+
+Sebelum rilis, tinjau apakah seluruh perubahan yang disertakan telah
+direpresentasikan secara akurat. Pastikan catatan tidak menghilangkan breaking
+changes, persyaratan baru, atau tindakan yang perlu dilakukan pengguna.
+
+### 13.5 Konsistensi dan koreksi
+
+Jika ditemukan kesalahan pada changelog atau catatan rilis, koreksi harus
+mempertahankan keterlacakan terhadap rilis yang dimaksud. Jika kesalahan
+menyangkut nomor versi, kompatibilitas, atau instruksi migrasi, komunikasikan
+koreksi secara jelas melalui kanal distribusi yang relevan.
+
+Catatan rilis tidak menggantikan dokumentasi teknis, kebijakan dukungan, atau
+panduan migrasi. Tautkan dokumen tersebut ketika pengguna memerlukan detail
+lebih lanjut.
 
 ## 14. Kompatibilitas dan Deprecation
 
-[Konten akan disusun pada Batch 4.]
+Nomor versi hanya membantu konsumen jika hubungan kompatibilitas antarversi
+dijelaskan secara konsisten. Proyek harus menyatakan kontrak yang dijaga,
+perubahan yang dapat memutus kompatibilitas, serta masa transisi ketika fitur
+atau versi akan dihentikan.
+
+### 14.1 Kontrak kompatibilitas
+
+Tentukan permukaan yang termasuk kontrak kompatibilitas, misalnya API publik,
+format konfigurasi, format file, protokol, perilaku CLI, atau persyaratan
+runtime. Jelaskan lingkungan dan rentang versi yang didukung.
+
+Klaim backward compatibility atau forward compatibility harus menyebutkan
+cakupannya. Jangan menyatakan kompatibilitas secara umum jika hanya berlaku
+untuk subset fitur, jenis data, atau kombinasi versi tertentu.
+
+### 14.2 Kebijakan perubahan tidak kompatibel
+
+Breaking change harus:
+- diidentifikasi sebelum rilis;
+- diklasifikasikan sesuai skema versioning yang digunakan;
+- dijelaskan dampaknya terhadap konsumen;
+- disertai langkah migrasi atau alternatif jika diperlukan;
+- diuji terhadap kombinasi versi yang dinyatakan didukung.
+
+Kenaikan versi MAJOR pada SemVer mengomunikasikan perubahan kontrak, tetapi
+tidak menggantikan kebutuhan dokumentasi migrasi. Untuk skema non-SemVer,
+proyek harus menyediakan mekanisme komunikasi yang sama jelasnya.
+
+### 14.3 Deprecation
+
+Deprecation menandakan bahwa fitur atau antarmuka masih tersedia tetapi tidak
+lagi direkomendasikan dan dapat dihapus pada masa mendatang. Pemberitahuan
+deprecation sebaiknya mencakup:
+- fitur, API, atau perilaku yang terdampak;
+- alasan penghentian;
+- alternatif yang direkomendasikan;
+- versi ketika deprecation diumumkan;
+- perkiraan waktu atau kriteria penghapusan jika telah ditentukan;
+- panduan migrasi dan dampak bagi konsumen.
+
+Jangan menandai fitur sebagai deprecated tanpa menyediakan informasi yang
+cukup agar konsumen dapat mengambil tindakan. Jika tidak ada alternatif,
+jelaskan kondisi dan alasan tersebut.
+
+### 14.4 Penghapusan dan akhir dukungan
+
+Penghapusan fitur deprecated harus mengikuti kebijakan kompatibilitas dan
+versioning proyek. Jika tanggal penghapusan belum dapat dipastikan, jangan
+menjanjikan tanggal tertentu; nyatakan kriteria atau mekanisme pemberitahuan
+yang akan digunakan.
+
+Akhir dukungan (EOL) berbeda dari deprecation. Deprecation berkaitan dengan
+fitur atau antarmuka, sedangkan EOL berkaitan dengan berakhirnya pemeliharaan
+atau dukungan suatu versi atau produk. Pengumuman EOL harus menjelaskan
+cakupan, tanggal efektif, konsekuensi, dan jalur peningkatan jika tersedia.
+
+### 14.5 Matriks kompatibilitas
+
+Produk yang melibatkan beberapa komponen, klien, server, plugin, atau format
+data sebaiknya menyediakan matriks kompatibilitas apabila kombinasi versi
+tidak dapat disimpulkan secara sederhana. Matriks harus menyebutkan kombinasi
+yang didukung, tidak didukung, atau belum diverifikasi.
+
+Jangan mengklaim kombinasi versi didukung hanya karena masing-masing komponen
+berhasil berjalan secara terpisah. Verifikasi integrasi diperlukan jika
+kompatibilitas antar-komponen merupakan bagian dari kontrak.
 
 ## 15. Otomasi dan Verifikasi
 
-[Konten akan disusun pada Batch 4.]
+Otomasi dapat mengurangi kesalahan penetapan versi dan menjaga konsistensi
+antara sumber, metadata, artefak, serta catatan rilis. Otomasi harus
+menerapkan kebijakan proyek yang telah ditetapkan, bukan menjadi pengganti
+keputusan kompatibilitas yang memerlukan penilaian manusia.
+
+### 15.1 Validasi format versi
+
+Jika memungkinkan, gunakan parser atau validator yang sesuai dengan skema
+yang dipilih. Validasi setidaknya harus memeriksa:
+- format dan karakter yang diizinkan;
+- jumlah dan jenis komponen;
+- aturan leading zero dan identifier;
+- validitas prerelease serta build metadata;
+- aturan perbandingan dan urutan versi.
+
+Jangan memvalidasi SemVer hanya dengan pola teks yang memeriksa tiga kelompok
+angka. Implementasi harus menangani aturan SemVer 2.0.0 secara lengkap.
+
+### 15.2 Pemeriksaan konsistensi
+
+Pipeline build atau release sebaiknya memeriksa kesesuaian versi pada sumber
+kebenaran, manifest, metadata aplikasi, paket, artefak, tag, dan catatan rilis
+yang relevan. Pemetaan format khusus platform harus diverifikasi sesuai aturan
+yang didokumentasikan.
+
+Pemeriksaan juga dapat memastikan bahwa:
+- versi rilis belum pernah digunakan untuk isi yang berbeda;
+- versi baru memenuhi aturan kenaikan dari versi sebelumnya;
+- prerelease tidak diterbitkan sebagai rilis stabil secara tidak sengaja;
+- identitas build dan sumber kode dapat ditelusuri;
+- artefak yang dihasilkan sesuai dengan versi yang diumumkan.
+
+### 15.3 Integrasi dengan CI/CD
+
+CI/CD dapat membantu membentuk versi pengembangan, memvalidasi metadata,
+menghasilkan changelog, dan menyiapkan artefak rilis. Hak untuk menerbitkan
+atau mempromosikan rilis harus mengikuti kontrol akses dan persetujuan proyek.
+
+Pipeline tidak boleh mengubah nomor versi publik secara tidak terduga hanya
+karena urutan build atau pengulangan job. Proses rebuild harus mempertahankan
+keterlacakan dan membedakan artefak apabila hasilnya tidak identik.
+
+### 15.4 Verifikasi sebelum publikasi
+
+Sebelum rilis diterbitkan, lakukan pemeriksaan yang relevan terhadap:
+1. kesesuaian versi dengan skema dan aturan kenaikan;
+2. konsistensi versi di seluruh metadata dan artefak;
+3. ketepatan changelog dan catatan rilis;
+4. kompatibilitas yang dijanjikan dan dokumentasi breaking changes;
+5. identitas sumber, konfigurasi, dan hasil build;
+6. keberhasilan pemeriksaan kualitas serta pengujian yang diwajibkan proyek.
+
+Kriteria pengujian dan persetujuan rilis ditetapkan oleh kebijakan proyek;
+bagian ini hanya menegaskan bahwa klaim versi dan kompatibilitas harus dapat
+diverifikasi.
+
+### 15.5 Penanganan kegagalan
+
+Jika validasi versi atau konsistensi gagal, pipeline sebaiknya menghentikan
+publikasi dan memberikan pesan yang menunjukkan sumber ketidaksesuaian.
+Perbaiki sumber atau aturan pembentukan versi, kemudian jalankan ulang
+verifikasi.
+
+Jangan melewati pemeriksaan hanya untuk menyelesaikan rilis tanpa penilaian
+risiko dan persetujuan yang sesuai. Pengecualian harus dicatat dan dapat
+ditelusuri.
 
 ## 16. Adopsi dan Pengecualian
 
-[Konten akan disusun pada Batch 4.]
+Penerapan pedoman harus mempertimbangkan kondisi awal proyek, ekosistem
+teknologi, dan kebutuhan konsumen. Tujuannya bukan memaksakan satu skema
+kepada semua proyek, melainkan memastikan bahwa keputusan versioning
+terdokumentasi, konsisten, dan dapat dipahami.
+
+### 16.1 Adopsi pada proyek baru
+
+Proyek baru sebaiknya menetapkan kebijakan versioning sebelum rilis pertama
+yang digunakan oleh konsumen. Kebijakan tersebut sekurang-kurangnya
+menentukan:
+- objek yang diberi versi dan skema untuk masing-masing objek;
+- makna komponen versi dan aturan kenaikannya;
+- kontrak kompatibilitas yang dijaga;
+- sumber kebenaran dan representasi versi pada artefak;
+- penggunaan prerelease dan identitas build;
+- format changelog serta informasi rilis;
+- proses validasi dan persetujuan publikasi.
+
+Keputusan ini dapat dicatat dalam dokumentasi proyek atau berkas kebijakan
+yang menjadi acuan tim.
+
+### 16.2 Adopsi pada proyek yang sudah berjalan
+
+Proyek yang telah memiliki riwayat versi tidak harus mengganti skema secara
+mendadak. Lakukan inventarisasi terhadap format versi, tag, artefak,
+dependensi, dan ekspektasi konsumen yang sudah ada.
+
+Jika skema lama masih dapat digunakan secara konsisten, proyek dapat
+mempertahankannya sambil memperjelas aturan yang sebelumnya belum
+terdokumentasi. Jika migrasi diperlukan, dokumentasikan pemetaan versi lama
+dan baru, titik transisi, serta dampaknya terhadap tool dan konsumen.
+
+Jangan menerbitkan ulang versi historis dengan makna atau isi berbeda untuk
+membuat riwayat tampak seragam.
+
+### 16.3 Pengecualian
+
+Pengecualian dapat diberikan apabila aturan tertentu tidak sesuai dengan
+batasan platform, ekosistem, produk, atau kebutuhan operasional. Pengecualian
+harus dibatasi pada bagian yang benar-benar diperlukan dan tidak boleh
+menghilangkan keterlacakan versi.
+
+Catat setidaknya:
+- aturan yang tidak diterapkan;
+- alasan dan konteks pengecualian;
+- risiko atau konsekuensi terhadap pengguna dan kompatibilitas;
+- mekanisme alternatif untuk menjaga konsistensi;
+- pihak atau peran yang menyetujui;
+- kondisi peninjauan ulang atau berakhirnya pengecualian, jika relevan.
+
+### 16.4 Peninjauan kebijakan
+
+Kebijakan versioning perlu ditinjau ketika kontrak publik, model distribusi,
+arsitektur komponen, ekosistem, atau kebutuhan kompatibilitas berubah secara
+signifikan. Perubahan kebijakan harus dikomunikasikan kepada pihak yang
+menggunakan atau bergantung padanya.
+
+Pembaruan pedoman proyek tidak boleh mengubah makna versi yang telah
+diterbitkan secara retroaktif. Jika perubahan skema diperlukan, perlakukan
+sebagai transisi yang terdokumentasi dan pertahankan kemampuan menelusuri
+riwayat sebelumnya.
+
+### 16.5 Prinsip akhir
+
+Apapun skema yang dipilih, nomor versi harus memiliki makna yang jelas,
+diterapkan secara konsisten, dapat ditelusuri ke sumber dan artefak, serta
+tidak menjanjikan kompatibilitas yang tidak benar-benar dipelihara. Jika
+pengguna harus menebak arti versi atau dampak pembaruan, kebijakan versioning
+belum cukup terdokumentasi.
 
 ---
 
