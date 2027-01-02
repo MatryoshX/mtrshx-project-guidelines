@@ -1,7 +1,7 @@
 # Software and Tool Versioning Guidelines
 
 Versi 0.1.0 | 2 Januari 2027\
-Status: Draf — dalam pengembangan\
+Status: Aktif — baseline awal\
 Lisensi: CC BY 4.0, kecuali dinyatakan lain
 
 ## Tujuan dan cara menggunakan dokumen
@@ -1087,3 +1087,4 @@ belum cukup terdokumentasi.
 ### Versi 0.1.0
 
 - **Baru:** membuat kerangka awal pedoman versioning software dan tools.
+- **Status:** ditetapkan sebagai baseline awal aktif setelah dokumen disetujui dan digabungkan ke `main` melalui PR #9 pada 2 Januari 2027.
