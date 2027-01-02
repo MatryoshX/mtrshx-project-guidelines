@@ -518,19 +518,262 @@ keterlacakan dan verifikasi bahwa perubahan input tidak menghasilkan artefak
 yang berbeda secara tidak disengaja.
 ## 9. Versioning Aplikasi dan Produk
 
-[Konten akan disusun pada Batch 3.]
+Aplikasi dan produk dapat memiliki satu versi yang ditampilkan kepada pengguna
+meskipun terdiri atas beberapa komponen, layanan, atau artefak. Proyek harus
+menjelaskan apa yang diidentifikasi oleh versi produk dan bagaimana versi itu
+berhubungan dengan versi komponen di dalamnya.
+
+### 9.1 Versi produk dan versi komponen
+
+Versi produk sebaiknya merepresentasikan rilis yang dikenali pengguna, sedangkan
+versi komponen dapat dikelola secara independen jika komponen memiliki siklus
+rilis, kontrak, atau kebutuhan kompatibilitas tersendiri.
+
+Proyek harus memilih dan mendokumentasikan salah satu pendekatan berikut:
+
+- **Versi terpadu:** semua komponen mengikuti satu versi produk ketika dirilis
+  sebagai satu kesatuan.
+- **Versi independen:** setiap komponen memiliki versi sendiri dan dapat dirilis
+  tanpa menaikkan versi komponen lain.
+- **Pendekatan gabungan:** produk memiliki versi rilis, sementara komponen
+  penting tetap memiliki versi independen.
+
+Jangan menganggap nomor versi komponen harus sama dengan versi produk. Jika
+versi terpadu digunakan, jelaskan apakah setiap perubahan komponen selalu
+menghasilkan rilis produk baru.
+
+### 9.2 Aplikasi yang didistribusikan
+
+Untuk aplikasi yang didistribusikan melalui installer, app store, package
+manager, atau kanal lain, versi yang terlihat oleh pengguna harus dapat
+ditelusuri ke rilis dan artefak yang tepat.
+
+Proyek perlu membedakan:
+- versi produk yang ditampilkan kepada pengguna;
+- versi atau revisi internal yang dipakai selama pengembangan;
+- identitas build yang membedakan hasil build;
+- versi atau kode versi yang diwajibkan oleh platform distribusi.
+
+Jika platform mewajibkan format atau nomor tambahan, dokumentasikan pemetaan
+antara versi produk dan metadata platform. Jangan membiarkan nomor platform
+menjadi satu-satunya sumber yang menjelaskan kompatibilitas produk.
+
+### 9.3 Produk multi-platform dan multi-komponen
+
+Aplikasi untuk beberapa sistem operasi atau arsitektur dapat menggunakan satu
+versi produk jika seluruh artefak merupakan bagian dari rilis yang sama.
+Perbedaan artefak seperti installer, arsitektur, atau paket distribusi tidak
+dengan sendirinya memerlukan nomor versi produk terpisah.
+
+Jika suatu platform menerima fitur, perbaikan, atau jadwal rilis berbeda,
+tentukan apakah perbedaan itu dikelola melalui versi komponen, kanal rilis,
+atau kebijakan versi produk yang berbeda. Hubungan antarversi harus dapat
+dipahami pengguna dan operator.
+
+### 9.4 Produk yang bergantung pada layanan
+
+Jika aplikasi klien bergantung pada layanan backend yang dirilis secara
+independen, jangan menyamakan versi klien dengan versi layanan tanpa alasan
+teknis yang jelas. Catat rentang atau kombinasi versi yang didukung apabila
+kompatibilitas lintas versi menjadi persyaratan.
+
+Informasi kompatibilitas tersebut harus tersedia pada dokumentasi rilis atau
+dokumentasi integrasi, bukan hanya tersirat dari nomor versi.
 
 ## 10. Versioning API dan Library
 
-[Konten akan disusun pada Batch 3.]
+API dan library yang digunakan oleh konsumen lain memiliki kontrak yang perlu
+dikelola secara eksplisit. Versioning harus membantu konsumen mengetahui
+perubahan kontrak, memilih dependensi yang sesuai, dan merencanakan migrasi.
+
+### 10.1 API publik dan kontrak
+
+Proyek harus mengidentifikasi permukaan API yang dianggap publik, termasuk
+endpoint, operasi, skema request dan response, kode kesalahan, autentikasi,
+perilaku, serta batasan yang dijanjikan kepada konsumen.
+
+Perubahan pada implementasi internal tidak otomatis menjadi perubahan API.
+Sebaliknya, perubahan perilaku yang dapat diamati konsumen dapat memengaruhi
+kompatibilitas meskipun signature atau struktur endpoint tidak berubah.
+
+Untuk API yang menggunakan SemVer, tentukan bagaimana versi diterapkan:
+- pada keseluruhan API;
+- pada kelompok resource atau layanan;
+- pada kontrak atau skema tertentu.
+
+Hindari beberapa mekanisme versioning yang tumpang tindih tanpa menjelaskan
+prioritas dan hubungan kompatibilitasnya.
+
+### 10.2 API yang diakses melalui jaringan
+
+Versi API dapat dinyatakan melalui path, header, media type, atau mekanisme
+negosiasi lain. Pilih mekanisme yang sesuai dengan protokol dan ekosistem,
+kemudian dokumentasikan cara klien memilih versi dan cara server menangani
+versi yang tidak didukung.
+
+Jangan mengasumsikan bahwa versi API yang tercantum pada URL selalu sama
+dengan versi rilis aplikasi server. Server dapat mendukung beberapa versi
+kontrak API secara bersamaan.
+
+### 10.3 Library, package, plugin, dan SDK
+
+Library dan package yang didistribusikan sebagai dependensi sebaiknya
+menggunakan skema yang didukung package manager dan ekosistemnya. Jika
+menggunakan SemVer, definisikan API publik, termasuk perilaku yang dijanjikan,
+extension point, dan batas kompatibilitas.
+
+Perubahan pada dependensi transitif, persyaratan runtime, atau toolchain perlu
+dinilai berdasarkan dampaknya terhadap konsumen. Jangan menaikkan versi MAJOR
+hanya karena nomor versi dependensi utama berubah; tentukan apakah kontrak
+library sendiri menjadi tidak kompatibel.
+
+Plugin dan extension juga harus mendokumentasikan rentang versi host yang
+didukung. Versi plugin tidak menggantikan deklarasi kompatibilitas terhadap
+aplikasi host.
+
+### 10.4 Banyak versi API atau library yang didukung
+
+Jika beberapa versi dipelihara bersamaan, dokumentasikan:
+- versi yang masih aktif dan menerima perbaikan;
+- rentang kompatibilitas klien, server, atau dependensi;
+- perbedaan kemampuan atau batasan antarversi;
+- kebijakan penghentian dan tanggal akhir dukungan jika telah ditetapkan;
+- jalur migrasi dari versi yang akan dihentikan.
+
+Jangan menghapus versi API atau package yang masih dijanjikan dukungannya
+tanpa proses pemberitahuan dan transisi yang ditetapkan proyek.
 
 ## 11. Versioning Data dan Format File
 
-[Konten akan disusun pada Batch 3.]
+Data persisten, database schema, konfigurasi, protokol penyimpanan, dan format
+file dapat memiliki siklus kompatibilitas yang berbeda dari aplikasi yang
+membaca atau menulisnya. Karena itu, versi data atau format harus dikelola
+secara terpisah ketika perubahan struktur atau semantiknya perlu dikenali.
+
+### 11.1 Kapan versi data diperlukan
+
+Tetapkan versi tersendiri apabila aplikasi perlu membedakan struktur atau
+semantik data antar-generasi, menentukan cara membaca data lama, atau menolak
+data yang tidak didukung.
+
+Versi format tidak harus dinaikkan untuk setiap perubahan isi data. Perubahan
+record atau nilai yang masih sesuai dengan skema yang sama biasanya bukan
+perubahan versi format. Sebaliknya, perubahan struktur, encoding, aturan
+validasi, atau makna field dapat memerlukan evaluasi kenaikan versi.
+
+### 11.2 Database schema
+
+Database schema sebaiknya memiliki urutan migrasi yang dapat ditelusuri.
+Proyek harus menentukan bagaimana versi schema saat ini disimpan, bagaimana
+migrasi diurutkan, dan bagaimana aplikasi mengenali database yang lebih baru
+atau tidak didukung.
+
+Versi schema tidak harus sama dengan versi aplikasi. Satu versi aplikasi dapat
+mendukung beberapa versi schema, dan beberapa versi aplikasi dapat berbagi
+versi schema yang sama.
+
+Migrasi harus mempertimbangkan backup, kegagalan di tengah proses, pengulangan
+yang aman bila diperlukan, serta kemungkinan rollback. Detail implementasi
+migrasi ditentukan dalam pedoman teknis proyek.
+
+### 11.3 Format file dan data yang dipertukarkan
+
+Format file yang perlu bertahan lintas versi aplikasi sebaiknya menyertakan
+identitas format yang dapat dibaca mesin, misalnya field versi pada header
+atau metadata yang ditentukan format. Dokumentasikan aturan untuk:
+- mengenali versi format;
+- membaca versi lama yang masih didukung;
+- menolak versi yang lebih baru atau tidak dikenal dengan aman;
+- menulis versi format yang dipilih;
+- melakukan upgrade atau konversi tanpa kehilangan data yang tidak
+  terkomunikasikan.
+
+Jangan menyimpulkan versi format hanya dari versi aplikasi pembuat file.
+File dapat berpindah antarperangkat atau digunakan oleh aplikasi dengan
+versi yang berbeda.
+
+### 11.4 Kompatibilitas pembacaan dan penulisan
+
+Proyek harus menjelaskan apakah pembaca mendukung format lama, apakah format
+baru dapat dibaca oleh aplikasi lama, dan apakah proses penyimpanan dapat
+mengubah format secara permanen.
+
+Jika aplikasi lama tidak dapat membaca format baru, berikan penanganan yang
+jelas dan hindari menimpa data yang belum dapat dipahami. Jika konversi
+dilakukan, dokumentasikan apakah konversi bersifat satu arah, dapat dibatalkan,
+atau mempertahankan salinan sumber.
+
+### 11.5 Versi protokol dan skema pertukaran
+
+Skema pesan, protokol komunikasi, dan format ekspor-impor perlu memiliki
+aturan kompatibilitas yang eksplisit. Perubahan nama field, tipe, nilai enum,
+encoding, atau semantik harus dinilai dari kemampuan konsumen lama dan baru
+untuk memproses data.
+
+Jangan menganggap penambahan field selalu kompatibel. Konsumen yang menolak
+field tidak dikenal, atau produsen yang mengasumsikan field selalu tersedia,
+dapat membuat perubahan tersebut bersifat breaking.
 
 ## 12. Sumber Versi dan Konsistensi
 
-[Konten akan disusun pada Batch 3.]
+Setiap produk atau komponen harus memiliki sumber kebenaran (source of truth)
+yang jelas untuk nomor versinya. Informasi versi dapat disalin ke banyak
+berkas dan sistem, tetapi nilai otoritatif dan aturan sinkronisasinya harus
+ditetapkan agar tidak terjadi perbedaan yang membingungkan.
+
+### 12.1 Menetapkan sumber kebenaran
+
+Sumber kebenaran dapat berupa berkas konfigurasi proyek, manifest package,
+metadata aplikasi, deklarasi build, atau mekanisme lain yang sesuai dengan
+ekosistem. Pilih satu sumber otoritatif untuk setiap objek yang diberi versi.
+
+Jika versi produk dan versi komponen dikelola terpisah, masing-masing dapat
+memiliki sumber kebenaran sendiri. Dokumentasikan lokasi, format, pemilik,
+serta proses perubahan nilainya.
+
+Jangan mengandalkan nilai versi yang tersebar di beberapa tempat sebagai
+sumber independen. Nilai turunan sebaiknya dihasilkan atau diverifikasi
+terhadap sumber otoritatif.
+
+### 12.2 Konsistensi lintas artefak dan kanal
+
+Versi yang diumumkan harus konsisten pada seluruh representasi yang relevan,
+termasuk:
+- antarmuka aplikasi atau output perintah versi;
+- metadata package dan installer;
+- nama atau metadata artefak distribusi;
+- release dan tag sumber;
+- dokumentasi serta catatan rilis;
+- informasi versi yang digunakan sistem pembaruan.
+
+Perbedaan format yang diwajibkan platform diperbolehkan jika pemetaannya
+terdokumentasi dan tidak mengubah makna versi produk secara ambigu.
+
+### 12.3 Identitas sumber dan build
+
+Untuk setiap artefak rilis, simpan informasi yang memungkinkan artefak
+ditelusuri ke sumber dan proses build yang tepat. Informasi tersebut dapat
+mencakup commit atau revision identifier, versi toolchain, konfigurasi build,
+dan digest artefak.
+
+Informasi ini melengkapi nomor versi; bukan penggantinya. Hindari menyatakan
+bahwa dua artefak identik hanya karena nomor versi tampilannya sama.
+
+### 12.4 Penanganan ketidaksesuaian
+
+Jika ditemukan perbedaan versi antara sumber, metadata, dokumentasi, atau
+artefak:
+1. Tahan publikasi atau distribusi jika perbedaan dapat menyesatkan pengguna
+   atau memengaruhi pemilihan pembaruan.
+2. Tentukan sumber kebenaran dan identifikasi representasi yang keliru.
+3. Perbaiki sumber atau proses pembentukan nilai turunan.
+4. Bangun ulang dan verifikasi artefak jika metadata artefaknya tidak dapat
+   diperbaiki dengan aman.
+5. Catat koreksi jika versi yang keliru telah dipublikasikan.
+
+Jangan diam-diam mengganti isi artefak yang telah diterbitkan dengan artefak
+berbeda di bawah identitas versi yang sama. Ikuti kebijakan koreksi rilis
+proyek dan komunikasikan dampaknya kepada pengguna.
 
 ## 13. Changelog dan Manajemen Rilis
 
