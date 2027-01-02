@@ -1,7 +1,7 @@
 # AI Skills Development Guidelines
 
 Versi 0.1.0 | 31 Desember 2026\
-Status: Draf — dalam pengembangan\
+Status: Aktif — baseline awal\
 Lisensi: CC BY 4.0, kecuali dinyatakan lain
 
 ## Daftar Isi
@@ -1611,3 +1611,4 @@ Skill dapat diterima untuk penggunaan atau distribusi yang dinyatakan apabila:
 ## Riwayat Dokumen
 
 - 0.1.0 — 31 Desember 2026: baseline awal AI Skills Development Guidelines setelah penyelesaian seluruh 16 section, mencakup fondasi, arsitektur, struktur, metadata, instruksi, knowledge, workflow, integrasi, keamanan, pengujian, kompatibilitas, pemeliharaan, distribusi, dokumentasi, dan tata kelola.
+- 0.1.0 — 2 Januari 2027: status ditetapkan menjadi aktif setelah dokumen digabungkan ke `main` melalui PR #7.
