@@ -12,7 +12,7 @@ dapat memilih tingkat penerapan dan mencatat penyimpangan yang beralasan.
 | Lokasi | Isi |
 |---|---|
 | `guidelines/repository-management/` | Aturan pengelolaan dan tata kelola repository ini |
-| `guidelines/software-development/` | Pedoman pengembangan perangkat lunak dan Git |
+| `guidelines/software-development/` | Coding and Git Guidelines serta Software and Tool Versioning Guidelines |
 | `guidelines/ui-ux-design/` | Prinsip universal dan standar desain UI/UX |
 | `guidelines/native-desktop/` | Pedoman implementasi teknis aplikasi desktop native lintas platform |
 | `guidelines/ai-development/` | Pedoman pengembangan AI Skills dan workflow berbantuan AI |
@@ -22,12 +22,14 @@ dapat memilih tingkat penerapan dan mencatat penyimpangan yang beralasan.
 1. Baca [Repository Governance Guidelines](guidelines/repository-management/REPOSITORY-GOVERNANCE-GUIDELINES.md)
    untuk memahami struktur, penamaan, versi, dan kebijakan kontribusi.
 2. Baca [Coding and Git Guidelines](guidelines/software-development/CODING-AND-GIT-GUIDELINES.md).
-3. Untuk perancangan antarmuka, gunakan [UI/UX Design Guidelines](guidelines/ui-ux-design/UI-UX-DESIGN-GUIDELINES.md)
+3. Untuk memilih dan mengelola versi aplikasi, tool, API, library, serta format data,
+   gunakan [Software and Tool Versioning Guidelines](guidelines/software-development/SOFTWARE-AND-TOOL-VERSIONING-GUIDELINES.md).
+4. Untuk perancangan antarmuka, gunakan [UI/UX Design Guidelines](guidelines/ui-ux-design/UI-UX-DESIGN-GUIDELINES.md)
    sebagai acuan prinsip universal.
-4. Untuk implementasi aplikasi desktop native, gunakan [Native Desktop Implementation Guidelines](guidelines/native-desktop/NATIVE-DESKTOP-IMPLEMENTATION-GUIDELINES.md) sebagai acuan teknis lintas platform (Windows, macOS, dan Linux). Dokumen ini masih dalam pengembangan.
-5. Untuk merancang dan mengembangkan AI Skills, gunakan [AI Skills Development Guidelines](guidelines/ai-development/AI-SKILLS-DEVELOPMENT-GUIDELINES.md). Dokumen ini masih dalam pengembangan.
-6. Pilih tingkat penerapan yang sesuai dengan risiko dan ukuran proyek.
-7. Catat keputusan atau penyimpangan khusus proyek di dokumen acuan proyek itu sendiri.
+5. Untuk implementasi aplikasi desktop native, gunakan [Native Desktop Implementation Guidelines](guidelines/native-desktop/NATIVE-DESKTOP-IMPLEMENTATION-GUIDELINES.md) sebagai acuan teknis lintas platform (Windows, macOS, dan Linux). Dokumen ini masih dalam pengembangan.
+6. Untuk merancang dan mengembangkan AI Skills, gunakan [AI Skills Development Guidelines](guidelines/ai-development/AI-SKILLS-DEVELOPMENT-GUIDELINES.md). Dokumen ini masih dalam pengembangan.
+7. Pilih tingkat penerapan yang sesuai dengan risiko dan ukuran proyek.
+8. Catat keputusan atau penyimpangan khusus proyek di dokumen acuan proyek itu sendiri.
 
 ## Versi dan rilis
 
