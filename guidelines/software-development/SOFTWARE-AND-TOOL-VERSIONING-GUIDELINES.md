@@ -81,6 +81,8 @@ distribusi, dokumentasi, serta otomasi. Pedoman ini tidak menetapkan:
 - prosedur teknis migrasi untuk teknologi tertentu;
 - format metadata atau manifest yang diwajibkan oleh semua ekosistem;
 - kebijakan keamanan, kualitas, atau persetujuan rilis secara keseluruhan.
+- versioning dokumen pedoman dan versi/tag rilis repository, yang diatur oleh
+  Repository Governance Guidelines.
 
 Hal-hal tersebut harus ditentukan oleh proyek sesuai kebutuhan dan dapat
 didokumentasikan dalam pedoman proyek tersendiri.
