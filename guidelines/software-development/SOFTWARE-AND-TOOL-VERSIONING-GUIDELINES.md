@@ -235,20 +235,287 @@ membedakan versi lama dari versi baru.
 
 ## 5. Semantic Versioning
 
-[Konten akan disusun pada Batch 2.]
+Semantic Versioning (SemVer) 2.0.0 menggunakan format:
 
+```
+MAJOR.MINOR.PATCH
+```
+
+Ketiga komponen harus berupa bilangan bulat non-negatif tanpa leading zero.
+Contoh versi stabil yang valid adalah `1.0.0`, `2.4.1`, dan `10.12.3`.
+Versi inti tidak boleh memuat huruf atau tanda selain pemisah titik.
+
+SemVer hanya bermakna jika proyek mendefinisikan dan memelihara kontrak
+kompatibilitas yang menjadi dasar penentuan perubahan. Kontrak tersebut dapat
+berupa API publik, perilaku CLI, format konfigurasi, protokol, atau antarmuka
+lain yang secara resmi dijanjikan kepada konsumen.
+
+### 5.1 Makna komponen versi
+
+| Komponen | Kenaikan digunakan ketika |
+|---|---|
+| **MAJOR** | Ada perubahan tidak kompatibel pada kontrak publik. |
+| **MINOR** | Ada kemampuan atau fungsionalitas baru yang kompatibel dengan versi sebelumnya. |
+| **PATCH** | Ada perbaikan yang kompatibel dan tidak menambahkan perubahan kontrak yang memerlukan MINOR. |
+
+Untuk versi stabil `1.0.0` dan sesudahnya, perubahan harus dinilai berdasarkan
+kontrak kompatibilitas yang dinyatakan. Perbaikan bug yang mengubah perilaku
+yang sebelumnya dijanjikan kepada konsumen dapat menjadi breaking change,
+meskipun perubahan kode terlihat kecil.
+
+### 5.2 Versi sebelum 1.0.0
+
+Versi `0.y.z` menandakan pengembangan awal ketika API atau kontrak publik belum
+dianggap stabil. Proyek dapat melakukan perubahan tidak kompatibel pada MINOR
+selama fase ini, tetapi harus mengomunikasikannya dengan jelas.
+
+Status 0.x bukan alasan untuk mengabaikan disiplin versioning. Proyek tetap
+harus menjaga urutan versi, mencatat perubahan penting, dan menjelaskan risiko
+ketidakstabilan. Penetapan `1.0.0` sebaiknya dilakukan ketika produk telah
+memiliki kontrak publik yang ingin diperlakukan sebagai stabil, bukan sekadar
+karena durasi pengembangan atau jumlah fitur tertentu.
+
+### 5.3 Aturan kompatibilitas
+
+SemVer mengasumsikan bahwa konsumen mengandalkan kontrak publik yang
+didefinisikan proyek. Karena itu:
+
+- API atau perilaku yang tidak didokumentasikan sebagai publik tidak otomatis
+  menjadi bagian dari kontrak kompatibilitas.
+- Perubahan implementasi internal yang tidak mengubah kontrak publik tidak
+  otomatis memerlukan kenaikan MAJOR atau MINOR.
+- Perubahan yang memperketat validasi, mengubah default, menghapus opsi, atau
+  mengubah format keluaran harus diperiksa dampaknya terhadap konsumen.
+- Proyek harus mempertimbangkan perilaku aktual yang telah digunakan secara
+  luas, bukan hanya dokumentasi formal, ketika menilai risiko perubahan.
+- Kenaikan MAJOR tidak menghapus kewajiban untuk menyediakan catatan migrasi
+  yang memadai.
+
+### 5.4 Perbandingan dan validitas
+
+Versi SemVer dibandingkan berdasarkan MAJOR, MINOR, PATCH, kemudian aturan
+precedence prerelease. Build metadata tidak memengaruhi precedence.
+
+Contoh:
+- `1.2.0` memiliki precedence lebih tinggi daripada `1.1.9`.
+- `2.0.0` memiliki precedence lebih tinggi daripada `1.99.99`.
+- `1.0.0` memiliki precedence lebih tinggi daripada `1.0.0-rc.1`.
+- `1.0.0+build.8` dan `1.0.0+build.9` memiliki precedence yang sama.
+
+Proyek yang memilih SemVer harus mengikuti spesifikasi SemVer 2.0.0, termasuk
+aturan identifier prerelease, build metadata, dan precedence. Jangan
+mengandalkan perbandingan string leksikografis biasa untuk menentukan versi
+terbaru; gunakan parser dan comparator yang sesuai dengan skema tersebut.
 ## 6. Aturan Kenaikan Versi
 
-[Konten akan disusun pada Batch 2.]
+Kenaikan versi harus didasarkan pada dampak perubahan terhadap kontrak dan
+pengguna, bukan pada jumlah commit, ukuran perubahan kode, atau lama waktu
+pengembangan. Penilaian dilakukan terhadap keseluruhan perubahan sejak rilis
+stabil sebelumnya.
 
+### 6.1 Aturan kenaikan SemVer
+
+Untuk produk yang menggunakan SemVer setelah mencapai `1.0.0`, terapkan aturan
+berikut:
+
+1. Naikkan **MAJOR** ketika perubahan merusak kompatibilitas kontrak publik.
+   MINOR dan PATCH direset menjadi `0`.
+2. Naikkan **MINOR** ketika menambahkan fungsionalitas yang kompatibel.
+   PATCH direset menjadi `0`.
+3. Naikkan **PATCH** untuk perbaikan yang kompatibel, seperti perbaikan bug,
+   koreksi keamanan yang tidak mengubah kontrak, atau penyempurnaan internal.
+4. Jika satu rilis memuat beberapa kategori perubahan, gunakan tingkat kenaikan
+   tertinggi yang berlaku.
+5. Jangan menurunkan nomor versi atau menggunakan kembali nomor versi rilis
+   yang pernah diterbitkan untuk isi yang berbeda.
+
+Contoh urutan:
+
+| Perubahan | Versi sebelumnya | Versi berikutnya |
+|---|---:|---:|
+| Perbaikan kompatibel | 2.4.3 | 2.4.4 |
+| Fitur baru yang kompatibel | 2.4.4 | 2.5.0 |
+| Breaking change | 2.5.0 | 3.0.0 |
+
+### 6.2 Menilai breaking change
+
+Perubahan berpotensi breaking apabila konsumen yang sebelumnya valid perlu
+mengubah integrasi atau penggunaan agar tetap berfungsi. Contohnya:
+
+- menghapus atau mengganti API, command, opsi, atau field publik;
+- mengubah signature, tipe, atau makna parameter dan nilai keluaran;
+- mengubah perilaku default yang menjadi bagian dari kontrak;
+- menaikkan persyaratan runtime atau dependensi sehingga lingkungan yang
+  sebelumnya didukung tidak lagi dapat digunakan;
+- mengubah format data atau protokol tanpa mekanisme kompatibilitas;
+- mengubah aturan autentikasi, otorisasi, atau validasi dengan dampak yang
+  memutus penggunaan yang sebelumnya valid.
+
+Daftar tersebut merupakan indikator, bukan klasifikasi otomatis. Evaluasi harus
+mempertimbangkan kontrak yang dinyatakan, perilaku nyata, lingkungan yang
+didukung, dan dampak terhadap konsumen.
+
+### 6.3 Perubahan dependensi dan platform
+
+Pembaruan dependensi tidak otomatis menentukan tingkat kenaikan versi. Nilai
+dampaknya berdasarkan perubahan kontrak produk sendiri. Pembaruan dependensi
+yang memaksa perubahan tidak kompatibel pada persyaratan runtime atau perilaku
+publik dapat memerlukan kenaikan MAJOR.
+
+Perubahan dukungan platform juga perlu dinilai sebagai bagian dari kontrak.
+Menghentikan dukungan untuk sistem operasi, arsitektur, atau runtime yang
+sebelumnya dijanjikan dapat menjadi breaking change bagi pengguna yang
+terdampak.
+
+### 6.4 Aturan untuk skema non-SemVer
+
+Untuk CalVer atau skema lain, proyek harus menetapkan aturan kenaikan yang
+setara jelasnya. Dokumentasikan apakah nomor versi berubah berdasarkan
+kalender, rilis, revisi, kompatibilitas, atau kombinasi faktor tersebut.
+Jangan mengasumsikan bahwa urutan versi CalVer menyampaikan tingkat
+kompatibilitas.
 ## 7. Pre-release dan Build Metadata
 
-[Konten akan disusun pada Batch 2.]
+Prerelease digunakan untuk mengidentifikasi versi yang diterbitkan sebelum
+rilis stabil. Build metadata digunakan untuk menambahkan informasi identitas
+build tanpa mengubah precedence SemVer.
 
+### 7.1 Identifier prerelease
+
+Dalam SemVer, prerelease ditambahkan setelah versi inti dengan tanda hubung,
+misalnya:
+
+```
+1.4.0-alpha.1
+1.4.0-beta.2
+1.4.0-rc.1
+```
+
+Identifier prerelease dapat terdiri atas satu atau beberapa bagian yang
+dipisahkan titik. Identifier numerik tidak boleh memiliki leading zero.
+Identifier non-numerik boleh menggunakan huruf, angka, dan tanda hubung ASCII.
+
+Urutan tahap yang lazim adalah alpha, beta, lalu release candidate, tetapi
+SemVer membandingkan identifier berdasarkan aturan formal, bukan berdasarkan
+pemahaman semantik nama tahap. Proyek harus menetapkan kosakata dan alur tahap
+yang digunakan agar konsisten.
+
+### 7.2 Precedence prerelease
+
+Untuk MAJOR, MINOR, dan PATCH yang sama, versi prerelease memiliki precedence
+lebih rendah daripada versi stabil. Sebagai contoh:
+
+```
+1.0.0-alpha < 1.0.0-beta < 1.0.0-rc.1 < 1.0.0
+```
+
+Perbandingan identifier mengikuti aturan SemVer: identifier numerik dibandingkan
+secara numerik; identifier non-numerik dibandingkan secara leksikal ASCII;
+identifier numerik memiliki precedence lebih rendah daripada identifier
+non-numerik; dan jika seluruh identifier yang dibandingkan sama sampai satu
+rangkaian berakhir, rangkaian yang lebih panjang memiliki precedence lebih
+tinggi.
+
+### 7.3 Build metadata
+
+Build metadata ditambahkan setelah tanda plus, misalnya:
+
+```
+1.4.0+build.125
+1.4.0-rc.1+commit.a1b2c3d
+```
+
+Metadata dapat memuat nomor pipeline, commit identifier, atau informasi build
+lain yang tidak sensitif. Metadata tidak boleh digunakan untuk menyatakan
+tingkat kompatibilitas atau urutan rilis karena tidak memengaruhi precedence
+SemVer.
+
+Hindari memasukkan informasi rahasia, token, path lokal, nama pengguna, atau
+informasi internal yang tidak seharusnya dipublikasikan ke dalam metadata.
+
+### 7.4 Kebijakan prerelease
+
+Proyek yang menerbitkan prerelease harus mendokumentasikan:
+
+- tujuan setiap tahap dan kriteria untuk berpindah ke tahap berikutnya;
+- siapa yang menjadi sasaran pengujian dan bagaimana umpan balik dikumpulkan;
+- apakah prerelease boleh digunakan pada lingkungan produksi;
+- cara membedakan artefak prerelease dari rilis stabil;
+- bagaimana perubahan atau perbaikan selama prerelease dicatat;
+- kondisi pembatalan, penggantian, atau promosi menjadi rilis stabil.
+
+Jangan mengubah isi artefak secara diam-diam sambil mempertahankan identitas
+versi yang sama. Jika artefak perlu dibangun ulang dengan isi berbeda, berikan
+identitas build yang dapat dibedakan dan pastikan kebijakan distribusi tidak
+membuat konsumen menganggap dua artefak berbeda sebagai artefak identik.
 ## 8. Versioning Selama Pengembangan
 
-[Konten akan disusun pada Batch 2.]
+Versioning selama pengembangan harus membedakan pekerjaan yang belum dirilis
+dari rilis yang telah dipublikasikan. Tujuannya adalah menjaga penelusuran
+tanpa membuat nomor versi sementara disalahartikan sebagai rilis stabil.
 
+### 8.1 Versi pengembangan
+
+Proyek dapat menggunakan penanda development atau prerelease untuk build yang
+dibuat dari perubahan yang belum dirilis. Jika menggunakan SemVer, contoh
+penanda yang dapat dipilih adalah:
+
+```
+1.3.0-dev.4
+1.3.0-alpha.2
+1.3.0-rc.1
+```
+
+Nama dan pola penanda harus konsisten. Hindari mengubah format secara
+sembarangan antar-build karena dapat mengganggu perbandingan versi, resolusi
+dependensi, atau proses pembaruan.
+
+Versi pengembangan tidak boleh dipromosikan sebagai rilis stabil hanya dengan
+menghapus suffix apabila isi, pengujian, atau proses persetujuan rilis belum
+memenuhi kriteria rilis stabil.
+
+### 8.2 Identitas build pengembangan
+
+Setiap build pengembangan yang perlu ditelusuri sebaiknya dapat dikaitkan
+dengan sumber yang tepat, misalnya commit, pipeline, atau revisi sumber.
+Informasi tersebut dapat disimpan sebagai build metadata, properti artefak,
+atau manifest terpisah sesuai kemampuan ekosistem.
+
+Identitas build harus memungkinkan tim menjawab setidaknya:
+- sumber kode atau revisi apa yang digunakan;
+- konfigurasi dan target build apa yang diterapkan;
+- dependensi atau toolchain penting apa yang digunakan;
+- apakah artefak berasal dari proses CI yang dapat ditelusuri.
+
+Jangan menganggap nomor build internal sebagai pengganti versi produk jika
+keduanya memiliki tujuan berbeda.
+
+### 8.3 Build dari branch dan pull request
+
+Build dari branch fitur, pull request, atau commit yang belum menjadi bagian
+rilis resmi harus ditandai sebagai build non-release. Jangan menerbitkannya ke
+saluran distribusi stabil dengan identitas yang sama seperti rilis resmi.
+
+Jika beberapa branch menghasilkan build yang dapat diakses pengguna atau
+penguji, gunakan penanda yang membedakan sumbernya. Hindari skema yang
+menghasilkan identifier ambigu atau tidak dapat dibandingkan secara konsisten.
+
+### 8.4 Transisi menuju rilis
+
+Sebelum rilis stabil:
+1. Tentukan tingkat kenaikan versi berdasarkan seluruh perubahan yang akan
+   disertakan.
+2. Pastikan penanda prerelease dan metadata sementara ditangani sesuai skema.
+3. Verifikasi bahwa versi pada sumber, metadata paket, artefak, dan catatan
+   rilis konsisten.
+4. Pastikan kandidat rilis yang disetujui dapat diidentifikasi dan ditelusuri.
+5. Terbitkan rilis stabil menggunakan identitas versi yang belum pernah
+   digunakan untuk isi berbeda.
+
+Proyek harus mendefinisikan apakah kandidat rilis yang lolos verifikasi
+dipromosikan tanpa rebuild atau dibangun ulang. Jika rebuild dilakukan, jaga
+keterlacakan dan verifikasi bahwa perubahan input tidak menghasilkan artefak
+yang berbeda secara tidak disengaja.
 ## 9. Versioning Aplikasi dan Produk
 
 [Konten akan disusun pada Batch 3.]
