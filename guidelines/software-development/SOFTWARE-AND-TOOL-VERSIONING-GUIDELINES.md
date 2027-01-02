@@ -34,6 +34,7 @@ dalam dokumentasi acuan proyek.
 15. [Otomasi dan Verifikasi](#15-otomasi-dan-verifikasi)
 16. [Adopsi dan Pengecualian](#16-adopsi-dan-pengecualian)
 
+
 ## 1. Tujuan
 
 Versioning menyediakan identitas yang konsisten untuk membedakan satu keadaan
@@ -58,6 +59,7 @@ Nomor versi adalah alat komunikasi dan identifikasi, bukan bukti otomatis bahwa
 suatu rilis aman, stabil, berkualitas, kompatibel, atau telah diuji. Klaim
 tersebut harus didukung oleh kebijakan dan hasil verifikasi yang terpisah.
 
+
 ## 2. Cakupan dan Penerapan
 
 Pedoman ini berlaku untuk software dan tools yang memiliki siklus perubahan atau
@@ -80,7 +82,7 @@ distribusi, dokumentasi, serta otomasi. Pedoman ini tidak menetapkan:
 - kebijakan dukungan jangka panjang atau masa akhir dukungan;
 - prosedur teknis migrasi untuk teknologi tertentu;
 - format metadata atau manifest yang diwajibkan oleh semua ekosistem;
-- kebijakan keamanan, kualitas, atau persetujuan rilis secara keseluruhan.
+- kebijakan keamanan, kualitas, atau persetujuan rilis secara keseluruhan;
 - versioning dokumen pedoman dan versi/tag rilis repository, yang diatur oleh
   Repository Governance Guidelines.
 
@@ -104,6 +106,7 @@ Proyek boleh menerapkan bagian yang relevan saja. Namun, keputusan mengenai
 skema versi, makna komponennya, sumber kebenaran, dan aturan kenaikannya harus
 dinyatakan dengan jelas. Jika suatu proyek menyimpang dari rekomendasi dokumen
 ini, catat alasan, cakupan, dan konsekuensi penyimpangannya.
+
 
 ## 3. Terminologi dan Konsep
 
@@ -147,6 +150,7 @@ digest artefak tanpa mengubah makna versi publik.
 
 Jangan menggunakan metadata build sebagai pengganti nomor versi rilis apabila
 pengguna memerlukan identitas versi yang stabil dan dapat dibandingkan.
+
 
 ## 4. Pemilihan Strategi Versioning
 
@@ -235,6 +239,7 @@ Jangan mencampur beberapa skema pada satu identitas versi tanpa aturan pemetaan
 yang eksplisit. Jika skema berubah, tentukan cara transisi dan cara pengguna
 membedakan versi lama dari versi baru.
 
+
 ## 5. Semantic Versioning
 
 Semantic Versioning (SemVer) 2.0.0 menggunakan format:
@@ -268,8 +273,16 @@ meskipun perubahan kode terlihat kecil.
 ### 5.2 Versi sebelum 1.0.0
 
 Versi `0.y.z` menandakan pengembangan awal ketika API atau kontrak publik belum
-dianggap stabil. Proyek dapat melakukan perubahan tidak kompatibel pada MINOR
-selama fase ini, tetapi harus mengomunikasikannya dengan jelas.
+dianggap stabil. Spesifikasi SemVer menyatakan bahwa apa pun dapat berubah
+selama fase ini dan API publik belum seharusnya dianggap stabil. Proyek dapat
+melakukan perubahan tidak kompatibel pada MINOR, tetapi harus
+mengomunikasikannya dengan jelas.
+
+Untuk menghindari ambiguitas, proyek sebaiknya menetapkan kebijakan kenaikan
+0.x secara eksplisit. Salah satu konvensi yang dapat dipilih adalah menaikkan
+MINOR untuk perubahan yang berpotensi tidak kompatibel dan PATCH untuk
+perbaikan yang tetap kompatibel. Konvensi ini merupakan kebijakan proyek,
+bukan jaminan kompatibilitas yang diberikan oleh SemVer pada fase 0.x.
 
 Status 0.x bukan alasan untuk mengabaikan disiplin versioning. Proyek tetap
 harus menjaga urutan versi, mencatat perubahan penting, dan menjelaskan risiko
@@ -308,6 +321,7 @@ Proyek yang memilih SemVer harus mengikuti spesifikasi SemVer 2.0.0, termasuk
 aturan identifier prerelease, build metadata, dan precedence. Jangan
 mengandalkan perbandingan string leksikografis biasa untuk menentukan versi
 terbaru; gunakan parser dan comparator yang sesuai dengan skema tersebut.
+
 ## 6. Aturan Kenaikan Versi
 
 Kenaikan versi harus didasarkan pada dampak perubahan terhadap kontrak dan
@@ -376,6 +390,7 @@ setara jelasnya. Dokumentasikan apakah nomor versi berubah berdasarkan
 kalender, rilis, revisi, kompatibilitas, atau kombinasi faktor tersebut.
 Jangan mengasumsikan bahwa urutan versi CalVer menyampaikan tingkat
 kompatibilitas.
+
 ## 7. Pre-release dan Build Metadata
 
 Prerelease digunakan untuk mengidentifikasi versi yang diterbitkan sebelum
@@ -450,6 +465,7 @@ Jangan mengubah isi artefak secara diam-diam sambil mempertahankan identitas
 versi yang sama. Jika artefak perlu dibangun ulang dengan isi berbeda, berikan
 identitas build yang dapat dibedakan dan pastikan kebijakan distribusi tidak
 membuat konsumen menganggap dua artefak berbeda sebagai artefak identik.
+
 ## 8. Versioning Selama Pengembangan
 
 Versioning selama pengembangan harus membedakan pekerjaan yang belum dirilis
@@ -518,6 +534,7 @@ Proyek harus mendefinisikan apakah kandidat rilis yang lolos verifikasi
 dipromosikan tanpa rebuild atau dibangun ulang. Jika rebuild dilakukan, jaga
 keterlacakan dan verifikasi bahwa perubahan input tidak menghasilkan artefak
 yang berbeda secara tidak disengaja.
+
 ## 9. Versioning Aplikasi dan Produk
 
 Aplikasi dan produk dapat memiliki satu versi yang ditampilkan kepada pengguna
@@ -582,6 +599,7 @@ kompatibilitas lintas versi menjadi persyaratan.
 Informasi kompatibilitas tersebut harus tersedia pada dokumentasi rilis atau
 dokumentasi integrasi, bukan hanya tersirat dari nomor versi.
 
+
 ## 10. Versioning API dan Library
 
 API dan library yang digunakan oleh konsumen lain memiliki kontrak yang perlu
@@ -644,6 +662,7 @@ Jika beberapa versi dipelihara bersamaan, dokumentasikan:
 
 Jangan menghapus versi API atau package yang masih dijanjikan dukungannya
 tanpa proses pemberitahuan dan transisi yang ditetapkan proyek.
+
 
 ## 11. Versioning Data dan Format File
 
@@ -716,6 +735,7 @@ Jangan menganggap penambahan field selalu kompatibel. Konsumen yang menolak
 field tidak dikenal, atau produsen yang mengasumsikan field selalu tersedia,
 dapat membuat perubahan tersebut bersifat breaking.
 
+
 ## 12. Sumber Versi dan Konsistensi
 
 Setiap produk atau komponen harus memiliki sumber kebenaran (source of truth)
@@ -776,6 +796,7 @@ artefak:
 Jangan diam-diam mengganti isi artefak yang telah diterbitkan dengan artefak
 berbeda di bawah identitas versi yang sama. Ikuti kebijakan koreksi rilis
 proyek dan komunikasikan dampaknya kepada pengguna.
+
 
 ## 13. Changelog dan Manajemen Rilis
 
@@ -846,6 +867,7 @@ Catatan rilis tidak menggantikan dokumentasi teknis, kebijakan dukungan, atau
 panduan migrasi. Tautkan dokumen tersebut ketika pengguna memerlukan detail
 lebih lanjut.
 
+
 ## 14. Kompatibilitas dan Deprecation
 
 Nomor versi hanya membantu konsumen jika hubungan kompatibilitas antarversi
@@ -915,6 +937,7 @@ Jangan mengklaim kombinasi versi didukung hanya karena masing-masing komponen
 berhasil berjalan secara terpisah. Verifikasi integrasi diperlukan jika
 kompatibilitas antar-komponen merupakan bagian dari kontrak.
 
+
 ## 15. Otomasi dan Verifikasi
 
 Otomasi dapat mengurangi kesalahan penetapan versi dan menjaga konsistensi
@@ -983,6 +1006,7 @@ verifikasi.
 Jangan melewati pemeriksaan hanya untuk menyelesaikan rilis tanpa penilaian
 risiko dan persetujuan yang sesuai. Pengecualian harus dicatat dan dapat
 ditelusuri.
+
 
 ## 16. Adopsi dan Pengecualian
 
