@@ -9,6 +9,8 @@ independen di masing-masing dokumen.
 
 - Menambahkan AI Skills Development Guidelines versi 0.1.0 sebagai baseline awal setelah penyelesaian seluruh 16 section.
 - Menambahkan Native Desktop Implementation Guidelines versi 0.1.0 sebagai baseline awal yang telah disetujui, mencakup 16 section untuk Windows, macOS, dan Linux.
+- Menetapkan AI Skills Development Guidelines versi 0.1.0 sebagai baseline awal aktif setelah PR #7 digabungkan.
+- Menetapkan Software and Tool Versioning Guidelines versi 0.1.0 sebagai baseline awal aktif setelah PR #9 digabungkan.
 
 - Menetapkan Repository Governance Guidelines versi 1.0 sebagai pedoman yang berlaku.
 - Coding and Git Guidelines versi 1.3: tanggal CHANGELOG diisi setelah verifikasi, dan alur asisten yang

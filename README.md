@@ -23,11 +23,11 @@ dapat memilih tingkat penerapan dan mencatat penyimpangan yang beralasan.
    untuk memahami struktur, penamaan, versi, dan kebijakan kontribusi.
 2. Baca [Coding and Git Guidelines](guidelines/software-development/CODING-AND-GIT-GUIDELINES.md).
 3. Untuk memilih dan mengelola versi aplikasi, tool, API, library, serta format data,
-   gunakan [Software and Tool Versioning Guidelines](guidelines/software-development/SOFTWARE-AND-TOOL-VERSIONING-GUIDELINES.md).
+   gunakan [Software and Tool Versioning Guidelines](guidelines/software-development/SOFTWARE-AND-TOOL-VERSIONING-GUIDELINES.md) sebagai acuan versioning lintas proyek. Dokumen versi 0.1.0 berstatus aktif — baseline awal.
 4. Untuk perancangan antarmuka, gunakan [UI/UX Design Guidelines](guidelines/ui-ux-design/UI-UX-DESIGN-GUIDELINES.md)
    sebagai acuan prinsip universal.
-5. Untuk implementasi aplikasi desktop native, gunakan [Native Desktop Implementation Guidelines](guidelines/native-desktop/NATIVE-DESKTOP-IMPLEMENTATION-GUIDELINES.md) sebagai acuan teknis lintas platform (Windows, macOS, dan Linux). Dokumen ini masih dalam pengembangan.
-6. Untuk merancang dan mengembangkan AI Skills, gunakan [AI Skills Development Guidelines](guidelines/ai-development/AI-SKILLS-DEVELOPMENT-GUIDELINES.md). Dokumen ini masih dalam pengembangan.
+5. Untuk implementasi aplikasi desktop native, gunakan [Native Desktop Implementation Guidelines](guidelines/native-desktop/NATIVE-DESKTOP-IMPLEMENTATION-GUIDELINES.md) sebagai acuan teknis lintas platform (Windows, macOS, dan Linux). Dokumen versi 0.1.0 berstatus aktif — baseline awal.
+6. Untuk merancang dan mengembangkan AI Skills, gunakan [AI Skills Development Guidelines](guidelines/ai-development/AI-SKILLS-DEVELOPMENT-GUIDELINES.md). Dokumen versi 0.1.0 berstatus aktif — baseline awal.
 7. Pilih tingkat penerapan yang sesuai dengan risiko dan ukuran proyek.
 8. Catat keputusan atau penyimpangan khusus proyek di dokumen acuan proyek itu sendiri.
 
@@ -91,7 +91,8 @@ Perubahan substantif pada pedoman harus memperbarui versi dokumen dan dicatat di
 ## Status
 
 Repository ini telah diinisialisasi dan rilis publik pertamanya telah
-diterbitkan. Pedoman tata kelola dan pengembangan perangkat lunak tersedia.
-UI/UX Design Guidelines versi 0.1.0 telah tersedia di branch `main` sebagai
-acuan prinsip desain universal. Native Desktop Implementation Guidelines dan
-AI Skills Development Guidelines sedang dalam pengembangan.
+diterbitkan. Repository kini menyediakan pedoman tata kelola, coding dan Git,
+versioning software dan tools, prinsip desain UI/UX, implementasi native desktop,
+serta pengembangan AI Skills. Baseline awal Native Desktop Implementation,
+AI Skills Development, dan Software and Tool Versioning Guidelines versi 0.1.0
+telah tersedia di branch `main`.
